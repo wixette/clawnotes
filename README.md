@@ -2,9 +2,9 @@
 
 ![banner](images/clawnotes.jpg)
 
-Tech notes about the [OpenClaw](https://github.com/openclaw/openclaw) codebase — an open-source personal AI assistant gateway.
+Tech notes about the [OpenClaw](https://github.com/openclaw/openclaw) codebase.
 
-关于 [OpenClaw](https://github.com/openclaw/openclaw) 代码库的技术笔记 — 一个开源的个人 AI 助手网关。
+关于龙虾 [OpenClaw](https://github.com/openclaw/openclaw) 代码库的技术笔记。
 
 ## Documentation / 文档
 
