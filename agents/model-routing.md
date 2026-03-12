@@ -129,3 +129,18 @@ Each provider has specific stream wrappers:
 | GitHub Copilot | Short-lived OAuth token | Token exchange + scheduled refresh |
 | Mistral | Strict 9-char tool call IDs | `transcriptToolCallIdMode: "strict9"` |
 | Reasoning models | Extended thinking (Anthropic 4.6, DeepSeek) | Configurable thinking level: off/minimal/low/medium/high/xhigh/adaptive |
+
+## Provider Support Files (`src/providers/`)
+
+A small auxiliary directory (~11 files) with provider-specific logic that doesn't fit in the main agent model routing:
+
+| File | Purpose |
+|------|---------|
+| `github-copilot-auth.ts` | Copilot OAuth flow — device code grant, token persistence |
+| `github-copilot-token.ts` | Short-lived token exchange + scheduled refresh (tokens expire frequently) |
+| `github-copilot-models.ts` | Dynamic model discovery from Copilot API (available models vary by subscription) |
+| `google-shared.*.ts` | Google/Gemini turn ordering — ensures function call results always follow a user turn (Gemini API requirement) |
+| `kilocode-shared.ts` | Kilocode provider shared utilities |
+| `qwen-portal-oauth.ts` | Qwen/Alibaba ModelStudio OAuth token management |
+
+These are consumed by the streaming wrappers and model resolution code in `src/agents/`. The separation exists because they contain auth/token lifecycle logic that is provider-specific but not agent-specific.
