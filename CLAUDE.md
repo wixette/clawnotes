@@ -4,24 +4,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Purpose
 
-This repo (`clawnotes`) contains tech notes and a source snapshot of the **OpenClaw** codebase (an open-source personal AI assistant). The snapshot lives under `openclaw-snapshot-20260312/`. This is a read-only reference — not the live repo. Use it to study architecture, conventions, and patterns.
+This repo (`clawnotes`) contains tech notes and source snapshots of the **OpenClaw** codebase (an open-source personal AI assistant). Snapshots live under `openclaw-snapshots/<date>/`. Tech notes live under `docs/`. This is a read-only reference — not the live repo. Use it to study architecture, conventions, and patterns.
 
 ## Repository Layout
 
 ```
-openclaw-snapshot-20260312/
-├── AGENTS.md / CLAUDE.md    # Canonical agent/coding guidelines (symlinked)
-├── src/                     # Core TypeScript (ESM) — CLI, commands, infra, media, routing
-├── extensions/              # ~40 channel/plugin workspace packages (Telegram, Slack, Discord, etc.)
-├── apps/
-│   ├── android/             # Kotlin Android app
-│   ├── ios/                 # Swift iOS app (SwiftUI, Observation framework)
-│   ├── macos/               # Swift macOS menubar app
-│   └── shared/              # Shared native code
-├── Swabble/                 # Swift 6.2 wake-word daemon (Speech.framework, macOS 26)
-├── docs/                    # Mintlify docs (docs.openclaw.ai)
-├── scripts/                 # Build, release, formatting scripts
-└── dist/                    # Built output
+docs/                           # Tech notes (organized by subsystem)
+├── README.md                   # Codebase overview (entry point)
+├── agents/                     # Agent subsystem (7 docs)
+├── channels/                   # Channel integrations (20+ docs)
+├── gateway-*.md                # Gateway architecture + internals
+├── cli-ui.md, plugins.md, ...  # Other subsystem docs
+openclaw-snapshots/
+└── 20260312/                   # Source snapshot (read-only reference)
+    ├── src/                    # Core TypeScript (ESM)
+    ├── extensions/             # ~40 channel/plugin workspace packages
+    ├── apps/                   # iOS, Android, macOS companion apps
+    ├── Swabble/                # Wake-word daemon (Swift 6.2)
+    └── ...
 ```
 
 ## OpenClaw Architecture (Big Picture)
