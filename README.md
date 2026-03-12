@@ -1,2 +1,3 @@
 # clawnotes
-Tech notes about openclaw
+
+Tech notes about the openclaw codebase.
