@@ -15,6 +15,10 @@ Tech notes about the [OpenClaw](https://github.com/openclaw/openclaw) codebase �
 
 ## Source Snapshots / 源码快照
 
+Docs are updated based on new snapshots of OpenClaw's codebase, roughly on a monthly basis but not guaranteed.
+
+文档会基于 OpenClaw 代码库的新快照进行更新，大约每月一次，但不保证。
+
 | Snapshot / 快照 | Date / 日期 |
 |----------------|-------------|
 | [20260312](openclaw-snapshots/20260312/) | 2026-03-12 |
