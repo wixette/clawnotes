@@ -2,83 +2,83 @@
 
 A structural guide to the OpenClaw codebase. OpenClaw is a personal AI assistant gateway that routes messages between messaging channels and AI model providers, with companion apps on macOS, iOS, and Android.
 
-## Core Runtime (`src/`)
+## Core Runtime ([`src/`](../openclaw-snapshots/20260312/src/))
 
-The gateway is a Node.js 22+ TypeScript (ESM) process. Entry point: `src/entry.ts` → `src/cli/program/build-program.ts` (Commander.js CLI).
+The gateway is a Node.js 22+ TypeScript (ESM) process. Entry point: [`src/entry.ts`](../openclaw-snapshots/20260312/src/entry.ts) → [`src/cli/program/build-program.ts`](../openclaw-snapshots/20260312/src/cli/program/build-program.ts) (Commander.js CLI).
 
-### Agents (`src/agents/`) — the largest subsystem
+### Agents ([`src/agents/`](../openclaw-snapshots/20260312/src/agents/)) — the largest subsystem
 
 The AI execution engine. Manages agent instances, model routing, tool/skill execution, sandboxing, and session context. Sub-areas:
 
-- `tools/` — built-in tool definitions and execution policy
-- `pi-extensions/` — Pi (the assistant persona) extension points
-- `pi-embedded-runner/` — embedded agent runner
-- `sandbox/` — execution sandboxing for untrusted code
-- `schema/` — agent configuration schemas
-- `skills/` — bundled skill definitions (new skills go to ClawHub)
+- [`tools/`](../openclaw-snapshots/20260312/src/agents/tools/) — built-in tool definitions and execution policy
+- [`pi-extensions/`](../openclaw-snapshots/20260312/src/agents/pi-extensions/) — Pi (the assistant persona) extension points
+- [`pi-embedded-runner/`](../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/) — embedded agent runner
+- [`sandbox/`](../openclaw-snapshots/20260312/src/agents/sandbox/) — execution sandboxing for untrusted code
+- [`schema/`](../openclaw-snapshots/20260312/src/agents/schema/) — agent configuration schemas
+- [`skills/`](../openclaw-snapshots/20260312/src/agents/skills/) — bundled skill definitions (new skills go to ClawHub)
 
-### Gateway (`src/gateway/`)
+### Gateway ([`src/gateway/`](../openclaw-snapshots/20260312/src/gateway/))
 
-WebSocket protocol hub. Handles all client connections (apps, web UI, CLI), authentication, rate limiting, and message dispatch. Key file: `server.impl.ts`.
+WebSocket protocol hub. Handles all client connections (apps, web UI, CLI), authentication, rate limiting, and message dispatch. Key file: [`server.impl.ts`](../openclaw-snapshots/20260312/src/gateway/server.impl.ts).
 
-- `server/` — WebSocket server lifecycle
-- `protocol/` — wire protocol schema and validation
-- `server-methods/` — RPC method handlers
+- [`server/`](../openclaw-snapshots/20260312/src/gateway/server/) — WebSocket server lifecycle
+- [`protocol/`](../openclaw-snapshots/20260312/src/gateway/protocol/) — wire protocol schema and validation
+- [`server-methods/`](../openclaw-snapshots/20260312/src/gateway/server-methods/) — RPC method handlers
 
-### Channels (`src/channels/`)
+### Channels ([`src/channels/`](../openclaw-snapshots/20260312/src/channels/))
 
 Unified abstraction over messaging platforms. Each built-in channel has its own directory under `src/`:
 
-- `src/telegram/`, `src/discord/`, `src/slack/`, `src/signal/`, `src/imessage/`, `src/web/` (WhatsApp), `src/line/`
-- `src/channels/` — shared transport layer, allowlist/blocklist filtering, channel plugin interface
-- `src/routing/` — account resolution, session key derivation, message routing between channels and agents
+- [`src/telegram/`](../openclaw-snapshots/20260312/src/telegram/), [`src/discord/`](../openclaw-snapshots/20260312/src/discord/), [`src/slack/`](../openclaw-snapshots/20260312/src/slack/), [`src/signal/`](../openclaw-snapshots/20260312/src/signal/), [`src/imessage/`](../openclaw-snapshots/20260312/src/imessage/), [`src/web/`](../openclaw-snapshots/20260312/src/web/) (WhatsApp), [`src/line/`](../openclaw-snapshots/20260312/src/line/)
+- [`src/channels/`](../openclaw-snapshots/20260312/src/channels/) — shared transport layer, allowlist/blocklist filtering, channel plugin interface
+- [`src/routing/`](../openclaw-snapshots/20260312/src/routing/) — account resolution, session key derivation, message routing between channels and agents
 
-### Providers (`src/providers/`)
+### Providers ([`src/providers/`](../openclaw-snapshots/20260312/src/providers/))
 
 AI model provider integrations (Anthropic, OpenAI, Google, DeepSeek, etc.). Abstracted behind a common interface so agents are model-agnostic.
 
 ### Config & State
 
-- `src/config/` — config file loading, validation, channel capabilities, auth modes
-- `src/sessions/` — session state and lifecycle
-- `src/memory/` — embedding-based retrieval, context persistence (LanceDB backend)
-- `src/context-engine/` — context retrieval and augmentation for agent prompts
+- [`src/config/`](../openclaw-snapshots/20260312/src/config/) — config file loading, validation, channel capabilities, auth modes
+- [`src/sessions/`](../openclaw-snapshots/20260312/src/sessions/) — session state and lifecycle
+- [`src/memory/`](../openclaw-snapshots/20260312/src/memory/) — embedding-based retrieval, context persistence (LanceDB backend)
+- [`src/context-engine/`](../openclaw-snapshots/20260312/src/context-engine/) — context retrieval and augmentation for agent prompts
 
 ### Content Processing
 
-- `src/media/` — file type detection, image/document processing
-- `src/media-understanding/` — vision/image analysis
-- `src/markdown/` — HTML/Markdown conversion
-- `src/link-understanding/` — URL metadata extraction
+- [`src/media/`](../openclaw-snapshots/20260312/src/media/) — file type detection, image/document processing
+- [`src/media-understanding/`](../openclaw-snapshots/20260312/src/media-understanding/) — vision/image analysis
+- [`src/markdown/`](../openclaw-snapshots/20260312/src/markdown/) — HTML/Markdown conversion
+- [`src/link-understanding/`](../openclaw-snapshots/20260312/src/link-understanding/) — URL metadata extraction
 
 ### CLI & UI
 
-- `src/cli/` — command parsing, interactive prompts, progress spinners (`progress.ts`)
-- `src/commands/` — CLI command implementations (agent, channels, onboarding, status, config)
-- `src/tui/` — terminal UI
-- `src/terminal/` — table rendering, ANSI-safe wrapping, color palette (`palette.ts`)
+- [`src/cli/`](../openclaw-snapshots/20260312/src/cli/) — command parsing, interactive prompts, progress spinners
+- [`src/commands/`](../openclaw-snapshots/20260312/src/commands/) — CLI command implementations (agent, channels, onboarding, status, config)
+- [`src/tui/`](../openclaw-snapshots/20260312/src/tui/) — terminal UI
+- [`src/terminal/`](../openclaw-snapshots/20260312/src/terminal/) — table rendering, ANSI-safe wrapping, color palette
 
 ### Other Notable Subsystems
 
 | Directory | Purpose |
 |-----------|---------|
-| `src/acp/` | Agent Control Protocol — inter-agent communication |
-| `src/plugins/` | Plugin discovery, loading, hook system |
-| `src/plugin-sdk/` | Public API surface for extension authors (40+ exports) |
-| `src/pairing/` | Device pairing flow |
-| `src/canvas-host/` | A2UI — live canvas surface rendered by the assistant |
-| `src/browser/` | Browser automation |
-| `src/node-host/` | Sandboxed Node.js execution |
-| `src/tts/` | Text-to-speech |
-| `src/auto-reply/` | Offline/batch reply, broadcast groups |
-| `src/hooks/` | Plugin hook definitions |
-| `src/security/` | Security utilities |
-| `src/secrets/` | Credential management |
-| `src/i18n/` | Internationalization |
-| `src/logging/` | Structured logging |
-| `src/infra/` | Port management, networking, process lifecycle |
+| [`src/acp/`](../openclaw-snapshots/20260312/src/acp/) | Agent Control Protocol — inter-agent communication |
+| [`src/plugins/`](../openclaw-snapshots/20260312/src/plugins/) | Plugin discovery, loading, hook system |
+| [`src/plugin-sdk/`](../openclaw-snapshots/20260312/src/plugin-sdk/) | Public API surface for extension authors (40+ exports) |
+| [`src/pairing/`](../openclaw-snapshots/20260312/src/pairing/) | Device pairing flow |
+| [`src/canvas-host/`](../openclaw-snapshots/20260312/src/canvas-host/) | A2UI — live canvas surface rendered by the assistant |
+| [`src/browser/`](../openclaw-snapshots/20260312/src/browser/) | Browser automation |
+| [`src/node-host/`](../openclaw-snapshots/20260312/src/node-host/) | Sandboxed Node.js execution |
+| [`src/tts/`](../openclaw-snapshots/20260312/src/tts/) | Text-to-speech |
+| [`src/auto-reply/`](../openclaw-snapshots/20260312/src/auto-reply/) | Offline/batch reply, broadcast groups |
+| [`src/hooks/`](../openclaw-snapshots/20260312/src/hooks/) | Plugin hook definitions |
+| [`src/security/`](../openclaw-snapshots/20260312/src/security/) | Security utilities |
+| [`src/secrets/`](../openclaw-snapshots/20260312/src/secrets/) | Credential management |
+| [`src/i18n/`](../openclaw-snapshots/20260312/src/i18n/) | Internationalization |
+| [`src/logging/`](../openclaw-snapshots/20260312/src/logging/) | Structured logging |
+| [`src/infra/`](../openclaw-snapshots/20260312/src/infra/) | Port management, networking, process lifecycle |
 
-## Extensions (`extensions/`)
+## Extensions ([`extensions/`](../openclaw-snapshots/20260312/extensions/))
 
 Channel and feature plugins, each a pnpm workspace package scoped as `@openclaw/<name>`. Pattern:
 
@@ -99,11 +99,11 @@ Single `index.ts` entry point, loaded dynamically at runtime. Runtime deps go in
 
 **Auth extensions:** google-gemini-cli-auth, qwen-portal-auth, minimax-portal-auth
 
-**Shared:** `extensions/shared/` provides common test helpers.
+**Shared:** [`extensions/shared/`](../openclaw-snapshots/20260312/extensions/shared/) provides common test helpers.
 
-## Companion Apps (`apps/`)
+## Companion Apps ([`apps/`](../openclaw-snapshots/20260312/apps/))
 
-### Shared SDK (`apps/shared/OpenClawKit/`)
+### Shared SDK ([`apps/shared/OpenClawKit/`](../openclaw-snapshots/20260312/apps/shared/OpenClawKit/))
 
 A Swift package (iOS 18+, macOS 15+) exporting three libraries used by both mobile and desktop apps:
 
@@ -113,7 +113,7 @@ A Swift package (iOS 18+, macOS 15+) exporting three libraries used by both mobi
 
 Dependencies: ElevenLabsKit (voice), Textual (UI rendering).
 
-### macOS (`apps/macos/`)
+### macOS ([`apps/macos/`](../openclaw-snapshots/20260312/apps/macos/))
 
 Xcode project with modular targets:
 
@@ -123,15 +123,15 @@ Xcode project with modular targets:
 - **OpenClawMacCLI** — `openclaw-mac` command-line bridge
 - **OpenClawProtocol** — shared protocol definitions
 
-### iOS (`apps/ios/`)
+### iOS ([`apps/ios/`](../openclaw-snapshots/20260312/apps/ios/))
 
 SwiftUI app organized by feature domain: Calendar, Camera, Chat, Contacts, Device, Gateway, LiveActivity, Location, Media, Motion, Onboarding, Reminders, Screen, Settings, Status, Voice. Includes WatchApp/WatchExtension, ShareExtension, and ActivityWidget. Uses `@Observable` (Observation framework), not legacy `ObservableObject`.
 
-### Android (`apps/android/`)
+### Android ([`apps/android/`](../openclaw-snapshots/20260312/apps/android/))
 
 Kotlin app (`ai.openclaw.app`). Key components: `MainActivity`, `MainViewModel`, `NodeRuntime` (embedded Node.js), `GatewaySession`, `GatewayDiscovery` (mDNS), `ChatController`, `CameraCaptureManager`. Runs the Node.js gateway as a foreground service (`NodeForegroundService`).
 
-## Swabble (`Swabble/`)
+## Swabble ([`Swabble/`](../openclaw-snapshots/20260312/Swabble/))
 
 Standalone Swift 6.2 package — on-device wake-word daemon using macOS 26 Speech.framework.
 
