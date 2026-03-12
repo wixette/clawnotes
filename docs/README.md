@@ -1,12 +1,12 @@
 # OpenClaw Source Code Overview
 
-A structural guide to the OpenClaw codebase (snapshot 2026-03-12). OpenClaw is a personal AI assistant gateway that routes messages between messaging channels and AI model providers, with companion apps on macOS, iOS, and Android.
+A structural guide to the OpenClaw codebase. OpenClaw is a personal AI assistant gateway that routes messages between messaging channels and AI model providers, with companion apps on macOS, iOS, and Android.
 
 ## Core Runtime (`src/`)
 
 The gateway is a Node.js 22+ TypeScript (ESM) process. Entry point: `src/entry.ts` → `src/cli/program/build-program.ts` (Commander.js CLI).
 
-### Agents (`src/agents/`, ~539 files) — the largest subsystem
+### Agents (`src/agents/`) — the largest subsystem
 
 The AI execution engine. Manages agent instances, model routing, tool/skill execution, sandboxing, and session context. Sub-areas:
 
@@ -17,7 +17,7 @@ The AI execution engine. Manages agent instances, model routing, tool/skill exec
 - `schema/` — agent configuration schemas
 - `skills/` — bundled skill definitions (new skills go to ClawHub)
 
-### Gateway (`src/gateway/`, ~240 files)
+### Gateway (`src/gateway/`)
 
 WebSocket protocol hub. Handles all client connections (apps, web UI, CLI), authentication, rate limiting, and message dispatch. Key file: `server.impl.ts`.
 
@@ -41,7 +41,7 @@ AI model provider integrations (Anthropic, OpenAI, Google, DeepSeek, etc.). Abst
 
 - `src/config/` — config file loading, validation, channel capabilities, auth modes
 - `src/sessions/` — session state and lifecycle
-- `src/memory/` (~103 files) — embedding-based retrieval, context persistence (LanceDB backend)
+- `src/memory/` — embedding-based retrieval, context persistence (LanceDB backend)
 - `src/context-engine/` — context retrieval and augmentation for agent prompts
 
 ### Content Processing
@@ -78,7 +78,7 @@ AI model provider integrations (Anthropic, OpenAI, Google, DeepSeek, etc.). Abst
 | `src/logging/` | Structured logging |
 | `src/infra/` | Port management, networking, process lifecycle |
 
-## Extensions (`extensions/`, ~37 packages)
+## Extensions (`extensions/`)
 
 Channel and feature plugins, each a pnpm workspace package scoped as `@openclaw/<name>`. Pattern:
 
@@ -117,7 +117,7 @@ Dependencies: ElevenLabsKit (voice), Textual (UI rendering).
 
 Xcode project with modular targets:
 
-- **OpenClaw** — menubar app (~230 files), hosts the gateway process
+- **OpenClaw** — menubar app, hosts the gateway process
 - **OpenClawDiscovery** — Bonjour/mDNS network discovery
 - **OpenClawIPC** — inter-process communication daemon
 - **OpenClawMacCLI** — `openclaw-mac` command-line bridge

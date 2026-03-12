@@ -32,7 +32,7 @@ Provider IDs normalized via `normalizeProviderId()` (e.g., `"z.ai"` → `"zai"`,
 
 ## Model Selection
 
-Resolution order in `model-selection.ts`:
+Resolution order in [`model-selection.ts`](../../openclaw-snapshots/20260312/src/agents/model-selection.ts):
 
 1. **Agent-specific override**: `agents.{id}.model.primary`
 2. **Global default**: `agents.defaults.model`
@@ -45,7 +45,7 @@ Model can be string (`"anthropic/claude-opus-4-6"`) or object (`{primary: "...",
 
 ## Fallback Logic
 
-When a model fails, `model-fallback.ts` orchestrates recovery:
+When a model fails, [`model-fallback.ts`](../../openclaw-snapshots/20260312/src/agents/model-fallback.ts) orchestrates recovery:
 
 ```
 Primary Model → fail → Auth Profile Rotation → fail → Next Fallback → ... → Last Resort
@@ -55,11 +55,11 @@ Primary Model → fail → Auth Profile Rotation → fail → Next Fallback → 
 
 **Auth profile rotation**: failed profiles marked with cooldown timer. `isProfileInCooldown()` checks before retry. Cooldown duration escalates per-failure.
 
-**Error classification** (`failover-error.ts`): `auth`, `rate_limit`, `overloaded`, `timeout`, `billing`, `context_overflow`, `model_not_found`, `image_size`, `session_expired`, `unknown`.
+**Error classification** ([`failover-error.ts`](../../openclaw-snapshots/20260312/src/agents/failover-error.ts)): `auth`, `rate_limit`, `overloaded`, `timeout`, `billing`, `context_overflow`, `model_not_found`, `image_size`, `session_expired`, `unknown`.
 
 ## API Key Resolution
 
-Priority order in `model-auth.ts`:
+Priority order in [`model-auth.ts`](../../openclaw-snapshots/20260312/src/agents/model-auth.ts):
 
 1. **Environment variable**: `${VARNAME}` syntax in config
 2. **Auth profile**: stored in `~/.openclaw/agents/{agentId}/profiles.json` (types: `api_key`, `token`, `oauth`)
@@ -103,10 +103,10 @@ Each provider has specific stream wrappers:
 
 | Provider | Wrapper | Key Behavior |
 |----------|---------|-------------|
-| **Anthropic** | `anthropic-stream-wrappers.ts` | Beta header merging, context-1m support, cache retention modes, OAuth key detection |
-| **OpenAI** | `openai-stream-wrappers.ts` | Responses API `store` flag, server-side compaction (`context_management`), service tier selection |
-| **Google** | `google.ts` | Inter-session message prefixing, thought signature sanitization, turn ordering bootstrap, image sanitization |
-| **Others** | `proxy-stream-wrappers.ts` | Generic proxy streaming |
+| **Anthropic** | [`anthropic-stream-wrappers.ts`](../../openclaw-snapshots/20260312/src/agents/anthropic-stream-wrappers.ts) | Beta header merging, context-1m support, cache retention modes, OAuth key detection |
+| **OpenAI** | [`openai-stream-wrappers.ts`](../../openclaw-snapshots/20260312/src/agents/openai-stream-wrappers.ts) | Responses API `store` flag, server-side compaction (`context_management`), service tier selection |
+| **Google** | [`google.ts`](../../openclaw-snapshots/20260312/src/agents/google.ts) | Inter-session message prefixing, thought signature sanitization, turn ordering bootstrap, image sanitization |
+| **Others** | [`proxy-stream-wrappers.ts`](../../openclaw-snapshots/20260312/src/agents/proxy-stream-wrappers.ts) | Generic proxy streaming |
 
 ## Token Counting & Context Window
 
@@ -132,15 +132,15 @@ Each provider has specific stream wrappers:
 
 ## Provider Support Files (`src/providers/`)
 
-A small auxiliary directory (~11 files) with provider-specific logic that doesn't fit in the main agent model routing:
+A small auxiliary directory with provider-specific logic that doesn't fit in the main agent model routing:
 
 | File | Purpose |
 |------|---------|
-| `github-copilot-auth.ts` | Copilot OAuth flow — device code grant, token persistence |
-| `github-copilot-token.ts` | Short-lived token exchange + scheduled refresh (tokens expire frequently) |
-| `github-copilot-models.ts` | Dynamic model discovery from Copilot API (available models vary by subscription) |
+| [`github-copilot-auth.ts`](../../openclaw-snapshots/20260312/src/providers/github-copilot-auth.ts) | Copilot OAuth flow — device code grant, token persistence |
+| [`github-copilot-token.ts`](../../openclaw-snapshots/20260312/src/providers/github-copilot-token.ts) | Short-lived token exchange + scheduled refresh (tokens expire frequently) |
+| [`github-copilot-models.ts`](../../openclaw-snapshots/20260312/src/providers/github-copilot-models.ts) | Dynamic model discovery from Copilot API (available models vary by subscription) |
 | `google-shared.*.ts` | Google/Gemini turn ordering — ensures function call results always follow a user turn (Gemini API requirement) |
-| `kilocode-shared.ts` | Kilocode provider shared utilities |
-| `qwen-portal-oauth.ts` | Qwen/Alibaba ModelStudio OAuth token management |
+| [`kilocode-shared.ts`](../../openclaw-snapshots/20260312/src/providers/kilocode-shared.ts) | Kilocode provider shared utilities |
+| [`qwen-portal-oauth.ts`](../../openclaw-snapshots/20260312/src/providers/qwen-portal-oauth.ts) | Qwen/Alibaba ModelStudio OAuth token management |
 
 These are consumed by the streaming wrappers and model resolution code in `src/agents/`. The separation exists because they contain auth/token lifecycle logic that is provider-specific but not agent-specific.

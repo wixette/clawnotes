@@ -45,7 +45,7 @@ Two extraction modes:
 
 **Pipeline**: receive audio → validate size (skip files < ~512 bytes as silence/noise) → detect codec/sample rate via ffprobe → transcribe → optionally echo transcript back to user for verification.
 
-### Text-to-Speech (`src/tts/tts.ts`, ~800 LOC)
+### Text-to-Speech
 
 **Providers**:
 | Provider | Model | Voices |
@@ -67,7 +67,7 @@ Uses ffmpeg/ffprobe for codec detection, metadata extraction, and audio track ex
 
 ## Media Understanding Pipeline (`src/media-understanding/`)
 
-Orchestrates multi-modal content analysis before passing to agent. ~40 files, ~544 KB.
+Orchestrates multi-modal content analysis before passing to agent.
 
 **Provider registry** — each provider implements a capability interface:
 
@@ -141,19 +141,19 @@ Handles code fences (`` ``` `` and `~~~`), frontmatter, tables, code span preser
 
 | File | Purpose |
 |------|---------|
-| `src/media/constants.ts` | Size limits, kind mapping, MIME allowlists |
-| `src/media/mime.ts` | MIME detection, extension mapping (~197 LOC) |
-| `src/media/input-files.ts` | File/image fetching with limits (~396 LOC) |
-| `src/media/image-ops.ts` | Image resize, HEIC conversion, EXIF (~400 LOC) |
-| `src/media/pdf-extract.ts` | PDF text/image extraction (~105 LOC) |
-| `src/media/store.ts` | Media caching and cleanup (~350 LOC) |
-| `src/media/fetch.ts` | Remote media fetching with guards (~300 LOC) |
-| `src/media/parse.ts` | MEDIA token parsing from output (~262 LOC) |
-| `src/media-understanding/runner.ts` | Main execution engine (~500 LOC) |
-| `src/media-understanding/apply.ts` | Pipeline integration (~500 LOC) |
-| `src/media-understanding/attachments.cache.ts` | Attachment loading/caching (~300 LOC) |
-| `src/tts/tts.ts` | TTS implementation (~800 LOC) |
-| `src/tts/tts-core.ts` | TTS provider logic (~650 LOC) |
-| `src/link-understanding/runner.ts` | URL extraction and processing |
-| `src/markdown/render.ts` | Markdown IR rendering |
-| `src/gateway/chat-attachments.ts` | Attachment normalization |
+| [`src/media/constants.ts`](../openclaw-snapshots/20260312/src/media/constants.ts) | Size limits, kind mapping, MIME allowlists |
+| [`src/media/mime.ts`](../openclaw-snapshots/20260312/src/media/mime.ts) | MIME detection, extension mapping |
+| [`src/media/input-files.ts`](../openclaw-snapshots/20260312/src/media/input-files.ts) | File/image fetching with limits |
+| [`src/media/image-ops.ts`](../openclaw-snapshots/20260312/src/media/image-ops.ts) | Image resize, HEIC conversion, EXIF |
+| [`src/media/pdf-extract.ts`](../openclaw-snapshots/20260312/src/media/pdf-extract.ts) | PDF text/image extraction |
+| [`src/media/store.ts`](../openclaw-snapshots/20260312/src/media/store.ts) | Media caching and cleanup |
+| [`src/media/fetch.ts`](../openclaw-snapshots/20260312/src/media/fetch.ts) | Remote media fetching with guards |
+| [`src/media/parse.ts`](../openclaw-snapshots/20260312/src/media/parse.ts) | MEDIA token parsing from output |
+| [`src/media-understanding/runner.ts`](../openclaw-snapshots/20260312/src/media-understanding/runner.ts) | Main execution engine |
+| [`src/media-understanding/apply.ts`](../openclaw-snapshots/20260312/src/media-understanding/apply.ts) | Pipeline integration |
+| [`src/media-understanding/attachments.cache.ts`](../openclaw-snapshots/20260312/src/media-understanding/attachments.cache.ts) | Attachment loading/caching |
+| [`src/tts/tts.ts`](../openclaw-snapshots/20260312/src/tts/tts.ts) | TTS implementation |
+| [`src/tts/tts-core.ts`](../openclaw-snapshots/20260312/src/tts/tts-core.ts) | TTS provider logic |
+| [`src/link-understanding/runner.ts`](../openclaw-snapshots/20260312/src/link-understanding/runner.ts) | URL extraction and processing |
+| [`src/markdown/render.ts`](../openclaw-snapshots/20260312/src/markdown/render.ts) | Markdown IR rendering |
+| [`src/gateway/chat-attachments.ts`](../openclaw-snapshots/20260312/src/gateway/chat-attachments.ts) | Attachment normalization |

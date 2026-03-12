@@ -134,16 +134,16 @@ Available in ACP sessions: `/help`, `/commands`, `/status`, `/context`, `/whoami
 
 | File | Purpose |
 |------|---------|
-| `src/acp/server.ts` | ACP server — gateway WebSocket + stdio listener |
-| `src/acp/client.ts` | ACP client spawner with tool permission handling |
-| `src/acp/translator.ts` | Protocol translation (ACP ↔ gateway RPC) |
-| `src/acp/session.ts` | In-memory ACP session store (UUID map, idle reaping) |
-| `src/acp/session-mapper.ts` | Session key/label resolution via gateway |
-| `src/acp/commands.ts` | Slash command definitions |
-| `src/acp/policy.ts` | ACP policy gates (enabled, allowedAgents) |
-| `src/acp/persistent-bindings.resolve.ts` | Binding matching (channel → session) |
-| `src/acp/persistent-bindings.route.ts` | Binding route application |
-| `src/acp/persistent-bindings.lifecycle.ts` | Binding session creation/reuse |
-| `src/acp/runtime/types.ts` | AcpRuntime interface |
-| `src/acp/runtime/registry.ts` | Runtime backend registration |
-| `src/acp/control-plane/manager.core.ts` | Control-plane session + turn orchestration |
+| [`src/acp/server.ts`](../openclaw-snapshots/20260312/src/acp/server.ts) | ACP server — gateway WebSocket + stdio listener |
+| [`src/acp/client.ts`](../openclaw-snapshots/20260312/src/acp/client.ts) | ACP client spawner with tool permission handling |
+| [`src/acp/translator.ts`](../openclaw-snapshots/20260312/src/acp/translator.ts) | Protocol translation (ACP ↔ gateway RPC) |
+| [`src/acp/session.ts`](../openclaw-snapshots/20260312/src/acp/session.ts) | In-memory ACP session store (UUID map, idle reaping) |
+| [`src/acp/session-mapper.ts`](../openclaw-snapshots/20260312/src/acp/session-mapper.ts) | Session key/label resolution via gateway |
+| [`src/acp/commands.ts`](../openclaw-snapshots/20260312/src/acp/commands.ts) | Slash command definitions |
+| [`src/acp/policy.ts`](../openclaw-snapshots/20260312/src/acp/policy.ts) | ACP policy gates (enabled, allowedAgents) |
+| [`src/acp/persistent-bindings.resolve.ts`](../openclaw-snapshots/20260312/src/acp/persistent-bindings.resolve.ts) | Binding matching (channel → session) |
+| [`src/acp/persistent-bindings.route.ts`](../openclaw-snapshots/20260312/src/acp/persistent-bindings.route.ts) | Binding route application |
+| [`src/acp/persistent-bindings.lifecycle.ts`](../openclaw-snapshots/20260312/src/acp/persistent-bindings.lifecycle.ts) | Binding session creation/reuse |
+| [`src/acp/runtime/types.ts`](../openclaw-snapshots/20260312/src/acp/runtime/types.ts) | AcpRuntime interface |
+| [`src/acp/runtime/registry.ts`](../openclaw-snapshots/20260312/src/acp/runtime/registry.ts) | Runtime backend registration |
+| [`src/acp/control-plane/manager.core.ts`](../openclaw-snapshots/20260312/src/acp/control-plane/manager.core.ts) | Control-plane session + turn orchestration |

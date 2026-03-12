@@ -8,7 +8,7 @@ Tools are the agent's interface to the outside world — file operations, shell 
 
 Tools use TypeBox schemas for parameter validation. Each tool has `name`, `description`, `parameters` schema, and `execute` function. Factory functions (e.g., `createBrowserTool()`, `createWebFetchTool()`) take configuration and return `AnyAgentTool`.
 
-`createOpenClawTools()` in `src/agents/openclaw-tools.ts` assembles all built-in tools. Plugin tools loaded via `resolvePluginTools()` from `src/plugins/tools.ts`, marked with `pluginId` and `optional` flag.
+`createOpenClawTools()` in [`src/agents/openclaw-tools.ts`](../../openclaw-snapshots/20260312/src/agents/openclaw-tools.ts) assembles all built-in tools. Plugin tools loaded via `resolvePluginTools()` from [`src/plugins/tools.ts`](../../openclaw-snapshots/20260312/src/plugins/tools.ts), marked with `pluginId` and `optional` flag.
 
 ## Built-in Tool Catalog
 
@@ -80,7 +80,7 @@ Default restricted: `cron`, `gateway`, `nodes`, `whatsapp_login`. `applyOwnerOnl
 
 ## Exec Approval System
 
-Shell commands go through an approval flow (`src/infra/exec-approvals.ts`):
+Shell commands go through an approval flow ([`src/infra/exec-approvals.ts`](../../openclaw-snapshots/20260312/src/infra/exec-approvals.ts)):
 
 - **Security modes**: `deny` (blocked), `allowlist` (safe-bin check), `full` (allow all)
 - **Ask modes**: `off` (no prompt), `on-miss` (ask if not in allowlist), `always`
@@ -90,7 +90,7 @@ Shell commands go through an approval flow (`src/infra/exec-approvals.ts`):
 
 ## Loop Detection
 
-Detectors in `pi-tools.before-tool-call.ts`:
+Detectors in [`pi-tools.before-tool-call.ts`](../../openclaw-snapshots/20260312/src/agents/pi-tools.before-tool-call.ts):
 
 | Detector | What it catches |
 |----------|----------------|

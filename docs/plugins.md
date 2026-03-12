@@ -1,6 +1,6 @@
 # Plugin System
 
-Plugin discovery, loading, lifecycle, and SDK. Spans `src/plugins/` (~85 files), `src/plugin-sdk/` (~112 files), and `src/hooks/` (~48 files).
+Plugin discovery, loading, lifecycle, and SDK. Implementation spans `src/plugins/`, `src/plugin-sdk/`, and `src/hooks/`.
 
 ## Plugin Discovery
 
@@ -239,13 +239,13 @@ extensions/discord/
 
 | File | Purpose |
 |------|---------|
-| `src/plugins/discovery.ts` | Candidate scanning across 4 origins (~735 LOC) |
-| `src/plugins/loader.ts` | Jiti-based module loading (~829 LOC) |
-| `src/plugins/manifest.ts` | Manifest parsing + validation |
-| `src/plugins/types.ts` | Plugin API types + hook event types (~893 LOC) |
-| `src/plugins/registry.ts` | Central plugin registry (~600 LOC) |
-| `src/plugins/hooks.ts` | Hook execution runner |
-| `src/plugins/tools.ts` | Plugin tool resolution |
-| `src/plugins/manifest-registry.ts` | Manifest dedup cache |
-| `src/plugin-sdk/index.ts` | Public SDK exports |
-| `src/hooks/internal-hooks.ts` | Core internal hook pipeline (~421 LOC) |
+| [`src/plugins/discovery.ts`](../openclaw-snapshots/20260312/src/plugins/discovery.ts) | Candidate scanning across 4 origins |
+| [`src/plugins/loader.ts`](../openclaw-snapshots/20260312/src/plugins/loader.ts) | Jiti-based module loading |
+| [`src/plugins/manifest.ts`](../openclaw-snapshots/20260312/src/plugins/manifest.ts) | Manifest parsing + validation |
+| [`src/plugins/types.ts`](../openclaw-snapshots/20260312/src/plugins/types.ts) | Plugin API types + hook event types |
+| [`src/plugins/registry.ts`](../openclaw-snapshots/20260312/src/plugins/registry.ts) | Central plugin registry |
+| [`src/plugins/hooks.ts`](../openclaw-snapshots/20260312/src/plugins/hooks.ts) | Hook execution runner |
+| [`src/plugins/tools.ts`](../openclaw-snapshots/20260312/src/plugins/tools.ts) | Plugin tool resolution |
+| [`src/plugins/manifest-registry.ts`](../openclaw-snapshots/20260312/src/plugins/manifest-registry.ts) | Manifest dedup cache |
+| [`src/plugin-sdk/index.ts`](../openclaw-snapshots/20260312/src/plugin-sdk/index.ts) | Public SDK exports |
+| [`src/hooks/internal-hooks.ts`](../openclaw-snapshots/20260312/src/hooks/internal-hooks.ts) | Core internal hook pipeline |

@@ -1,20 +1,6 @@
 # Auto-Reply System
 
-The largest "other" subsystem (~287 files). Handles asynchronous message processing, queue management, broadcast groups, slash commands, and reply delivery. This is the layer between "message arrives" and "agent runs" — it decides *when*, *how*, and *whether* the agent should respond.
-
-## Why 287 Files?
-
-| Area | Files | Reason |
-|------|-------|--------|
-| Agent execution | ~60 | Payload building, tool handling, memory, streaming, fallback |
-| Queue system | ~8 | 6 queue modes, dedup, drain, drop policies |
-| Group chat | ~40 | Per-channel group semantics (Telegram topics, Slack threads, Discord guilds) |
-| Commands | ~50 | 300+ slash commands with auth, gates, and per-channel aliases |
-| Reply delivery & streaming | ~30 | Block streaming, coalescing, threading, audio formatting |
-| Session & inbound | ~15 | Dedup, sanitization, context finalization |
-| Directives | ~10 | Inline `/queue`, `/think`, `/reason` parsing |
-| Abort & control | ~10 | Multilingual stop detection, cutoff persistence |
-| Tests | ~88 | 52% test ratio |
+Handles asynchronous message processing, queue management, broadcast groups, slash commands, and reply delivery. This is the layer between "message arrives" and "agent runs" — it decides *when*, *how*, and *whether* the agent should respond.
 
 ## Pipeline Overview
 
@@ -182,19 +168,19 @@ Detects "stop" in 20+ languages (78+ trigger phrases including "stop", "esc", "�
 
 | File | Purpose |
 |------|---------|
-| `src/auto-reply/reply/get-reply.ts` | Main pipeline entry point |
-| `src/auto-reply/reply/get-reply-run.ts` | Execute reply with directives |
-| `src/auto-reply/reply/agent-runner.ts` | Agent execution orchestrator |
-| `src/auto-reply/reply/agent-runner-execution.ts` | Fallback retry loop |
-| `src/auto-reply/reply/queue/types.ts` | QueueMode, QueueSettings, FollowupRun |
-| `src/auto-reply/reply/queue/enqueue.ts` | Enqueue with dedup + drop policy |
-| `src/auto-reply/reply/queue/drain.ts` | Async queue drain loop |
-| `src/auto-reply/reply/groups.ts` | Group context, activation, mention detection |
-| `src/auto-reply/reply/abort.ts` | Abort trigger detection + execution |
-| `src/auto-reply/reply/reply-delivery.ts` | Route reply to channel |
-| `src/auto-reply/reply/block-reply-pipeline.ts` | Streaming payload builder |
-| `src/auto-reply/commands-registry.ts` | 300+ command definitions |
-| `src/auto-reply/commands-registry.data.ts` | Command metadata (21 KB) |
-| `src/auto-reply/reply/session.ts` | Session state init/load |
-| `src/auto-reply/fallback-state.ts` | Fallback attempt tracking |
-| `src/auto-reply/send-policy.ts` | Send policy parsing |
+| [`src/auto-reply/reply/get-reply.ts`](../openclaw-snapshots/20260312/src/auto-reply/reply/get-reply.ts) | Main pipeline entry point |
+| [`src/auto-reply/reply/get-reply-run.ts`](../openclaw-snapshots/20260312/src/auto-reply/reply/get-reply-run.ts) | Execute reply with directives |
+| [`src/auto-reply/reply/agent-runner.ts`](../openclaw-snapshots/20260312/src/auto-reply/reply/agent-runner.ts) | Agent execution orchestrator |
+| [`src/auto-reply/reply/agent-runner-execution.ts`](../openclaw-snapshots/20260312/src/auto-reply/reply/agent-runner-execution.ts) | Fallback retry loop |
+| [`src/auto-reply/reply/queue/types.ts`](../openclaw-snapshots/20260312/src/auto-reply/reply/queue/types.ts) | QueueMode, QueueSettings, FollowupRun |
+| [`src/auto-reply/reply/queue/enqueue.ts`](../openclaw-snapshots/20260312/src/auto-reply/reply/queue/enqueue.ts) | Enqueue with dedup + drop policy |
+| [`src/auto-reply/reply/queue/drain.ts`](../openclaw-snapshots/20260312/src/auto-reply/reply/queue/drain.ts) | Async queue drain loop |
+| [`src/auto-reply/reply/groups.ts`](../openclaw-snapshots/20260312/src/auto-reply/reply/groups.ts) | Group context, activation, mention detection |
+| [`src/auto-reply/reply/abort.ts`](../openclaw-snapshots/20260312/src/auto-reply/reply/abort.ts) | Abort trigger detection + execution |
+| [`src/auto-reply/reply/reply-delivery.ts`](../openclaw-snapshots/20260312/src/auto-reply/reply/reply-delivery.ts) | Route reply to channel |
+| [`src/auto-reply/reply/block-reply-pipeline.ts`](../openclaw-snapshots/20260312/src/auto-reply/reply/block-reply-pipeline.ts) | Streaming payload builder |
+| [`src/auto-reply/commands-registry.ts`](../openclaw-snapshots/20260312/src/auto-reply/commands-registry.ts) | 300+ command definitions |
+| [`src/auto-reply/commands-registry.data.ts`](../openclaw-snapshots/20260312/src/auto-reply/commands-registry.data.ts) | Command metadata |
+| [`src/auto-reply/reply/session.ts`](../openclaw-snapshots/20260312/src/auto-reply/reply/session.ts) | Session state init/load |
+| [`src/auto-reply/fallback-state.ts`](../openclaw-snapshots/20260312/src/auto-reply/fallback-state.ts) | Fallback attempt tracking |
+| [`src/auto-reply/send-policy.ts`](../openclaw-snapshots/20260312/src/auto-reply/send-policy.ts) | Send policy parsing |

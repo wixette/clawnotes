@@ -1,8 +1,8 @@
-# Infrastructure (`src/infra/`)
+# Infrastructure
 
-The operational layer (~378 files, ~52% tests). Handles execution security, outbound messaging, process lifecycle, networking, update mechanism, heartbeat/analytics, and filesystem safety.
+The operational layer. Handles execution security, outbound messaging, process lifecycle, networking, update mechanism, heartbeat/analytics, and filesystem safety.
 
-## Execution Approval System (~32 files)
+## Execution Approval System
 
 The most complex subsystem within infra — controls which shell commands agents can run.
 
@@ -40,7 +40,7 @@ Whitelisted binaries (mv, cp, rm, mkdir, ls, chmod, etc.) with per-binary argume
 
 Forwards requests with env, cwd, binding context (agentId, sessionKey). Persists "allow always" decisions. Skill executables auto-allowed when `autoAllowSkills=true`.
 
-## Outbound Messaging (~59 files)
+## Outbound Messaging
 
 Message delivery pipeline from agent to channel.
 
@@ -70,7 +70,7 @@ Track delivery in session binding
 - **Tool actions**: `message-action-runner.ts` (channel-specific actions like reactions, pins)
 - **Delivery queue**: `delivery-queue.ts` (FIFO buffer with retry + exponential backoff)
 
-## Process Lifecycle & Daemon Management (~13 files)
+## Process Lifecycle & Daemon Management
 
 ### Graceful Restart
 
@@ -100,9 +100,9 @@ Detached respawn: spawn fresh child with same argv, detach, exit
 
 Detects supervisor context (`OPENCLAW_NO_RESPAWN=1`) to avoid orphaned processes. Signal handlers release locks on SIGINT/SIGTERM.
 
-## Networking (~14 files in `net/`)
+## Networking
 
-### SSRF Prevention (`net/ssrf.ts`, ~364 LOC)
+### SSRF Prevention (`net/ssrf.ts`)
 
 Comprehensive IP/hostname blocking:
 
@@ -120,14 +120,14 @@ Comprehensive IP/hostname blocking:
 - **Fetch guards**: request interception via undici global dispatcher
 - **mDNS/Bonjour**: service discovery — macOS `dns-sd`, Linux `avahi-browse`, Tailnet DNS fallback
 
-## Port Management (~6 files)
+## Port Management
 
 - Detect port availability
 - On EADDRINUSE: `inspectPortUsage()` via lsof → identify PID, process name, user
 - Friendly error with port owner details and `--port <free>` suggestion
 - Detects if another OpenClaw instance is already running
 
-## Update Mechanism (~10 files)
+## Update Mechanism
 
 ### Detection
 
@@ -146,7 +146,7 @@ Comprehensive IP/hostname blocking:
 
 Auto-detects pnpm, bun, npm from lockfiles and project structure.
 
-## Heartbeat & Analytics (~37 files)
+## Heartbeat & Analytics
 
 ### Heartbeat Runner
 
@@ -157,9 +157,9 @@ Periodic "keep-alive" prompts to agents (configurable interval). Active hours fi
 - Parse session transcripts → accumulate token usage per provider
 - Daily rollups, latency stats
 - Per-provider API usage fetching (Claude, Codex, Copilot, Gemini, ZAI, Minimax)
-- ~25 files for provider-specific usage reporting
+- Per-provider API usage fetching and reporting
 
-## Filesystem Safety (~15 files)
+## Filesystem Safety
 
 - **Boundary paths**: `boundary-path.ts` ensures reads stay within allowed root
 - **Safe extraction**: `archive.ts` validates symlinks during tar/zip extraction
@@ -167,14 +167,14 @@ Periodic "keep-alive" prompts to agents (configurable interval). Active hours fi
 - **Atomic writes**: `fs-pinned-write-helper.ts` — temp file + rename for crash safety
 - **Staged extraction**: unpack to staging dir, validate, then move to target
 
-## Device & Pairing (~10 files)
+## Device & Pairing
 
 - Device identity: SHA-256 based device ID
 - Auth store: `~/.openclaw/identity/device-auth.json` (mode 0o600)
 - Per-role token storage with scope tracking
 - Pairing flow: token exchange, pending approval, file-based persistence
 
-## Utilities (~80+ files)
+## Utilities
 
 Retry/backoff, fixed-window rate limiting, file locking, environment variable handling, dotenv loading, path safety guards, SSH config/tunnel/SCP, Tailscale integration, TLS fingerprinting, clipboard access, machine naming, OS summary, diagnostic/system events.
 
@@ -182,21 +182,21 @@ Retry/backoff, fixed-window rate limiting, file locking, environment variable ha
 
 | File | Purpose |
 |------|---------|
-| `src/infra/exec-approvals-allowlist.ts` | Allowlist pattern matching |
-| `src/infra/exec-approvals-analysis.ts` | Shell command parsing + analysis |
-| `src/infra/exec-safe-bin-policy.ts` | Safe binary profiles + arg validation |
-| `src/infra/exec-obfuscation-detect.ts` | Shell obfuscation detection |
-| `src/infra/exec-approval-forwarder.ts` | Approval request forwarding |
-| `src/infra/outbound/deliver.ts` | Outbound message delivery |
-| `src/infra/outbound/delivery-queue.ts` | Delivery queue with retry |
-| `src/infra/restart.ts` | Graceful restart orchestration |
-| `src/infra/process-respawn.ts` | Detached process respawn |
-| `src/infra/net/ssrf.ts` | SSRF prevention (~364 LOC) |
-| `src/infra/net/proxy-env.ts` | Proxy environment handling |
-| `src/infra/bonjour-discovery.ts` | mDNS service discovery |
-| `src/infra/update-check.ts` | Version checking |
-| `src/infra/heartbeat-runner.ts` | Heartbeat orchestration |
-| `src/infra/session-cost-usage.ts` | Token usage parsing |
-| `src/infra/archive.ts` | Safe archive extraction |
-| `src/infra/device-identity.ts` | Device ID generation |
-| `src/infra/fixed-window-rate-limit.ts` | Rate limiter |
+| [`src/infra/exec-approvals-allowlist.ts`](../openclaw-snapshots/20260312/src/infra/exec-approvals-allowlist.ts) | Allowlist pattern matching |
+| [`src/infra/exec-approvals-analysis.ts`](../openclaw-snapshots/20260312/src/infra/exec-approvals-analysis.ts) | Shell command parsing + analysis |
+| [`src/infra/exec-safe-bin-policy.ts`](../openclaw-snapshots/20260312/src/infra/exec-safe-bin-policy.ts) | Safe binary profiles + arg validation |
+| [`src/infra/exec-obfuscation-detect.ts`](../openclaw-snapshots/20260312/src/infra/exec-obfuscation-detect.ts) | Shell obfuscation detection |
+| [`src/infra/exec-approval-forwarder.ts`](../openclaw-snapshots/20260312/src/infra/exec-approval-forwarder.ts) | Approval request forwarding |
+| [`src/infra/outbound/deliver.ts`](../openclaw-snapshots/20260312/src/infra/outbound/deliver.ts) | Outbound message delivery |
+| [`src/infra/outbound/delivery-queue.ts`](../openclaw-snapshots/20260312/src/infra/outbound/delivery-queue.ts) | Delivery queue with retry |
+| [`src/infra/restart.ts`](../openclaw-snapshots/20260312/src/infra/restart.ts) | Graceful restart orchestration |
+| [`src/infra/process-respawn.ts`](../openclaw-snapshots/20260312/src/infra/process-respawn.ts) | Detached process respawn |
+| [`src/infra/net/ssrf.ts`](../openclaw-snapshots/20260312/src/infra/net/ssrf.ts) | SSRF prevention |
+| [`src/infra/net/proxy-env.ts`](../openclaw-snapshots/20260312/src/infra/net/proxy-env.ts) | Proxy environment handling |
+| [`src/infra/bonjour-discovery.ts`](../openclaw-snapshots/20260312/src/infra/bonjour-discovery.ts) | mDNS service discovery |
+| [`src/infra/update-check.ts`](../openclaw-snapshots/20260312/src/infra/update-check.ts) | Version checking |
+| [`src/infra/heartbeat-runner.ts`](../openclaw-snapshots/20260312/src/infra/heartbeat-runner.ts) | Heartbeat orchestration |
+| [`src/infra/session-cost-usage.ts`](../openclaw-snapshots/20260312/src/infra/session-cost-usage.ts) | Token usage parsing |
+| [`src/infra/archive.ts`](../openclaw-snapshots/20260312/src/infra/archive.ts) | Safe archive extraction |
+| [`src/infra/device-identity.ts`](../openclaw-snapshots/20260312/src/infra/device-identity.ts) | Device ID generation |
+| [`src/infra/fixed-window-rate-limit.ts`](../openclaw-snapshots/20260312/src/infra/fixed-window-rate-limit.ts) | Rate limiter |
