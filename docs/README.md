@@ -2,6 +2,8 @@
 
 A structural guide to the OpenClaw codebase. OpenClaw is a personal AI assistant gateway that routes messages between messaging channels and AI model providers, with companion apps on macOS, iOS, and Android.
 
+See also: **[System Flow](system-flow.md)** — end-to-end message lifecycle diagram.
+
 ## Core Runtime ([`src/`](../openclaw-snapshots/20260312/src/))
 
 The gateway is a Node.js 22+ TypeScript (ESM) process. Entry point: [`src/entry.ts`](../openclaw-snapshots/20260312/src/entry.ts) → [`src/cli/program/build-program.ts`](../openclaw-snapshots/20260312/src/cli/program/build-program.ts) (Commander.js CLI).
