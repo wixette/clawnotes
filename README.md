@@ -2,6 +2,8 @@
 
 Tech notes about the [OpenClaw](https://github.com/openclaw/openclaw) codebase — an open-source personal AI assistant gateway.
 
+**[简体中文版](README.zh-CN.md)**
+
 ## Documentation
 
 **[docs/](docs/)** — All tech notes, organized by subsystem.
