@@ -18,7 +18,7 @@ OpenClaw **直接嵌入 Pi** 到其 Agent 运行时中（因此称为 "pi-embedd
 - **Agent 作用域**解析配置属性 → Pi 运行器执行它们
 
 ```
-Agent Config → resolveAgentConfig() → Pi Embedded Runner → Model API
+Agent 配置 → resolveAgentConfig() → Pi 嵌入式运行器 → Model API
 ```
 
 运行时类型：

@@ -5,48 +5,48 @@
 ## 典型会话流程（端到端）
 
 ```
-User sends message (via any channel)
+用户发送消息（通过任意频道）
   ↓
-Gateway validates, parses attachments, resolves sessionKey
+网关校验、解析附件、解析 sessionKey
   ↓
-Session Store lookup (from 45s cache or disk)
-  ├─ Existing session → load SessionEntry
-  └─ New session → create UUID, allocate JSONL transcript file
+会话存储查找（从 45 秒缓存或磁盘）
+  ├─ 已有会话 → 加载 SessionEntry
+  └─ 新会话 → 创建 UUID，分配 JSONL 会话记录文件
   ↓
-acquireSessionWriteLock() → file-based PID lock on {sessionFile}.lock
+acquireSessionWriteLock() → 基于文件的 PID 锁，位于 {sessionFile}.lock
   ↓
 SessionManager.open(sessionFile)
-  ├─ Parse JSONL header + all message lines
-  ├─ Build in-memory DAG via parentId chain
-  └─ Track leafId for next append
+  ├─ 解析 JSONL 头部 + 所有消息行
+  ├─ 通过 parentId 链构建内存 DAG
+  └─ 追踪 leafId 用于下次追加
   ↓
 prepareSessionManagerForRun()
-  └─ Reset stale sessions (header-only, no assistant message yet)
+  └─ 重置过期会话（仅有头部，尚无 Assistant 消息）
   ↓
-Append user message to transcript (JSONL)
+追加用户消息到会话记录（JSONL）
   ↓
-Context Assembly Pipeline (see below)
+上下文组装管道（见下文）
   ↓
-Build system prompt (base + agent config + bootstrap files + skills)
+构建系统提示词（基础 + Agent 配置 + 引导文件 + 技能）
   ↓
-agent.start(messages) → stream to model API
+agent.start(messages) → 流式传输到模型 API
   ↓
-Model generates response (text + tool calls)
+模型生成响应（文本 + 工具调用）
   ↓
-For each tool call:
-  ├─ Execute tool
-  ├─ Append tool result to transcript (as user-role message)
-  └─ Feed result back into context for next model turn
+对每个工具调用：
+  ├─ 执行工具
+  ├─ 追加工具结果到会话记录（作为 user 角色消息）
+  └─ 将结果反馈到上下文用于下一轮模型调用
   ↓
-Append final assistant message to transcript
+追加最终 Assistant 消息到会话记录
   ↓
-Release write lock
+释放写锁
   ↓
-Update SessionEntry (updatedAt, totalTokens, compactionCount)
+更新 SessionEntry（updatedAt、totalTokens、compactionCount）
   ↓
-Save session store to disk + update cache
+保存会话存储到磁盘 + 更新缓存
   ↓
-Return formatted response to channel
+返回格式化响应到频道
 ```
 
 ## 会话存储与持久化
@@ -177,11 +177,11 @@ Return formatted response to channel
 **溢出恢复循环**，位于 `pi-embedded-runner/run.ts`：
 
 ```
-Attempt 1: Run compaction → retry prompt
-Attempt 2: Run compaction again → retry prompt
-Attempt 3: Run compaction again → retry prompt
-If still overflowing: try tool result truncation → retry
-If still overflowing: give up, return error
+尝试 1：运行压缩 → 重试提示词
+尝试 2：再次运行压缩 → 重试提示词
+尝试 3：再次运行压缩 → 重试提示词
+如果仍然溢出：尝试工具结果截断 → 重试
+如果仍然溢出：放弃，返回错误
 ```
 
 最大 `MAX_OVERFLOW_COMPACTION_ATTEMPTS = 3`。每次压缩有 5 分钟安全超时。
@@ -332,27 +332,27 @@ Markdown 文件通过 `chunkMarkdown()` 分割：
 当 Agent 调用 `memory_search(query)` 时：
 
 ```
-Query
+查询
   ↓
-extractKeywords() — tokenize, remove multilingual stop words (EN/ES/PT/AR/KO/JA/ZH),
-                    handle CJK n-grams, strip particles
+extractKeywords() — 分词，移除多语言停用词（EN/ES/PT/AR/KO/JA/ZH），
+                    处理 CJK n-gram，去除助词
   ↓
-┌─────────────────────────────┐  ┌──────────────────────────────┐
-│ Vector Search (parallel)    │  │ Keyword Search (parallel)    │
-│                             │  │                              │
-│ Embed query → cosine sim    │  │ FTS5 MATCH → BM25 ranking   │
-│ via sqlite-vec or in-memory │  │ score = rank / (1 + rank)    │
-│ Score range: [0, 1]         │  │ Score range: [0, 1]          │
-└─────────────┬───────────────┘  └──────────────┬───────────────┘
-              ↓                                  ↓
+┌──────────────────────────────┐  ┌──────────────────────────────┐
+│ 向量搜索（并行）              │  │ 关键词搜索（并行）            │
+│                              │  │                              │
+│ 嵌入查询 → 余弦相似度        │  │ FTS5 MATCH → BM25 排名       │
+│ 通过 sqlite-vec 或内存计算   │  │ score = rank / (1 + rank)    │
+│ 分数范围：[0, 1]             │  │ 分数范围：[0, 1]              │
+└──────────────┬───────────────┘  └──────────────┬───────────────┘
+               ↓                                  ↓
         mergeHybridResults()
-          ├─ Deduplicate by chunk ID
-          ├─ Weighted score: 0.7 × vectorScore + 0.3 × textScore
-          ├─ Apply temporal decay (if enabled)
-          ├─ Apply MMR re-ranking (if enabled)
-          └─ Sort by final score descending
+          ├─ 按 chunk ID 去重
+          ├─ 加权分数：0.7 × vectorScore + 0.3 × textScore
+          ├─ 应用时间衰减（若启用）
+          ├─ 应用 MMR 重排序（若启用）
+          └─ 按最终分数降序排列
               ↓
-        Return top K results (path, startLine, endLine, score, snippet)
+        返回 top K 结果 (path, startLine, endLine, score, snippet)
 ```
 
 如果没有可用的 Embedding Provider，则降级为仅 FTS 搜索并进行关键词扩展。
@@ -391,23 +391,23 @@ extractKeywords() — tokenize, remove multilingual stop words (EN/ES/PT/AR/KO/J
 将短期和长期记忆整合起来——以下是典型提示处理中两者的交互方式：
 
 ```
-User message arrives
+用户消息到达
   ↓
-SHORT-TERM: Load transcript → history limit → sanitize → assemble context
+短期记忆：加载会话记录 → 历史限制 → 清理 → 组装上下文
   ↓
-LONG-TERM: If agent decides to search memory (tool call):
-  ├─ memory_search(query) → hybrid search → top K chunks
-  ├─ memory_get(path, lines) → full content retrieval
-  └─ Results returned as tool results → added to context
+长期记忆：如果 Agent 决定搜索记忆（工具调用）：
+  ├─ memory_search(query) → 混合搜索 → 前 K 个 chunk
+  ├─ memory_get(path, lines) → 完整内容检索
+  └─ 结果作为工具结果返回 → 添加到上下文
   ↓
-Model generates response using both:
-  ├─ Short-term: recent conversation history (in context window)
-  └─ Long-term: retrieved memory chunks (via tool results in context)
+模型使用两者生成响应：
+  ├─ 短期：近期对话历史（在上下文窗口内）
+  └─ 长期：检索到的记忆 chunk（通过上下文中的工具结果）
   ↓
-If context overflows:
-  ├─ Compaction summarizes old turns (short-term memory compression)
-  ├─ But long-term memory remains searchable (persisted in SQLite)
-  └─ After compaction, key facts survive in structured summary sections
+如果上下文溢出：
+  ├─ 压缩总结旧轮次（短期记忆压缩）
+  ├─ 但长期记忆仍可搜索（持久化在 SQLite 中）
+  └─ 压缩后，关键事实在结构化摘要章节中存留
 ```
 
 关键区别：

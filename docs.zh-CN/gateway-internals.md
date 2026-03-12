@@ -9,29 +9,29 @@ WebSocket 协议中枢。所有客户端——CLI、TUI、Web UI、伴侣应用�
 ```
 startGatewayServer(port, options)
   ↓
-Load + validate config, migrate legacy configs
+加载并校验配置，迁移旧版配置
   ↓
-activateRuntimeSecrets() → resolve secret references
+activateRuntimeSecrets() → 解析密钥引用
   ↓
-ensureGatewayStartupAuth() → generate tokens if missing
+ensureGatewayStartupAuth() → 如缺失则生成令牌
   ↓
-loadGatewayTlsRuntime() → load or auto-generate TLS certs
+loadGatewayTlsRuntime() → 加载或自动生成 TLS 证书
   ↓
-createChannelManager() → initialize channel plugins
+createChannelManager() → 初始化频道插件
   ↓
-loadGatewayPlugins() → discover + load extensions
+loadGatewayPlugins() → 发现并加载扩展
   ↓
-Create auth rate limiters (general + browser)
+创建认证限流器（通用 + 浏览器）
   ↓
-resolveGatewayListenHosts() → bind IPv4/IPv6 loopback aliases
+resolveGatewayListenHosts() → 绑定 IPv4/IPv6 回环别名
   ↓
-For each host: create HTTP(S) server + WebSocketServer
+对每个主机：创建 HTTP(S) 服务器 + WebSocketServer
   ↓
-Attach upgrade handler → start accepting connections
+附加升级处理器 → 开始接受连接
   ↓
-Start maintenance timers (health, keepalive, cleanup)
+启动维护定时器（健康检查、心跳保活、清理）
   ↓
-Apply lane concurrency limits from config
+从配置中应用通道并发限制
 ```
 
 ### HTTP 服务器创建
@@ -55,7 +55,7 @@ Apply lane concurrency limits from config
 **响应**（服务端 → 客户端）：
 ```json
 {"type": "res", "id": "req-123", "ok": true, "result": {...}}
-// or on error:
+// 或错误时：
 {"type": "res", "id": "req-123", "ok": false, "error": {"code": 403, "message": "..."}}
 ```
 
@@ -73,13 +73,13 @@ Apply lane concurrency limits from config
 
 ```typescript
 ConnectParams = {
-  minProtocol, maxProtocol,                    // version negotiation
+  minProtocol, maxProtocol,                    // 版本协商
   client: {id, displayName?, version, platform, deviceFamily?, mode, instanceId?},
-  role: "operator" | "node",                    // authorization role
-  scopes: string[],                             // permission scopes
-  device?: {id, publicKey, signature, signedAt, nonce},  // device identity
-  auth?: {token?, deviceToken?, password?},     // credentials
-  caps?, commands?, permissions?, pathEnv?,     // capability declarations
+  role: "operator" | "node",                    // 授权角色
+  scopes: string[],                             // 权限范围
+  device?: {id, publicKey, signature, signedAt, nonce},  // 设备身份
+  auth?: {token?, deviceToken?, password?},     // 凭据
+  caps?, commands?, permissions?, pathEnv?,     // 能力声明
 }
 ```
 
@@ -95,17 +95,17 @@ AJV 编译的 schema 在消息处理期间同步校验所有帧。`formatValidat
 ## 连接状态机
 
 ```
-[HTTP Upgrade accepted]
+[HTTP Upgrade 已接受]
     ↓
-[PENDING] — handshake timer = 10s
-  ├── Challenge sent with nonce
-  └── Waiting for connect request
+[PENDING] — 握手定时器 = 10s
+  ├── 已发送带 nonce 的质询
+  └── 等待 connect 请求
     ↓
-  (connect request arrives, validated, auth passes)
+  （connect 请求到达，校验通过，认证通过）
     ↓
-[CONNECTED] — handshake timer cleared, normal RPC handling
+[CONNECTED] — 握手定时器已清除，正常 RPC 处理
     ↓
-[CLOSED] — handshake timeout / invalid frame / auth failure / socket error
+[CLOSED] — 握手超时 / 无效帧 / 认证失败 / socket 错误
 ```
 
 ### 每连接状态
@@ -113,11 +113,11 @@ AJV 编译的 schema 在消息处理期间同步校验所有帧。`formatValidat
 ```typescript
 type GatewayWsClient = {
   socket: WebSocket,
-  connect: ConnectParams,       // role, scopes, device, client info
-  connId: string,               // unique connection ID
-  presenceKey?: string,         // device/CLI presence tracking
-  clientIp?: string,            // for audit + rate limiting
-  canvasHostUrl?: string,       // A2UI canvas endpoint
+  connect: ConnectParams,       // 角色、权限范围、设备、客户端信息
+  connId: string,               // 唯一连接 ID
+  presenceKey?: string,         // 设备/CLI 在线状态跟踪
+  clientIp?: string,            // 用于审计和限流
+  canvasHostUrl?: string,       // A2UI 画布端点
 }
 ```
 
@@ -193,22 +193,22 @@ type GatewayWsClient = {
 ```
 socket.on("message")
   ↓
-Parse JSON, validate RequestFrame schema
+解析 JSON，校验 RequestFrame schema
   ↓
-If not yet connected → handshake-only (connect method)
+如未连接 → 仅处理握手（connect 方法）
   ↓
-If connected → normal RPC routing:
+如已连接 → 正常 RPC 路由：
   ↓
-authorizeGatewayMethod(method, client)  →  check role + scopes
+authorizeGatewayMethod(method, client)  →  检查角色和权限范围
   ↓
-consumeControlPlaneWriteBudget()  →  rate limit check
+consumeControlPlaneWriteBudget()  →  限流检查
   ↓
-Route to handler from merged handler map:
-  core handlers + plugin handlers + exec approval handlers + secrets handlers
+从合并的处理器映射中路由到处理器：
+  核心处理器 + 插件处理器 + 执行审批处理器 + 密钥处理器
   ↓
-Handler runs async (fire-and-forget pattern)
+处理器异步运行（即发即忘模式）
   ↓
-respond(ok, result, error) → send response frame
+respond(ok, result, error) → 发送响应帧
 ```
 
 ### 处理器组（约 26 组）
@@ -228,10 +228,10 @@ connect、logs、voicewake、health、channels、chat、cron、device、execAppr
 
 ```typescript
 for (const client of clients) {
-  // 1. Targeting filter (optional connId set)
-  // 2. Scope guard (exec.approval.*, device.pair.*, node.pair.* need specific scopes)
-  // 3. Slow consumer check (bufferedAmount > 50MB → close or drop)
-  // 4. Send JSON frame
+  // 1. 目标过滤（可选的 connId 集合）
+  // 2. 权限范围守卫（exec.approval.*、device.pair.*、node.pair.* 需要特定权限范围）
+  // 3. 慢速消费者检查（bufferedAmount > 50MB → 关闭或丢弃）
+  // 4. 发送 JSON 帧
 }
 ```
 
@@ -260,8 +260,8 @@ for (const client of clients) {
 
 ```
 refreshGatewayHealthSnapshot({probe: true})
-  → if already refreshing, return existing promise (dedup)
-  → else: getHealthSnapshot() → cache result → increment healthVersion → broadcast
+  → 如正在刷新中，返回现有 promise（去重）
+  → 否则：getHealthSnapshot() → 缓存结果 → 递增 healthVersion → 广播
 ```
 
 健康内容：agent 状态、频道连接、cron 任务状态、队列深度、内存/进程指标、运行时间、版本、更新可用性。
@@ -301,10 +301,10 @@ refreshGatewayHealthSnapshot({probe: true})
 gateway:
   tls:
     enabled: true
-    autoGenerate: true           # default: generate self-signed if missing
+    autoGenerate: true           # 默认：如缺失则生成自签名证书
     certPath: ~/.openclaw/gateway/tls/gateway-cert.pem
     keyPath: ~/.openclaw/gateway/tls/gateway-key.pem
-    caPath: null                 # optional CA for mTLS
+    caPath: null                 # 可选，用于 mTLS 的 CA
 ```
 
 ### 自签名证书生成
@@ -321,14 +321,14 @@ gateway:
 
 ```typescript
 class NodeRegistry {
-  nodesById: Map<string, NodeSession>      // device/client ID → session
+  nodesById: Map<string, NodeSession>      // 设备/客户端 ID → 会话
   nodesByConn: Map<string, string>         // connId → nodeId
-  pendingInvokes: Map<string, PendingInvoke>  // RPC to nodes
+  pendingInvokes: Map<string, PendingInvoke>  // 发往节点的 RPC
 
-  register(client) → track node + capabilities + commands
-  unregister(connId) → cleanup + cancel pending invokes
-  invoke(params) → send request to node, await result (30s timeout)
-  sendEvent(nodeId, event, payload) → direct WebSocket push
+  register(client) → 跟踪节点及其能力和命令
+  unregister(connId) → 清理并取消待处理的调用
+  invoke(params) → 向节点发送请求，等待结果（30s 超时）
+  sendEvent(nodeId, event, payload) → 直接 WebSocket 推送
 }
 ```
 

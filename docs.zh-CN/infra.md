@@ -9,19 +9,19 @@
 ### 审批流程
 
 ```
-Shell command request
+Shell 命令请求
   ↓
-analyzeShellCommand() → parse segments (&&, ||, ;)
+analyzeShellCommand() → 解析段落（&&、||、;）
   ↓
 evaluateExecAllowlist()
-  ├── Match allowlist pattern? → Allow
-  ├── Safe bin with valid args? → Allow
-  ├── Skill binary (auto-allow)? → Allow
-  └── Otherwise → Prompt user
+  ├── 匹配允许列表模式？→ 放行
+  ├── 安全二进制文件且参数有效？→ 放行
+  ├── 技能二进制文件（自动放行）？→ 放行
+  └── 其他情况 → 提示用户
   ↓
-User decides: approve once / allow always / deny
+用户决定：单次批准 / 始终允许 / 拒绝
   ↓
-"Allow always" → persist pattern to allowlist
+"始终允许" → 将模式持久化到允许列表
 ```
 
 ### Shell 命令分析
@@ -47,19 +47,19 @@ User decides: approve once / allow always / deny
 ### 投递流程
 
 ```
-Agent produces reply payload
+Agent 生成回复载荷
   ↓
-Resolve delivery target (channel, account, thread)
+解析投递目标（频道、账户、会话线程）
   ↓
-Apply send policy (allow/deny check)
+应用发送策略（允许/拒绝检查）
   ↓
-Chunk text by channel limits (e.g., Telegram: 4096 chars)
+按频道限制分块文本（如 Telegram：4096 字符）
   ↓
-Normalize message format (markdown → channel-specific markup)
+标准化消息格式（markdown → 频道特定标记）
   ↓
-Deliver via channel adapter
+通过频道适配器投递
   ↓
-Track delivery in session binding
+在会话绑定中追踪投递状态
 ```
 
 ### 关键组件
@@ -77,15 +77,15 @@ Track delivery in session binding
 SIGUSR1 驱动，支持延迟（等待待处理工作）：
 
 ```
-SIGUSR1 received
+收到 SIGUSR1
   ↓
-consumeGatewaySigusr1RestartAuthorization() → check grace window
+consumeGatewaySigusr1RestartAuthorization() → 检查宽限窗口
   ↓
-deferGatewayRestartUntilIdle() → poll pending work count
-  ├── Idle → restart immediately
-  └── Busy → wait up to 90s, then force restart
+deferGatewayRestartUntilIdle() → 轮询待处理工作计数
+  ├── 空闲 → 立即重启
+  └── 繁忙 → 等待最多 90s，然后强制重启
   ↓
-Detached respawn: spawn fresh child with same argv, detach, exit
+分离式重生：以相同 argv 生成新子进程，分离，退出
 ```
 
 ### 平台特定重启

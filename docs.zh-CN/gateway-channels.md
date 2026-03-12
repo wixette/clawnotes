@@ -6,13 +6,13 @@
 
 ```
 Gateway (server.impl.ts)
-  │ creates
+  │ 创建
   ▼
 ChannelManager (server-channels.ts)
-  │ loads plugins from
+  │ 从注册表加载插件
   ▼
 Channel Plugin Registry (channels/plugins/index.ts)
-  │ each plugin implements
+  │ 每个插件实现
   ▼
 ChannelPlugin interface (channels/plugins/types.plugin.ts)
 ```
@@ -24,32 +24,32 @@ ChannelPlugin interface (channels/plugins/types.plugin.ts)
 ```typescript
 type ChannelPlugin<ResolvedAccount> = {
   id: ChannelId;
-  meta: ChannelMeta;                    // UI labels, docs links
-  capabilities: ChannelCapabilities;    // Feature matrix (threads, polls, reactions, etc.)
+  meta: ChannelMeta;                    // UI 标签、文档链接
+  capabilities: ChannelCapabilities;    // 功能矩阵（线程、投票、回应等）
 
-  // Required
-  config: ChannelConfigAdapter;         // Account CRUD, enable/disable
+  // 必需
+  config: ChannelConfigAdapter;         // 账户增删改查、启用/禁用
 
-  // Lifecycle
-  gateway?: ChannelGatewayAdapter;      // start/stop listeners, QR login, logout
-  setup?: ChannelSetupAdapter;          // Onboarding wizard hooks
-  auth?: ChannelAuthAdapter;            // Login flows
+  // 生命周期
+  gateway?: ChannelGatewayAdapter;      // 启动/停止监听器、扫码登录、登出
+  setup?: ChannelSetupAdapter;          // 引导向导钩子
+  auth?: ChannelAuthAdapter;            // 登录流程
 
-  // Messaging
-  outbound?: ChannelOutboundAdapter;    // Send text/media/polls
-  messaging?: ChannelMessagingAdapter;  // Target resolution
+  // 消息
+  outbound?: ChannelOutboundAdapter;    // 发送文本/媒体/投票
+  messaging?: ChannelMessagingAdapter;  // 目标解析
 
-  // Security
-  security?: ChannelSecurityAdapter;    // DM policy, allowlists
-  pairing?: ChannelPairingAdapter;      // Allow-from management
+  // 安全
+  security?: ChannelSecurityAdapter;    // 私聊策略、白名单
+  pairing?: ChannelPairingAdapter;      // 白名单管理
 
-  // Features
-  groups?: ChannelGroupAdapter;         // Mention requirements, tool policy per group
-  commands?: ChannelCommandAdapter;     // Native command gating
-  directory?: ChannelDirectoryAdapter;  // User/group lookup
-  actions?: ChannelMessageActionAdapter;// Polls, reactions, buttons
-  heartbeat?: ChannelHeartbeatAdapter;  // Keep-alive
-  status?: ChannelStatusAdapter;        // Health probes, account snapshots
+  // 功能
+  groups?: ChannelGroupAdapter;         // 提及要求、每群组工具策略
+  commands?: ChannelCommandAdapter;     // 原生命令门控
+  directory?: ChannelDirectoryAdapter;  // 用户/群组查找
+  actions?: ChannelMessageActionAdapter;// 投票、回应、按钮
+  heartbeat?: ChannelHeartbeatAdapter;  // 保活
+  status?: ChannelStatusAdapter;        // 健康探测、账户快照
 };
 ```
 
@@ -61,7 +61,7 @@ type ChannelPlugin<ResolvedAccount> = {
 
 ```typescript
 type ChannelManager = {
-  startChannels(): Promise<void>;            // Auto-start all configured channels
+  startChannels(): Promise<void>;            // 自动启动所有已配置的频道
   startChannel(id, accountId?): Promise<void>;
   stopChannel(id, accountId?): Promise<void>;
   markChannelLoggedOut(id, cleared, accountId?): void;
@@ -89,31 +89,31 @@ type ChannelManager = {
 ## 消息流：入站
 
 ```
-External platform (Telegram, WhatsApp, Slack, ...)
-  │ channel-specific listener (started by gateway adapter)
+外部平台 (Telegram, WhatsApp, Slack, ...)
+  │ 频道专属监听器（由网关适配器启动）
   ▼
-Channel inbound handler (e.g., src/web/auto-reply/monitor/on-message.ts)
-  │ echo detection, group gating, broadcast check
+频道入站处理器 (例如 src/web/auto-reply/monitor/on-message.ts)
+  │ 回声检测、群组门控、广播检查
   ▼
-Route resolution (src/routing/resolve-route.ts)
-  │ binding tiers: peer → parent → guild+roles → guild → team → account → channel → default
+路由解析 (src/routing/resolve-route.ts)
+  │ 绑定层级: peer → parent → guild+roles → guild → team → account → channel → default
   ▼
-Session key derivation (src/routing/session-key.ts)
-  │ format: agent:{agentId}:{channel}:{accountId}:{peerKind}:{peerId}
+会话密钥派生 (src/routing/session-key.ts)
+  │ 格式: agent:{agentId}:{channel}:{accountId}:{peerKind}:{peerId}
   ▼
-Auto-reply dispatch (src/auto-reply/dispatch.ts → reply/dispatch-from-config.ts)
-  │ fires message_received hook, dedup check
+自动回复分发 (src/auto-reply/dispatch.ts → reply/dispatch-from-config.ts)
+  │ 触发 message_received 钩子，去重检查
   ▼
-Agent invocation (getReplyFromConfig → Pi/Claude model)
-  │ streams tool results → blocks → final reply
+Agent 调用 (getReplyFromConfig → Pi/Claude 模型)
+  │ 流式传输工具结果 → 块 → 最终回复
   ▼
-Reply dispatcher (src/auto-reply/reply/reply-dispatcher.ts)
-  │ serializes payloads via Promise chain, applies human delay
+回复分发器 (src/auto-reply/reply/reply-dispatcher.ts)
+  │ 通过 Promise 链序列化负载，应用拟人延迟
   ▼
-Cross-provider routing decision
-  │ if originating channel ≠ current surface → routeReply()
+跨提供商路由决策
+  │ 若发起频道 ≠ 当前表面 → routeReply()
   ▼
-Outbound delivery (see below)
+出站投递（见下文）
 ```
 
 ### 路由解析层级
@@ -146,27 +146,27 @@ Outbound delivery (see below)
 ## 消息流：出站
 
 ```
-Reply dispatcher or gateway RPC (send, chat.send)
+回复分发器或网关 RPC (send, chat.send)
   │
   ▼
 deliverOutboundPayloads() (src/infra/outbound/deliver.ts)
-  │ write-ahead queue persists payload before sending
-  │ fires message_sending hook (can cancel/modify)
+  │ 预写队列在发送前持久化负载
+  │ 触发 message_sending 钩子（可取消/修改）
   ▼
 loadChannelOutboundAdapter() (src/channels/plugins/outbound/load.ts)
-  │ loads channel-specific outbound handler
+  │ 加载频道专属出站处理器
   ▼
-Channel outbound adapter
+频道出站适配器
   │ sendText() / sendMedia() / sendPayload() / sendPoll()
-  │ handles platform formatting (HTML for Telegram, markdown for Signal, etc.)
-  │ respects platform chunk limits (channel-specific chunker)
+  │ 处理平台格式化（Telegram 用 HTML，Signal 用 markdown 等）
+  │ 遵守平台分块限制（频道专属 chunker）
   ▼
-External platform API
+外部平台 API
   │
   ▼
-fires message_sent hook
-session mirroring (appends to transcript)
-delivery queue ACK
+触发 message_sent 钩子
+会话镜像（追加到对话记录）
+投递队列确认
 ```
 
 ### 出站适配器契约
@@ -210,7 +210,7 @@ createArmableStallWatchdog({
   label: "telegram-account-123",
   timeoutMs: 30_000,
   checkIntervalMs: 5_000,
-  onTimeout: (meta) => { /* restart listener */ }
+  onTimeout: (meta) => { /* 重启监听器 */ }
 });
 ```
 
@@ -226,7 +226,7 @@ createArmableStallWatchdog({
   tokenStatus: "available" | "configured_unavailable" | "missing",
   lastConnectedAt, lastMessageAt, lastError, reconnectAttempts,
   allowFrom, dmPolicy, mode,
-  probe?, audit?   // from status adapter
+  probe?, audit?   // 来自 status 适配器
 }
 ```
 

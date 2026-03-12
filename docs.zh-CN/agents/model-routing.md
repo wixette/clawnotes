@@ -48,7 +48,7 @@ Provider ID 通过 `normalizeProviderId()` 进行规范化（例如 `"z.ai"` →
 当模型失败时，[`model-fallback.ts`](../../openclaw-snapshots/20260312/src/agents/model-fallback.ts) 编排恢复流程：
 
 ```
-Primary Model → fail → Auth Profile Rotation → fail → Next Fallback → ... → Last Resort
+主模型 → 失败 → 认证配置轮换 → 失败 → 下一个备选模型 → ... → 最终兜底
 ```
 
 **触发条件**：网络错误、限流（429）、模型不可用（404）、上下文溢出、认证失败。

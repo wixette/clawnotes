@@ -5,13 +5,13 @@
 三层设计：**Agent 工具** → **Bridge 服务器**（HTTP）→ **Playwright-core / CDP** → Chromium。
 
 ```
-Agent (browser tool)
-  │  HTTP POST (token auth)
+Agent（浏览器工具）
+  │  HTTP POST（token 认证）
   ▼
-Bridge Server (Express, loopback:18791)
-  │  Playwright-core API + raw CDP WebSocket
+Bridge 服务器（Express，回环地址:18791）
+  │  Playwright-core API + 原始 CDP WebSocket
   ▼
-Chrome/Chromium (one process per profile, CDP port 18800-18899)
+Chrome/Chromium（每个配置文件一个进程，CDP 端口 18800-18899）
 ```
 
 Agent 不直接接触 Playwright。所有浏览器操作都通过 Bridge 服务器的 REST API 进行，该 API 将它们转换为 Playwright 定位器操作或原始 CDP 调用。
@@ -144,7 +144,7 @@ Role ref 按标签页缓存（50 条目 LRU），以保证跨请求的稳定性�
 配置支持从磁盘热重载：服务器比较已解析配置与运行时配置，检测配置文件的新增/移除/修改，并进行协调。
 
 ```typescript
-// Profile config shape
+// 配置文件配置结构
 {
   profiles: {
     "openclaw": { cdpPort: 18800, color: "#ff6600" },
@@ -175,9 +175,9 @@ Role ref 按标签页缓存（50 条目 LRU），以保证跨请求的稳定性�
 status → GET /
 start/stop → POST /start, /stop
 profiles → GET /profiles
-tabs/open/focus/close → tab routes
-snapshot/screenshot/navigate/console/pdf → agent routes
-upload/dialog → hook routes
+tabs/open/focus/close → 标签页路由
+snapshot/screenshot/navigate/console/pdf → Agent 路由
+upload/dialog → Hook 路由
 act → POST /act
 ```
 
@@ -241,8 +241,8 @@ Agent 使用 `--user-data-dir=~/.openclaw/browser/{profile}/user-data/` 启动 C
 Agent 使用 snapshot → act 以编程方式填写凭据：
 
 ```
-POST /navigate        → login page
-POST /snapshot        → get refs (username=e3, password=e5, submit=e7)
+POST /navigate        → 跳转到登录页面
+POST /snapshot        → 获取元素引用（username=e3, password=e5, submit=e7）
 POST /act             → {kind:"type", ref:"e3", text:"user@example.com"}
 POST /act             → {kind:"type", ref:"e5", text:"s3cret", submit:true}
 ```

@@ -5,33 +5,33 @@
 ## 管线概览
 
 ```
-Inbound Message
+入站消息
   ↓
-Finalize context (sanitize, normalize newlines, strip system tags)
+最终化上下文（清理、标准化换行符、去除系统标签）
   ↓
-Media/link understanding (if attachments)
+媒体/链接理解（如有附件）
   ↓
-Pre-agent hooks
+Agent 前置钩子
   ↓
-Session state (load/create sender session)
+会话状态（加载/创建发送者会话）
   ↓
-Model override (if /reset-model)
+模型覆盖（如 /reset-model）
   ↓
-Resolve model + fallback chain
+解析模型 + 回退链
   ↓
-Extract directives (/queue, /think, /reason, /send)
+提取指令（/queue、/think、/reason、/send）
   ↓
-Route decision: DIRECT REPLY vs. QUEUE
-  ├── Direct: agent busy = false → run immediately
-  └── Queue: agent busy = true → enqueue, drain later
+路由决策：直接回复 vs. 队列
+  ├── 直接：Agent 空闲（busy = false）→ 立即运行
+  └── 队列：Agent 忙碌（busy = true）→ 入队，稍后排空
   ↓
-Run agent (with directives applied)
+运行 Agent（应用指令）
   ↓
-Emit payloads (text, audio, media, reasoning blocks)
+发送负载（文本、音频、媒体、推理块）
   ↓
-Drain followup queue (if items pending)
+排空后续队列（如有待处理项）
   ↓
-Deliver reply to channel
+投递回复到频道
 ```
 
 ## 队列系统 (`reply/queue/`)
@@ -67,16 +67,16 @@ Deliver reply to channel
 ### 排空循环
 
 ```
-beginQueueDrain() → lock queue, set draining=true
+beginQueueDrain() → 锁定队列，设置 draining=true
   while queue.items.length > 0:
-    wait debounce interval
+    等待防抖间隔
     if mode=collect:
-      combine all prompts → run once
+      合并所有提示词 → 运行一次
     else:
-      drain next item → run agent
+      排空下一项 → 运行 Agent
   finally:
     draining = false
-    reschedule if new items arrived during drain
+    如果排空期间有新项到达则重新调度
 ```
 
 跨频道检测：如果排队的条目跨越多个群组/频道，则逐个处理。

@@ -5,34 +5,34 @@
 ## 架构概览
 
 ```
-User Message (via Channel)
+用户消息（通过频道）
     ↓
-Route Resolution (src/routing/resolve-route.ts)
-    → determines agentId, sessionKey, binding match
+路由解析 (src/routing/resolve-route.ts)
+    → 确定 agentId、sessionKey、绑定匹配
     ↓
-Agent Command (src/commands/agent.ts)
+Agent 命令 (src/commands/agent.ts)
     ↓
 runEmbeddedPiAgent() [src/agents/pi-embedded-runner/run.ts]
-    ├─ Plugin hooks (before_model_resolve, before_agent_start)
-    ├─ Model resolution + auth profile loading
-    ├─ Workspace setup
-    └─ Model Fallback Loop:
+    ├─ 插件钩子（before_model_resolve、before_agent_start）
+    ├─ 模型解析 + 认证配置加载
+    ├─ 工作区设置
+    └─ 模型回退循环：
         └─ runEmbeddedAttempt() [run/attempt.ts]
-            ├─ Session creation/loading
-            ├─ System prompt building (context + tools + skills)
-            ├─ Tool resolution (SDK + OpenClaw + plugin tools)
+            ├─ 会话创建/加载
+            ├─ 系统提示词构建（上下文 + 工具 + 技能）
+            ├─ 工具解析（SDK + OpenClaw + 插件工具）
             ├─ Pi Agent session.stream()
             └─ subscribeEmbeddedPiSession()
-                ├─ Parse text / tool calls
-                ├─ Tool execution + result insertion
-                ├─ Streaming callbacks (partial reply, block reply, reasoning)
-                └─ Compaction retry on context overflow
+                ├─ 解析文本 / 工具调用
+                ├─ 工具执行 + 结果插入
+                ├─ 流式回调（部分回复、块回复、推理）
+                └─ 上下文溢出时压缩重试
     ↓
-EmbeddedPiRunResult (payloads, metadata, usage)
+EmbeddedPiRunResult（负载、元数据、用量）
     ↓
-Delivery (messaging tools → channel, or direct reply)
+投递（消息工具 → 频道，或直接回复）
     ↓
-Session Update (persist to sessions.json + JSONL transcript)
+会话更新（持久化到 sessions.json + JSONL 会话记录）
 ```
 
 ## 入口点
