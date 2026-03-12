@@ -1,4 +1,6 @@
-# clawnotes
+# Claw Notes | 龙虾技术笔记
+
+![banner](images/clawnotes.jpg)
 
 Tech notes about the [OpenClaw](https://github.com/openclaw/openclaw) codebase — an open-source personal AI assistant gateway.
 
