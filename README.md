@@ -8,7 +8,7 @@ Tech notes about the [OpenClaw](https://github.com/openclaw/openclaw) codebase â
 
 | Doc | Covers |
 |-----|--------|
-| [Overview](docs/) | Codebase structure, key architectural patterns |
+| [Overview](docs/) | Codebase structure, terminology, key architectural patterns |
 | [Agents](docs/agents/) | Agent config, lifecycle, tools, model routing, sessions/memory, skills, sandbox, Pi extensions |
 | [Channels](docs/channels/) | 20+ messaging platform integrations |
 | [Gateway Channels](docs/gateway-channels.md) | Gateway â†” channel architecture, bot vs user account modes |

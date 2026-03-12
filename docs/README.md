@@ -142,6 +142,33 @@ Three products:
 
 Config at `~/.config/swabble/config.json`. Hook protocol: on wake-word match, runs configured command with `SWABBLE_TEXT` env var.
 
+## Terminology
+
+Terms that have OpenClaw-specific meanings, or pairs that are easy to confuse.
+
+| Term | Meaning in OpenClaw |
+|------|---------------------|
+| **Pi** | Anthropic's agentic AI framework (`@mariozechner/pi-agent-core`, `pi-ai`, `pi-coding-agent`). The execution engine embedded inside every agent — not a persona, not the number. |
+| **Agent** | A config-driven AI identity (model, workspace, tools, skills, sandbox, bindings). Not the execution engine itself — that's the Pi runner. Multiple agents can coexist with different configs. |
+| **Skill** vs **Tool** | A **skill** is a markdown instruction set (SKILL.md) injected into the system prompt — the model reads it and decides how to act. A **tool** is an executable function the model can invoke directly. Skills teach; tools do. |
+| **Channel** vs **Provider** | A **channel** is a messaging platform integration (Telegram, Discord, WhatsApp). A **provider** is an AI model backend (Anthropic, OpenAI, Google). Both are "integrations" but at different layers. |
+| **Extension** vs **Plugin** | An **extension** is a workspace package in `extensions/` (e.g., `@openclaw/slack`). **Plugin** is the broader runtime concept — extensions are one type of plugin. The code sometimes uses these interchangeably. |
+| **Node** | A companion device (iOS, Android, macOS app) connected to the gateway. Not a Node.js reference or DOM node. Tracked in `NodeRegistry` with capabilities and pending invocations. |
+| **Binding** | A routing rule that maps a channel conversation (peer, group, guild) to a specific agent. Resolved in priority tiers: peer → parent → guild+roles → account → channel → default. |
+| **Compaction** | Summarization of older conversation turns when the context window overflows. Rewrites the JSONL transcript on disk. Not compression or archiving — it's an LLM-driven rewrite with structured sections and quality guards. |
+| **Context Pruning** | Per-request removal of stale tool results from the context window. Lightweight, doesn't touch disk. Distinct from compaction (which rewrites history) and history limiting (which caps turn count). |
+| **Block** / **Block Reply** | A streaming response chunk from the agent. Not related to "blocking" (synchronous waiting). The block coalescer merges adjacent chunks before delivery. |
+| **Profile** | Overloaded: **auth profile** = credential set for a model provider (API key, OAuth token). **Browser profile** = independent Chrome instance with its own CDP port and user data dir. |
+| **Session** | Overloaded: usually means a conversation transcript (JSONL file with parentId DAG). But **ACP session** = in-memory UUID→gateway mapping (24h TTL). **Cron session** = ephemeral per-job transcript. Always check which kind. |
+| **Subagent** | A child agent spawned by a parent during a conversation. Returns its result as a tool result to the parent. Depth-tracked to prevent infinite nesting. Not a backup/fallback agent. |
+| **Lane** | A semaphore-style concurrency slot. Three independent lanes (Main, Subagent, Cron) each with configurable concurrent run limits. Excess requests queue until a slot opens. |
+| **Heartbeat** | Periodic prompt sent to an agent on a schedule — not a health check ping. Used for proactive agent activity (e.g., checking RSS feeds). Runs on a separate smaller model. |
+| **A2UI** | Assistant-to-UI. A live canvas surface where the agent renders HTML/CSS/JS on connected display nodes. |
+| **ACP** | Agent Control Protocol. ndjson-over-stdio protocol for machine-to-machine agent communication (IDE integration, external automation). |
+| **FS-Bridge** | Sandbox file I/O layer that translates host↔container paths and enforces boundary safety. Not a generic filesystem abstraction — it's a security component for sandboxed tool execution. |
+| **Safe Binary** vs **Skill Binary** | A **safe binary** is a hardcoded allowlisted executable (rm, cp, ls) with per-binary argument validation. A **skill binary** is any CLI wrapped by a skill, auto-approved when `autoAllowSkills=true`. Both bypass approval prompts, but for different reasons. |
+| **Bot Account** vs **User Account** | **Bot account**: agent has its own identity (Telegram/Discord bot token). **User account**: agent logs in as the user (WhatsApp QR, Signal, iMessage) — messages come from the user's number. Same `ChannelPlugin` interface handles both. |
+
 ## Key Architectural Patterns
 
 1. **Message flow:** Channel receives inbound message → routing resolves account/session → agent processes with model provider → response routed back through channel.
