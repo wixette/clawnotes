@@ -1,6 +1,6 @@
 # clawnotes
 
-Tech notes about the [OpenClaw](https://github.com/nicepkg/openclaw) codebase — an open-source personal AI assistant gateway.
+Tech notes about the [OpenClaw](https://github.com/openclaw/openclaw) codebase — an open-source personal AI assistant gateway.
 
 ## Documentation
 
