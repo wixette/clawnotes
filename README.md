@@ -21,17 +21,18 @@ Docs are updated based on new snapshots of OpenClaw's codebase, roughly on a mon
 
 | Snapshot / 快照 | Date / 日期 |
 |----------------|-------------|
+| [20260405](openclaw-snapshots/20260405/) | 2026-04-05 |
 | [20260312](openclaw-snapshots/20260312/) | 2026-03-12 |
 
 ## License / 许可
 
 The documentation in this repository (`docs/`, `docs.zh-CN/`) is released under the [MIT License](LICENSE).
 
-The source snapshots under `openclaw-snapshots/` are verbatim copies of [OpenClaw](https://github.com/openclaw/openclaw), which is separately licensed under the MIT License by its original author. See [openclaw-snapshots/20260312/LICENSE](openclaw-snapshots/20260312/LICENSE) for the original copyright notice.
+The source snapshots under `openclaw-snapshots/` are verbatim copies of [OpenClaw](https://github.com/openclaw/openclaw), which is separately licensed under the MIT License by its original author. See [openclaw-snapshots/20260405/LICENSE](openclaw-snapshots/20260405/LICENSE) for the original copyright notice.
 
 本仓库的文档（`docs/`、`docs.zh-CN/`）采用 [MIT 许可证](LICENSE)发布。
 
-`openclaw-snapshots/` 下的源码快照是 [OpenClaw](https://github.com/openclaw/openclaw) 的原样副本，由原作者另行以 MIT 许可证授权。原始版权声明见 [openclaw-snapshots/20260312/LICENSE](openclaw-snapshots/20260312/LICENSE)。
+`openclaw-snapshots/` 下的源码快照是 [OpenClaw](https://github.com/openclaw/openclaw) 的原样副本，由原作者另行以 MIT 许可证授权。原始版权声明见 [openclaw-snapshots/20260405/LICENSE](openclaw-snapshots/20260405/LICENSE)。
 
 ## Acknowledgments / 致谢
 
