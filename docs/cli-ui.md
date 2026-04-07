@@ -238,21 +238,21 @@ Shared terminal output utilities used by CLI and TUI:
 
 | File | Purpose |
 |------|---------|
-| [`src/cli/program/build-program.ts`](../openclaw-snapshots/20260312/src/cli/program/build-program.ts) | Commander.js program builder |
-| [`src/cli/program/command-registry.ts`](../openclaw-snapshots/20260312/src/cli/program/command-registry.ts) | Core command registration |
-| [`src/cli/program/register.subclis.ts`](../openclaw-snapshots/20260312/src/cli/program/register.subclis.ts) | Sub-CLI command registration |
-| [`src/cli/program/register.agent.ts`](../openclaw-snapshots/20260312/src/cli/program/register.agent.ts) | Agent command definition |
-| [`src/cli/deps.ts`](../openclaw-snapshots/20260312/src/cli/deps.ts) | CLI dependency injection |
-| [`src/tui/tui.ts`](../openclaw-snapshots/20260312/src/tui/tui.ts) | TUI entry point |
-| [`src/tui/commands.ts`](../openclaw-snapshots/20260312/src/tui/commands.ts) | Slash command definitions |
-| [`src/tui/tui-command-handlers.ts`](../openclaw-snapshots/20260312/src/tui/tui-command-handlers.ts) | Command execution logic |
-| [`src/tui/components/`](../openclaw-snapshots/20260312/src/tui/components/) | Chat log, editor, message components |
-| [`src/gateway/server-methods.ts`](../openclaw-snapshots/20260312/src/gateway/server-methods.ts) | RPC handler aggregation |
-| [`src/gateway/server-methods/`](../openclaw-snapshots/20260312/src/gateway/server-methods/) | Individual RPC method implementations |
-| [`src/gateway/protocol/`](../openclaw-snapshots/20260312/src/gateway/protocol/) | Wire protocol schema and validation |
-| [`src/gateway/server/ws-connection.ts`](../openclaw-snapshots/20260312/src/gateway/server/ws-connection.ts) | WebSocket connection handling |
-| [`ui/src/ui/app.ts`](../openclaw-snapshots/20260312/ui/src/ui/app.ts) | Web UI main component |
-| [`ui/src/ui/gateway.ts`](../openclaw-snapshots/20260312/ui/src/ui/gateway.ts) | Web UI gateway client |
-| [`ui/src/ui/views/`](../openclaw-snapshots/20260312/ui/src/ui/views/) | Page/tab components |
-| [`src/terminal/palette.ts`](../openclaw-snapshots/20260312/src/terminal/palette.ts) | ANSI color palette |
-| [`src/terminal/progress.ts`](../openclaw-snapshots/20260312/src/terminal/progress.ts) | Progress spinners |
+| [`src/cli/program/build-program.ts`](../openclaw-snapshots/20260405/src/cli/program/build-program.ts) | Commander.js program builder |
+| [`src/cli/program/command-registry.ts`](../openclaw-snapshots/20260405/src/cli/program/command-registry.ts) | Core command registration |
+| [`src/cli/program/register.subclis.ts`](../openclaw-snapshots/20260405/src/cli/program/register.subclis.ts) | Sub-CLI command registration |
+| [`src/cli/program/register.agent.ts`](../openclaw-snapshots/20260405/src/cli/program/register.agent.ts) | Agent command definition |
+| [`src/cli/deps.ts`](../openclaw-snapshots/20260405/src/cli/deps.ts) | CLI dependency injection |
+| [`src/tui/tui.ts`](../openclaw-snapshots/20260405/src/tui/tui.ts) | TUI entry point |
+| [`src/tui/commands.ts`](../openclaw-snapshots/20260405/src/tui/commands.ts) | Slash command definitions |
+| [`src/tui/tui-command-handlers.ts`](../openclaw-snapshots/20260405/src/tui/tui-command-handlers.ts) | Command execution logic |
+| [`src/tui/components/`](../openclaw-snapshots/20260405/src/tui/components/) | Chat log, editor, message components |
+| [`src/gateway/server-methods.ts`](../openclaw-snapshots/20260405/src/gateway/server-methods.ts) | RPC handler aggregation |
+| [`src/gateway/server-methods/`](../openclaw-snapshots/20260405/src/gateway/server-methods/) | Individual RPC method implementations |
+| [`src/gateway/protocol/`](../openclaw-snapshots/20260405/src/gateway/protocol/) | Wire protocol schema and validation |
+| [`src/gateway/server/ws-connection.ts`](../openclaw-snapshots/20260405/src/gateway/server/ws-connection.ts) | WebSocket connection handling |
+| [`ui/src/ui/app.ts`](../openclaw-snapshots/20260405/ui/src/ui/app.ts) | Web UI main component |
+| [`ui/src/ui/gateway.ts`](../openclaw-snapshots/20260405/ui/src/ui/gateway.ts) | Web UI gateway client |
+| [`ui/src/ui/views/`](../openclaw-snapshots/20260405/ui/src/ui/views/) | Page/tab components |
+| [`src/terminal/palette.ts`](../openclaw-snapshots/20260405/src/terminal/palette.ts) | ANSI color palette |
+| [`src/terminal/progress.ts`](../openclaw-snapshots/20260405/src/terminal/progress.ts) | Progress spinners |

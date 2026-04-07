@@ -8,7 +8,7 @@ Tools are the agent's interface to the outside world — file operations, shell 
 
 Tools use TypeBox schemas for parameter validation. Each tool has `name`, `description`, `parameters` schema, and `execute` function. Factory functions (e.g., `createBrowserTool()`, `createWebFetchTool()`) take configuration and return `AnyAgentTool`.
 
-`createOpenClawTools()` in [`src/agents/openclaw-tools.ts`](../../openclaw-snapshots/20260312/src/agents/openclaw-tools.ts) assembles all built-in tools. Plugin tools loaded via `resolvePluginTools()` from [`src/plugins/tools.ts`](../../openclaw-snapshots/20260312/src/plugins/tools.ts), marked with `pluginId` and `optional` flag.
+`createOpenClawTools()` in [`src/agents/openclaw-tools.ts`](../../openclaw-snapshots/20260405/src/agents/openclaw-tools.ts) assembles all built-in tools. Plugin tools loaded via `resolvePluginTools()` from [`src/plugins/tools.ts`](../../openclaw-snapshots/20260405/src/plugins/tools.ts), marked with `pluginId` and `optional` flag.
 
 ## Built-in Tool Catalog
 
@@ -16,16 +16,21 @@ Tools use TypeBox schemas for parameter validation. Each tool has `name`, `descr
 |----------|-------|
 | **File Operations** | `read`, `write`, `edit`, `apply_patch` |
 | **Runtime** | `exec` (shell), `process` (background management) |
-| **Web** | `web_search` (Brave/Perplexity/Gemini/Grok/Kimi), `web_fetch` (with Firecrawl) |
+| **Web** | `web_search` (provider-routed: Brave, DDG, Exa, Perplexity, Tavily, Searxng, Gemini, Grok, Kimi), `web_fetch` (provider-routed: curl, wget, native, Firecrawl) |
 | **Memory** | `memory_search`, `memory_get` |
 | **Sessions/Multi-Agent** | `sessions_list`, `sessions_history`, `sessions_send`, `sessions_spawn`, `subagents` |
 | **Messaging** | `message` (send to channels) |
 | **UI/Browser** | `browser` (Playwright), `canvas` (A2UI) |
-| **Media** | `image` (vision analysis), `pdf` (PDF extraction + vision), `tts` (text-to-speech) |
+| **Media (analysis)** | `image` (vision analysis), `pdf` (PDF extraction + vision), `tts` (text-to-speech) |
+| **Media (generation)** | `image_generate` (+ background variant), `video_generate` (+ background variant), `music_generate` (+ background variant) |
 | **Automation** | `cron` (scheduling), `gateway` (control), `nodes` (device mgmt) |
 | **Other** | `agents_list`, `session_status` |
 
 Channel-specific action tools: `telegram-actions`, `discord-actions`, `slack-actions`, `whatsapp-actions`.
+
+### Generation Tools
+
+`image_generate`, `video_generate`, and `music_generate` are provider-routed tools backed by `src/image-generation/`, `src/video-generation/`, and `src/music-generation/` respectively. Provider extensions register their capability via the plugin SDK; the tool definition is generated dynamically based on which providers are configured. Each supports a background variant (`image_generate_background`) for async generation with task-based status tracking.
 
 ## Execution Pipeline
 
@@ -66,6 +71,7 @@ Glob patterns supported: `web_*`, `exec`, `*fetch*`. Tool groups expand via `exp
 | `group:nodes` | nodes |
 | `group:agents` | agents_list |
 | `group:media` | image, pdf, tts |
+| `group:generate` | image_generate, video_generate, music_generate (and background variants) |
 | `group:plugins` | all plugin tools |
 
 ## Owner-Only Tools
@@ -80,7 +86,7 @@ Default restricted: `cron`, `gateway`, `nodes`, `whatsapp_login`. `applyOwnerOnl
 
 ## Exec Approval System
 
-Shell commands go through an approval flow ([`src/infra/exec-approvals.ts`](../../openclaw-snapshots/20260312/src/infra/exec-approvals.ts)):
+Shell commands go through an approval flow ([`src/infra/exec-approvals.ts`](../../openclaw-snapshots/20260405/src/infra/exec-approvals.ts)):
 
 - **Security modes**: `deny` (blocked), `allowlist` (safe-bin check), `full` (allow all)
 - **Ask modes**: `off` (no prompt), `on-miss` (ask if not in allowlist), `always`
@@ -90,7 +96,7 @@ Shell commands go through an approval flow ([`src/infra/exec-approvals.ts`](../.
 
 ## Loop Detection
 
-Detectors in [`pi-tools.before-tool-call.ts`](../../openclaw-snapshots/20260312/src/agents/pi-tools.before-tool-call.ts):
+Detectors in [`pi-tools.before-tool-call.ts`](../../openclaw-snapshots/20260405/src/agents/pi-tools.before-tool-call.ts):
 
 | Detector | What it catches |
 |----------|----------------|

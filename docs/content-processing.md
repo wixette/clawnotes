@@ -1,9 +1,12 @@
 # Content Processing
 
-Handles media intake, transformation, and delivery across all channels. Four directories collaborate:
+Handles media intake, transformation, delivery, and generation across all channels. Key directories:
 
 - `src/media/` — file type detection, image ops, PDF extraction, media store/cache
 - `src/media-understanding/` — vision/audio analysis pipeline with multi-provider support
+- `src/image-generation/` — unified image generation API (generate + edit modes)
+- `src/video-generation/` — unified video generation API
+- `src/music-generation/` — unified music/audio generation API
 - `src/markdown/` — HTML/Markdown conversion with per-channel rendering
 - `src/link-understanding/` — URL extraction and web content processing
 - `src/tts/` — text-to-speech synthesis
@@ -137,23 +140,53 @@ Handles code fences (`` ``` `` and `~~~`), frontmatter, tables, code span preser
 
 **General channels**: media path resolution (file://, relative, absolute), URL-based loading, local file sandboxing via inbound path policy.
 
+## Media Generation
+
+Three unified generation APIs follow the same architecture: provider registry → capability check → generation request with fallback on failure. All are exposed as agent tools (`image_generate`, `video_generate`, `music_generate`) with optional background variants for async execution.
+
+### Image Generation (`src/image-generation/`)
+
+Providers registered via extensions (OpenAI DALL-E, xAI, Fal, ComfyUI workflows).
+
+- **Generate mode**: prompt → image(s), optional size/aspect-ratio/resolution (1K/2K/4K)
+- **Edit mode**: prompt + input images → edited image, up to `maxInputImages` per provider
+- Capability check per provider: `supportsSize`, `supportsAspectRatio`, `supportsResolution`
+- Ignored overrides tracked and reported (e.g., resolution unsupported by provider)
+
+### Video Generation (`src/video-generation/`)
+
+Providers registered via extensions (Runway, Alibaba Wan, Google, Haiper).
+
+- prompt + optional source assets (images or video) → video
+- Duration: provider-specific allowlist of supported seconds
+- Resolution: 480P / 720P / 1080P (per provider)
+- Capability flags: `supportsAudio`, `supportsWatermark`, `maxInputImages`, `maxInputVideos`
+
+### Music Generation (`src/music-generation/`)
+
+Providers registered via extensions (Google Lyria, MiniMax, Udio, ComfyUI).
+
+- prompt + optional lyrics → audio (MP3 or WAV)
+- Modes: instrumental vs lyrical, configurable duration
+- Capability flags: `supportsLyrics`, `supportsInstrumental`, `supportsDuration`, `supportsFormat`
+
 ## Key Files
 
 | File | Purpose |
 |------|---------|
-| [`src/media/constants.ts`](../openclaw-snapshots/20260312/src/media/constants.ts) | Size limits, kind mapping, MIME allowlists |
-| [`src/media/mime.ts`](../openclaw-snapshots/20260312/src/media/mime.ts) | MIME detection, extension mapping |
-| [`src/media/input-files.ts`](../openclaw-snapshots/20260312/src/media/input-files.ts) | File/image fetching with limits |
-| [`src/media/image-ops.ts`](../openclaw-snapshots/20260312/src/media/image-ops.ts) | Image resize, HEIC conversion, EXIF |
-| [`src/media/pdf-extract.ts`](../openclaw-snapshots/20260312/src/media/pdf-extract.ts) | PDF text/image extraction |
-| [`src/media/store.ts`](../openclaw-snapshots/20260312/src/media/store.ts) | Media caching and cleanup |
-| [`src/media/fetch.ts`](../openclaw-snapshots/20260312/src/media/fetch.ts) | Remote media fetching with guards |
-| [`src/media/parse.ts`](../openclaw-snapshots/20260312/src/media/parse.ts) | MEDIA token parsing from output |
-| [`src/media-understanding/runner.ts`](../openclaw-snapshots/20260312/src/media-understanding/runner.ts) | Main execution engine |
-| [`src/media-understanding/apply.ts`](../openclaw-snapshots/20260312/src/media-understanding/apply.ts) | Pipeline integration |
-| [`src/media-understanding/attachments.cache.ts`](../openclaw-snapshots/20260312/src/media-understanding/attachments.cache.ts) | Attachment loading/caching |
-| [`src/tts/tts.ts`](../openclaw-snapshots/20260312/src/tts/tts.ts) | TTS implementation |
-| [`src/tts/tts-core.ts`](../openclaw-snapshots/20260312/src/tts/tts-core.ts) | TTS provider logic |
-| [`src/link-understanding/runner.ts`](../openclaw-snapshots/20260312/src/link-understanding/runner.ts) | URL extraction and processing |
-| [`src/markdown/render.ts`](../openclaw-snapshots/20260312/src/markdown/render.ts) | Markdown IR rendering |
-| [`src/gateway/chat-attachments.ts`](../openclaw-snapshots/20260312/src/gateway/chat-attachments.ts) | Attachment normalization |
+| [`src/media/constants.ts`](../openclaw-snapshots/20260405/src/media/constants.ts) | Size limits, kind mapping, MIME allowlists |
+| [`src/media/mime.ts`](../openclaw-snapshots/20260405/src/media/mime.ts) | MIME detection, extension mapping |
+| [`src/media/input-files.ts`](../openclaw-snapshots/20260405/src/media/input-files.ts) | File/image fetching with limits |
+| [`src/media/image-ops.ts`](../openclaw-snapshots/20260405/src/media/image-ops.ts) | Image resize, HEIC conversion, EXIF |
+| [`src/media/pdf-extract.ts`](../openclaw-snapshots/20260405/src/media/pdf-extract.ts) | PDF text/image extraction |
+| [`src/media/store.ts`](../openclaw-snapshots/20260405/src/media/store.ts) | Media caching and cleanup |
+| [`src/media/fetch.ts`](../openclaw-snapshots/20260405/src/media/fetch.ts) | Remote media fetching with guards |
+| [`src/media/parse.ts`](../openclaw-snapshots/20260405/src/media/parse.ts) | MEDIA token parsing from output |
+| [`src/media-understanding/runner.ts`](../openclaw-snapshots/20260405/src/media-understanding/runner.ts) | Main execution engine |
+| [`src/media-understanding/apply.ts`](../openclaw-snapshots/20260405/src/media-understanding/apply.ts) | Pipeline integration |
+| [`src/media-understanding/attachments.cache.ts`](../openclaw-snapshots/20260405/src/media-understanding/attachments.cache.ts) | Attachment loading/caching |
+| [`src/tts/tts.ts`](../openclaw-snapshots/20260405/src/tts/tts.ts) | TTS implementation |
+| [`src/tts/tts-core.ts`](../openclaw-snapshots/20260405/src/tts/tts-core.ts) | TTS provider logic |
+| [`src/link-understanding/runner.ts`](../openclaw-snapshots/20260405/src/link-understanding/runner.ts) | URL extraction and processing |
+| [`src/markdown/render.ts`](../openclaw-snapshots/20260405/src/markdown/render.ts) | Markdown IR rendering |
+| [`src/gateway/chat-attachments.ts`](../openclaw-snapshots/20260405/src/gateway/chat-attachments.ts) | Attachment normalization |
