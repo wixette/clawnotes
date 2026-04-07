@@ -8,7 +8,7 @@
 
 工具使用 TypeBox Schema 进行参数校验。每个工具包含 `name`、`description`、`parameters` Schema 和 `execute` 函数。工厂函数（如 `createBrowserTool()`、`createWebFetchTool()`）接收配置并返回 `AnyAgentTool`。
 
-[`src/agents/openclaw-tools.ts`](../../openclaw-snapshots/20260312/src/agents/openclaw-tools.ts) 中的 `createOpenClawTools()` 组装所有内置工具。插件工具通过 [`src/plugins/tools.ts`](../../openclaw-snapshots/20260312/src/plugins/tools.ts) 中的 `resolvePluginTools()` 加载，标记有 `pluginId` 和 `optional` 标志。
+[`src/agents/openclaw-tools.ts`](../../openclaw-snapshots/20260405/src/agents/openclaw-tools.ts) 中的 `createOpenClawTools()` 组装所有内置工具。插件工具通过 [`src/plugins/tools.ts`](../../openclaw-snapshots/20260405/src/plugins/tools.ts) 中的 `resolvePluginTools()` 加载，标记有 `pluginId` 和 `optional` 标志。
 
 ## 内置工具目录
 
@@ -16,16 +16,21 @@
 |------|------|
 | **文件操作** | `read`、`write`、`edit`、`apply_patch` |
 | **运行时** | `exec`（Shell）、`process`（后台进程管理） |
-| **Web** | `web_search`（Brave/Perplexity/Gemini/Grok/Kimi）、`web_fetch`（支持 Firecrawl） |
+| **Web** | `web_search`（基于 Provider 路由：Brave、DDG、Exa、Perplexity、Tavily、Searxng、Gemini、Grok、Kimi）、`web_fetch`（基于 Provider 路由：curl、wget、native、Firecrawl） |
 | **记忆** | `memory_search`、`memory_get` |
 | **会话/多 Agent** | `sessions_list`、`sessions_history`、`sessions_send`、`sessions_spawn`、`subagents` |
 | **消息** | `message`（发送到频道） |
 | **UI/浏览器** | `browser`（Playwright）、`canvas`（A2UI） |
-| **媒体** | `image`（视觉分析）、`pdf`（PDF 提取 + 视觉）、`tts`（文字转语音） |
+| **媒体（分析）** | `image`（视觉分析）、`pdf`（PDF 提取 + 视觉）、`tts`（文字转语音） |
+| **媒体（生成）** | `image_generate`（含后台变体）、`video_generate`（含后台变体）、`music_generate`（含后台变体） |
 | **自动化** | `cron`（定时任务）、`gateway`（控制）、`nodes`（设备管理） |
 | **其他** | `agents_list`、`session_status` |
 
 频道特定操作工具：`telegram-actions`、`discord-actions`、`slack-actions`、`whatsapp-actions`。
+
+### 生成类工具
+
+`image_generate`、`video_generate` 和 `music_generate` 是基于 Provider 路由的工具，分别由 `src/image-generation/`、`src/video-generation/` 和 `src/music-generation/` 提供支持。Provider 扩展通过插件 SDK 注册其能力；工具定义根据已配置的 Provider 在运行时动态生成。每个工具都支持后台变体（如 `image_generate_background`），用于基于任务状态追踪的异步生成。
 
 ## 执行管道
 
@@ -66,6 +71,7 @@
 | `group:nodes` | nodes |
 | `group:agents` | agents_list |
 | `group:media` | image、pdf、tts |
+| `group:generate` | image_generate、video_generate、music_generate（及后台变体） |
 | `group:plugins` | 所有插件工具 |
 
 ## 仅限所有者的工具
@@ -80,7 +86,7 @@
 
 ## Exec 审批系统
 
-Shell 命令经过审批流程（[`src/infra/exec-approvals.ts`](../../openclaw-snapshots/20260312/src/infra/exec-approvals.ts)）：
+Shell 命令经过审批流程（[`src/infra/exec-approvals.ts`](../../openclaw-snapshots/20260405/src/infra/exec-approvals.ts)）：
 
 - **安全模式**：`deny`（阻止）、`allowlist`（安全二进制文件检查）、`full`（全部允许）
 - **询问模式**：`off`（不提示）、`on-miss`（不在白名单时询问）、`always`
@@ -90,7 +96,7 @@ Shell 命令经过审批流程（[`src/infra/exec-approvals.ts`](../../openclaw-
 
 ## 循环检测
 
-检测器位于 [`pi-tools.before-tool-call.ts`](../../openclaw-snapshots/20260312/src/agents/pi-tools.before-tool-call.ts)：
+检测器位于 [`pi-tools.before-tool-call.ts`](../../openclaw-snapshots/20260405/src/agents/pi-tools.before-tool-call.ts)：
 
 | 检测器 | 捕获的情况 |
 |--------|-----------|

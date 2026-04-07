@@ -182,21 +182,21 @@ deferGatewayRestartUntilIdle() → 轮询待处理工作计数
 
 | 文件 | 用途 |
 |------|---------|
-| [`src/infra/exec-approvals-allowlist.ts`](../openclaw-snapshots/20260312/src/infra/exec-approvals-allowlist.ts) | 允许列表模式匹配 |
-| [`src/infra/exec-approvals-analysis.ts`](../openclaw-snapshots/20260312/src/infra/exec-approvals-analysis.ts) | Shell 命令解析和分析 |
-| [`src/infra/exec-safe-bin-policy.ts`](../openclaw-snapshots/20260312/src/infra/exec-safe-bin-policy.ts) | 安全二进制文件配置 + 参数验证 |
-| [`src/infra/exec-obfuscation-detect.ts`](../openclaw-snapshots/20260312/src/infra/exec-obfuscation-detect.ts) | Shell 混淆检测 |
-| [`src/infra/exec-approval-forwarder.ts`](../openclaw-snapshots/20260312/src/infra/exec-approval-forwarder.ts) | 审批请求转发 |
-| [`src/infra/outbound/deliver.ts`](../openclaw-snapshots/20260312/src/infra/outbound/deliver.ts) | 出站消息投递 |
-| [`src/infra/outbound/delivery-queue.ts`](../openclaw-snapshots/20260312/src/infra/outbound/delivery-queue.ts) | 带重试的投递队列 |
-| [`src/infra/restart.ts`](../openclaw-snapshots/20260312/src/infra/restart.ts) | 优雅重启编排 |
-| [`src/infra/process-respawn.ts`](../openclaw-snapshots/20260312/src/infra/process-respawn.ts) | 分离式进程重生 |
-| [`src/infra/net/ssrf.ts`](../openclaw-snapshots/20260312/src/infra/net/ssrf.ts) | SSRF 防护 |
-| [`src/infra/net/proxy-env.ts`](../openclaw-snapshots/20260312/src/infra/net/proxy-env.ts) | 代理环境处理 |
-| [`src/infra/bonjour-discovery.ts`](../openclaw-snapshots/20260312/src/infra/bonjour-discovery.ts) | mDNS 服务发现 |
-| [`src/infra/update-check.ts`](../openclaw-snapshots/20260312/src/infra/update-check.ts) | 版本检查 |
-| [`src/infra/heartbeat-runner.ts`](../openclaw-snapshots/20260312/src/infra/heartbeat-runner.ts) | 心跳编排 |
-| [`src/infra/session-cost-usage.ts`](../openclaw-snapshots/20260312/src/infra/session-cost-usage.ts) | 令牌用量解析 |
-| [`src/infra/archive.ts`](../openclaw-snapshots/20260312/src/infra/archive.ts) | 安全归档解压 |
-| [`src/infra/device-identity.ts`](../openclaw-snapshots/20260312/src/infra/device-identity.ts) | 设备 ID 生成 |
-| [`src/infra/fixed-window-rate-limit.ts`](../openclaw-snapshots/20260312/src/infra/fixed-window-rate-limit.ts) | 速率限制器 |
+| [`src/infra/exec-approvals-allowlist.ts`](../openclaw-snapshots/20260405/src/infra/exec-approvals-allowlist.ts) | 允许列表模式匹配 |
+| [`src/infra/exec-approvals-analysis.ts`](../openclaw-snapshots/20260405/src/infra/exec-approvals-analysis.ts) | Shell 命令解析和分析 |
+| [`src/infra/exec-safe-bin-policy.ts`](../openclaw-snapshots/20260405/src/infra/exec-safe-bin-policy.ts) | 安全二进制文件配置 + 参数验证 |
+| [`src/infra/exec-obfuscation-detect.ts`](../openclaw-snapshots/20260405/src/infra/exec-obfuscation-detect.ts) | Shell 混淆检测 |
+| [`src/infra/exec-approval-forwarder.ts`](../openclaw-snapshots/20260405/src/infra/exec-approval-forwarder.ts) | 审批请求转发 |
+| [`src/infra/outbound/deliver.ts`](../openclaw-snapshots/20260405/src/infra/outbound/deliver.ts) | 出站消息投递 |
+| [`src/infra/outbound/delivery-queue.ts`](../openclaw-snapshots/20260405/src/infra/outbound/delivery-queue.ts) | 带重试的投递队列 |
+| [`src/infra/restart.ts`](../openclaw-snapshots/20260405/src/infra/restart.ts) | 优雅重启编排 |
+| [`src/infra/process-respawn.ts`](../openclaw-snapshots/20260405/src/infra/process-respawn.ts) | 分离式进程重生 |
+| [`src/infra/net/ssrf.ts`](../openclaw-snapshots/20260405/src/infra/net/ssrf.ts) | SSRF 防护 |
+| [`src/infra/net/proxy-env.ts`](../openclaw-snapshots/20260405/src/infra/net/proxy-env.ts) | 代理环境处理 |
+| [`src/infra/bonjour-discovery.ts`](../openclaw-snapshots/20260405/src/infra/bonjour-discovery.ts) | mDNS 服务发现 |
+| [`src/infra/update-check.ts`](../openclaw-snapshots/20260405/src/infra/update-check.ts) | 版本检查 |
+| [`src/infra/heartbeat-runner.ts`](../openclaw-snapshots/20260405/src/infra/heartbeat-runner.ts) | 心跳编排 |
+| [`src/infra/session-cost-usage.ts`](../openclaw-snapshots/20260405/src/infra/session-cost-usage.ts) | 令牌用量解析 |
+| [`src/infra/archive.ts`](../openclaw-snapshots/20260405/src/infra/archive.ts) | 安全归档解压 |
+| [`src/infra/device-identity.ts`](../openclaw-snapshots/20260405/src/infra/device-identity.ts) | 设备 ID 生成 |
+| [`src/infra/fixed-window-rate-limit.ts`](../openclaw-snapshots/20260405/src/infra/fixed-window-rate-limit.ts) | 速率限制器 |
