@@ -134,16 +134,16 @@ ACP 会话中可用的命令：`/help`、`/commands`、`/status`、`/context`、
 
 | 文件 | 用途 |
 |------|---------|
-| [`src/acp/server.ts`](../openclaw-snapshots/20260312/src/acp/server.ts) | ACP 服务器 — 网关 WebSocket + stdio 监听器 |
-| [`src/acp/client.ts`](../openclaw-snapshots/20260312/src/acp/client.ts) | ACP 客户端启动器，带工具权限处理 |
-| [`src/acp/translator.ts`](../openclaw-snapshots/20260312/src/acp/translator.ts) | 协议翻译（ACP ↔ 网关 RPC） |
-| [`src/acp/session.ts`](../openclaw-snapshots/20260312/src/acp/session.ts) | 内存中的 ACP 会话存储（UUID 映射、空闲回收） |
-| [`src/acp/session-mapper.ts`](../openclaw-snapshots/20260312/src/acp/session-mapper.ts) | 通过网关解析会话键/标签 |
-| [`src/acp/commands.ts`](../openclaw-snapshots/20260312/src/acp/commands.ts) | 斜杠命令定义 |
-| [`src/acp/policy.ts`](../openclaw-snapshots/20260312/src/acp/policy.ts) | ACP 策略门控（enabled、allowedAgents） |
-| [`src/acp/persistent-bindings.resolve.ts`](../openclaw-snapshots/20260312/src/acp/persistent-bindings.resolve.ts) | 绑定匹配（频道 → 会话） |
-| [`src/acp/persistent-bindings.route.ts`](../openclaw-snapshots/20260312/src/acp/persistent-bindings.route.ts) | 绑定路由应用 |
-| [`src/acp/persistent-bindings.lifecycle.ts`](../openclaw-snapshots/20260312/src/acp/persistent-bindings.lifecycle.ts) | 绑定会话创建/复用 |
-| [`src/acp/runtime/types.ts`](../openclaw-snapshots/20260312/src/acp/runtime/types.ts) | AcpRuntime 接口 |
-| [`src/acp/runtime/registry.ts`](../openclaw-snapshots/20260312/src/acp/runtime/registry.ts) | 运行时后端注册 |
-| [`src/acp/control-plane/manager.core.ts`](../openclaw-snapshots/20260312/src/acp/control-plane/manager.core.ts) | 控制面会话 + 回合编排 |
+| [`src/acp/server.ts`](../openclaw-snapshots/20260405/src/acp/server.ts) | ACP 服务器 — 网关 WebSocket + stdio 监听器 |
+| [`src/acp/client.ts`](../openclaw-snapshots/20260405/src/acp/client.ts) | ACP 客户端启动器，带工具权限处理 |
+| [`src/acp/translator.ts`](../openclaw-snapshots/20260405/src/acp/translator.ts) | 协议翻译（ACP ↔ 网关 RPC） |
+| [`src/acp/session.ts`](../openclaw-snapshots/20260405/src/acp/session.ts) | 内存中的 ACP 会话存储（UUID 映射、空闲回收） |
+| [`src/acp/session-mapper.ts`](../openclaw-snapshots/20260405/src/acp/session-mapper.ts) | 通过网关解析会话键/标签 |
+| [`src/acp/commands.ts`](../openclaw-snapshots/20260405/src/acp/commands.ts) | 斜杠命令定义 |
+| [`src/acp/policy.ts`](../openclaw-snapshots/20260405/src/acp/policy.ts) | ACP 策略门控（enabled、allowedAgents） |
+| [`src/acp/persistent-bindings.resolve.ts`](../openclaw-snapshots/20260405/src/acp/persistent-bindings.resolve.ts) | 绑定匹配（频道 → 会话） |
+| [`src/acp/persistent-bindings.route.ts`](../openclaw-snapshots/20260405/src/acp/persistent-bindings.route.ts) | 绑定路由应用 |
+| [`src/acp/persistent-bindings.lifecycle.ts`](../openclaw-snapshots/20260405/src/acp/persistent-bindings.lifecycle.ts) | 绑定会话创建/复用 |
+| [`src/acp/runtime/types.ts`](../openclaw-snapshots/20260405/src/acp/runtime/types.ts) | AcpRuntime 接口 |
+| [`src/acp/runtime/registry.ts`](../openclaw-snapshots/20260405/src/acp/runtime/registry.ts) | 运行时后端注册 |
+| [`src/acp/control-plane/manager.core.ts`](../openclaw-snapshots/20260405/src/acp/control-plane/manager.core.ts) | 控制面会话 + 回合编排 |

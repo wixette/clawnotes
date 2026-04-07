@@ -84,7 +84,7 @@ export default {
 };
 ```
 
-## Plugin SDK (40+ Exports)
+## Plugin SDK (300+ Exports)
 
 ### Registration Methods
 
@@ -94,6 +94,11 @@ export default {
 | `registerHook(events, handler)` | Event handlers |
 | `registerChannel(plugin)` | Chat channel implementation |
 | `registerProvider(provider)` | Auth/model provider |
+| `registerImageGenerationProvider(provider)` | Image generation provider |
+| `registerVideoGenerationProvider(provider)` | Video generation provider |
+| `registerMusicGenerationProvider(provider)` | Music generation provider |
+| `registerWebSearchProvider(provider)` | Web search provider |
+| `registerWebFetchProvider(provider)` | Web fetch provider |
 | `registerCommand(command)` | Plugin slash commands |
 | `registerService(service)` | Background services |
 | `registerCli(registrar)` | CLI subcommands |
@@ -118,6 +123,19 @@ Available via `api.runtime`:
 | `runtime.logging` | Logging |
 | `runtime.modelAuth` | Model credential access |
 | `runtime.subagent` | Subagent spawn/control (gateway-only) |
+| `runtime.tasks` | Task and flow runtime (see below) |
+
+### Task Runtime API
+
+Plugins can create and track tasks/flows via `api.runtime.tasks`:
+
+```typescript
+const tasks: PluginRuntimeTasks = api.runtime.tasks;
+// BoundTaskRunsRuntime — create, cancel, list task runs for current agent
+// BoundTaskFlowsRuntime — create/manage multi-step flows
+```
+
+Key types exported from the SDK: `TaskRunDetail`, `TaskFlowDetail`, `TaskFlowView`, `TaskRunView`, `TaskStatus`, `TaskNotifyPolicy`.
 
 ### Channel SDK Helpers
 
@@ -132,6 +150,8 @@ Available via `api.runtime`:
 | `before_model_resolve` | pre-agent | Override model/provider selection |
 | `before_prompt_build` | pre-agent | Inject system/context prompts |
 | `before_agent_start` | agent | Legacy combined hook (model + prompt) |
+| `before_agent_reply` | agent | Intercept/modify reply before delivery (can block or modify) |
+| `reply_dispatch` | agent | Post-reply dispatch hook for bundled plugin delivery (e.g., ACPX) |
 | `llm_input` | agent | Inspect LLM input (read-only, observability) |
 | `llm_output` | agent | Inspect LLM output/usage (read-only) |
 | `agent_end` | agent | Agent run completed |
@@ -220,7 +240,7 @@ Started in order after registry loads. Stopped in reverse order on shutdown. Con
 
 ## Extension Package Structure
 
-~31 bundled extensions in `extensions/`:
+~106 bundled extensions in `extensions/` (up from ~42 in the March 2026 snapshot). Each extension is a pnpm workspace package:
 
 ```
 extensions/discord/
@@ -233,19 +253,23 @@ extensions/discord/
       └── ...
 ```
 
-**Plugin kinds**: channel (Discord, Telegram, Slack...), memory (core, LanceDB), auth provider (Gemini, Qwen), feature (diffs, diagnostics, device-pair), integration (Teams, Matrix).
+**Plugin kinds**: channel (Discord, Telegram, Slack...), memory (core, LanceDB), auth provider (Gemini, Qwen), feature (diffs, diagnostics, device-pair), integration (Teams, Matrix), model-provider (Anthropic, OpenAI, Google, etc. — new), image-generation (DALL-E, xAI, Fal), video-generation (Runway, Alibaba), music-generation (Lyria, MiniMax), web-search (Brave, DDG, Exa), web-fetch (Firecrawl, native), qa (qa-channel, qa-lab).
+
+### MCP Bundling
+
+Plugins can bundle MCP server configurations via `src/plugins/bundle-mcp.ts`. Bundled MCP servers are loaded from plugin manifests and merged into the gateway's MCP config. This enables plugins to expose their own tools to external MCP clients without manual config.
 
 ## Key Files
 
 | File | Purpose |
 |------|---------|
-| [`src/plugins/discovery.ts`](../openclaw-snapshots/20260312/src/plugins/discovery.ts) | Candidate scanning across 4 origins |
-| [`src/plugins/loader.ts`](../openclaw-snapshots/20260312/src/plugins/loader.ts) | Jiti-based module loading |
-| [`src/plugins/manifest.ts`](../openclaw-snapshots/20260312/src/plugins/manifest.ts) | Manifest parsing + validation |
-| [`src/plugins/types.ts`](../openclaw-snapshots/20260312/src/plugins/types.ts) | Plugin API types + hook event types |
-| [`src/plugins/registry.ts`](../openclaw-snapshots/20260312/src/plugins/registry.ts) | Central plugin registry |
-| [`src/plugins/hooks.ts`](../openclaw-snapshots/20260312/src/plugins/hooks.ts) | Hook execution runner |
-| [`src/plugins/tools.ts`](../openclaw-snapshots/20260312/src/plugins/tools.ts) | Plugin tool resolution |
-| [`src/plugins/manifest-registry.ts`](../openclaw-snapshots/20260312/src/plugins/manifest-registry.ts) | Manifest dedup cache |
-| [`src/plugin-sdk/index.ts`](../openclaw-snapshots/20260312/src/plugin-sdk/index.ts) | Public SDK exports |
-| [`src/hooks/internal-hooks.ts`](../openclaw-snapshots/20260312/src/hooks/internal-hooks.ts) | Core internal hook pipeline |
+| [`src/plugins/discovery.ts`](../openclaw-snapshots/20260405/src/plugins/discovery.ts) | Candidate scanning across 4 origins |
+| [`src/plugins/loader.ts`](../openclaw-snapshots/20260405/src/plugins/loader.ts) | Jiti-based module loading |
+| [`src/plugins/manifest.ts`](../openclaw-snapshots/20260405/src/plugins/manifest.ts) | Manifest parsing + validation |
+| [`src/plugins/types.ts`](../openclaw-snapshots/20260405/src/plugins/types.ts) | Plugin API types + hook event types |
+| [`src/plugins/registry.ts`](../openclaw-snapshots/20260405/src/plugins/registry.ts) | Central plugin registry |
+| [`src/plugins/hooks.ts`](../openclaw-snapshots/20260405/src/plugins/hooks.ts) | Hook execution runner |
+| [`src/plugins/tools.ts`](../openclaw-snapshots/20260405/src/plugins/tools.ts) | Plugin tool resolution |
+| [`src/plugins/manifest-registry.ts`](../openclaw-snapshots/20260405/src/plugins/manifest-registry.ts) | Manifest dedup cache |
+| [`src/plugin-sdk/index.ts`](../openclaw-snapshots/20260405/src/plugin-sdk/index.ts) | Public SDK exports |
+| [`src/hooks/internal-hooks.ts`](../openclaw-snapshots/20260405/src/hooks/internal-hooks.ts) | Core internal hook pipeline |

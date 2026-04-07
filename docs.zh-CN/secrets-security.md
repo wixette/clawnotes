@@ -146,17 +146,17 @@ createFixedWindowRateLimiter({ maxRequests: 120, windowMs: 10_000 })
 
 | 文件 | 用途 |
 |------|---------|
-| [`src/secrets/resolve.ts`](../openclaw-snapshots/20260312/src/secrets/resolve.ts) | 密钥解析引擎（env、file、exec 后端） |
-| [`src/secrets/ref-contract.ts`](../openclaw-snapshots/20260312/src/secrets/ref-contract.ts) | 引用 ID 验证模式 |
-| [`src/secrets/shared.ts`](../openclaw-snapshots/20260312/src/secrets/shared.ts) | 安全文件写入辅助工具（0o600 权限） |
-| [`src/config/types.secrets.ts`](../openclaw-snapshots/20260312/src/config/types.secrets.ts) | 密钥提供者配置类型 |
-| [`src/security/secret-equal.ts`](../openclaw-snapshots/20260312/src/security/secret-equal.ts) | 时序安全比较 |
-| [`src/security/safe-regex.ts`](../openclaw-snapshots/20260312/src/security/safe-regex.ts) | ReDoS 防护 |
-| [`src/security/external-content.ts`](../openclaw-snapshots/20260312/src/security/external-content.ts) | 提示词注入检测 |
-| [`src/security/dangerous-tools.ts`](../openclaw-snapshots/20260312/src/security/dangerous-tools.ts) | ACP 危险工具列表 |
-| [`src/agents/auth-profiles/oauth.ts`](../openclaw-snapshots/20260312/src/agents/auth-profiles/oauth.ts) | OAuth 凭据处理 |
-| [`src/agents/auth-profiles/profiles.ts`](../openclaw-snapshots/20260312/src/agents/auth-profiles/profiles.ts) | 认证配置文件管理 |
-| [`src/infra/device-identity.ts`](../openclaw-snapshots/20260312/src/infra/device-identity.ts) | 设备 ID (SHA-256) |
-| [`src/infra/device-auth-store.ts`](../openclaw-snapshots/20260312/src/infra/device-auth-store.ts) | 设备认证令牌存储 |
-| [`src/infra/net/ssrf.ts`](../openclaw-snapshots/20260312/src/infra/net/ssrf.ts) | SSRF 防护 |
-| [`src/infra/fixed-window-rate-limit.ts`](../openclaw-snapshots/20260312/src/infra/fixed-window-rate-limit.ts) | 速率限制器 |
+| [`src/secrets/resolve.ts`](../openclaw-snapshots/20260405/src/secrets/resolve.ts) | 密钥解析引擎（env、file、exec 后端） |
+| [`src/secrets/ref-contract.ts`](../openclaw-snapshots/20260405/src/secrets/ref-contract.ts) | 引用 ID 验证模式 |
+| [`src/secrets/shared.ts`](../openclaw-snapshots/20260405/src/secrets/shared.ts) | 安全文件写入辅助工具（0o600 权限） |
+| [`src/config/types.secrets.ts`](../openclaw-snapshots/20260405/src/config/types.secrets.ts) | 密钥提供者配置类型 |
+| [`src/security/secret-equal.ts`](../openclaw-snapshots/20260405/src/security/secret-equal.ts) | 时序安全比较 |
+| [`src/security/safe-regex.ts`](../openclaw-snapshots/20260405/src/security/safe-regex.ts) | ReDoS 防护 |
+| [`src/security/external-content.ts`](../openclaw-snapshots/20260405/src/security/external-content.ts) | 提示词注入检测 |
+| [`src/security/dangerous-tools.ts`](../openclaw-snapshots/20260405/src/security/dangerous-tools.ts) | ACP 危险工具列表 |
+| [`src/agents/auth-profiles/oauth.ts`](../openclaw-snapshots/20260405/src/agents/auth-profiles/oauth.ts) | OAuth 凭据处理 |
+| [`src/agents/auth-profiles/profiles.ts`](../openclaw-snapshots/20260405/src/agents/auth-profiles/profiles.ts) | 认证配置文件管理 |
+| [`src/infra/device-identity.ts`](../openclaw-snapshots/20260405/src/infra/device-identity.ts) | 设备 ID (SHA-256) |
+| [`src/infra/device-auth-store.ts`](../openclaw-snapshots/20260405/src/infra/device-auth-store.ts) | 设备认证令牌存储 |
+| [`src/infra/net/ssrf.ts`](../openclaw-snapshots/20260405/src/infra/net/ssrf.ts) | SSRF 防护 |
+| [`src/infra/fixed-window-rate-limit.ts`](../openclaw-snapshots/20260405/src/infra/fixed-window-rate-limit.ts) | 速率限制器 |

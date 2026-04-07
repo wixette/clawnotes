@@ -33,7 +33,7 @@ Extension context (`ctx`) includes: `sessionManager`, `model` (current LLM metad
 
 ### Compaction Safeguard Extension
 
-**File**: [`src/agents/pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260312/src/agents/pi-extensions/compaction-safeguard.ts)
+**File**: [`src/agents/pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260405/src/agents/pi-extensions/compaction-safeguard.ts)
 
 Hooks `session_before_compact` to customize how conversation history is summarized before compression.
 
@@ -56,7 +56,7 @@ Hooks `session_before_compact` to customize how conversation history is summariz
 
 ### Context Pruning Extension
 
-**File**: [`src/agents/pi-extensions/context-pruning/extension.ts`](../../openclaw-snapshots/20260312/src/agents/pi-extensions/context-pruning/extension.ts)
+**File**: [`src/agents/pi-extensions/context-pruning/extension.ts`](../../openclaw-snapshots/20260405/src/agents/pi-extensions/context-pruning/extension.ts)
 
 Hooks `context` event to prune old tool results during request-time context building. Lightweight per-request optimization (unlike compaction which rewrites disk history).
 
@@ -68,7 +68,7 @@ Reduces token usage for repeated tool calls without touching disk.
 
 ## Embedded Runner Architecture
 
-**File**: [`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/run.ts)
+**File**: [`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run.ts)
 
 The main orchestration loop that:
 
@@ -147,13 +147,13 @@ State management: buffers text chunks, handles inline code span awareness, track
 
 | File | Purpose |
 |------|---------|
-| [`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/run.ts) | Main orchestrator (fallback, compaction) |
-| [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/run/attempt.ts) | Single API attempt + tool loop |
-| [`src/agents/pi-embedded-runner/extensions.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/extensions.ts) | Extension factory builder |
-| [`src/agents/pi-embedded-runner/compact.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/compact.ts) | Compaction trigger + extension invocation |
-| [`src/agents/pi-embedded-runner/model.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/model.ts) | Model resolution |
-| [`src/agents/pi-embedded-runner/system-prompt.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/system-prompt.ts) | System message construction |
-| [`src/agents/pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260312/src/agents/pi-extensions/compaction-safeguard.ts) | History summarization quality |
-| [`src/agents/pi-extensions/context-pruning/extension.ts`](../../openclaw-snapshots/20260312/src/agents/pi-extensions/context-pruning/extension.ts) | Per-request context optimization |
-| [`src/agents/pi-embedded-subscribe.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-subscribe.ts) | Streaming event subscription |
-| [`src/agents/pi-embedded-messaging.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-messaging.ts) | Messaging tool identification |
+| [`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run.ts) | Main orchestrator (fallback, compaction) |
+| [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run/attempt.ts) | Single API attempt + tool loop |
+| [`src/agents/pi-embedded-runner/extensions.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/extensions.ts) | Extension factory builder |
+| [`src/agents/pi-embedded-runner/compact.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/compact.ts) | Compaction trigger + extension invocation |
+| [`src/agents/pi-embedded-runner/model.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/model.ts) | Model resolution |
+| [`src/agents/pi-embedded-runner/system-prompt.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/system-prompt.ts) | System message construction |
+| [`src/agents/pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260405/src/agents/pi-extensions/compaction-safeguard.ts) | History summarization quality |
+| [`src/agents/pi-extensions/context-pruning/extension.ts`](../../openclaw-snapshots/20260405/src/agents/pi-extensions/context-pruning/extension.ts) | Per-request context optimization |
+| [`src/agents/pi-embedded-subscribe.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-subscribe.ts) | Streaming event subscription |
+| [`src/agents/pi-embedded-messaging.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-messaging.ts) | Messaging tool identification |

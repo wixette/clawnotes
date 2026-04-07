@@ -349,23 +349,23 @@ NodeSession 跟踪：nodeId、connId、displayName、platform、version、device
 
 | 文件 | 用途 |
 |------|---------|
-| [`server.impl.ts`](../openclaw-snapshots/20260312/src/gateway/server.impl.ts) | 主服务器生命周期 |
-| [`server-runtime-state.ts`](../openclaw-snapshots/20260312/src/gateway/server-runtime-state.ts) | HTTP 服务器创建、客户端集合、全局状态 |
-| [`server-http.ts`](../openclaw-snapshots/20260312/src/gateway/server-http.ts) | HTTP/HTTPS 服务器工厂 |
-| [`server-methods.ts`](../openclaw-snapshots/20260312/src/gateway/server-methods.ts) | RPC 处理器聚合与分发 |
-| [`server-broadcast.ts`](../openclaw-snapshots/20260312/src/gateway/server-broadcast.ts) | 带权限守卫的事件广播 |
-| [`server-maintenance.ts`](../openclaw-snapshots/20260312/src/gateway/server-maintenance.ts) | 周期性定时器（健康、心跳、清理） |
-| [`server-lanes.ts`](../openclaw-snapshots/20260312/src/gateway/server-lanes.ts) | 命令通道并发配置 |
-| [`server-constants.ts`](../openclaw-snapshots/20260312/src/gateway/server-constants.ts) | 最大负载、缓冲区限制 |
-| [`server/ws-connection.ts`](../openclaw-snapshots/20260312/src/gateway/server/ws-connection.ts) | WebSocket 连接生命周期 |
-| [`server/ws-connection/message-handler.ts`](../openclaw-snapshots/20260312/src/gateway/server/ws-connection/message-handler.ts) | 帧解析、认证、分发 |
-| [`server/ws-connection/auth-context.ts`](../openclaw-snapshots/20260312/src/gateway/server/ws-connection/auth-context.ts) | 认证状态解析 |
-| [`server/ws-types.ts`](../openclaw-snapshots/20260312/src/gateway/server/ws-types.ts) | GatewayWsClient 类型 |
-| [`server/health-state.ts`](../openclaw-snapshots/20260312/src/gateway/server/health-state.ts) | 健康快照缓存与版本管理 |
-| [`protocol/schema/frames.ts`](../openclaw-snapshots/20260312/src/gateway/protocol/schema/frames.ts) | 线路协议帧 schema |
-| [`protocol/index.ts`](../openclaw-snapshots/20260312/src/gateway/protocol/index.ts) | AJV 编译的校验器 |
-| [`auth-rate-limit.ts`](../openclaw-snapshots/20260312/src/gateway/auth-rate-limit.ts) | 滑动窗口认证限流器 |
-| [`control-plane-rate-limit.ts`](../openclaw-snapshots/20260312/src/gateway/control-plane-rate-limit.ts) | 配置写入限流器 |
-| [`device-auth.ts`](../openclaw-snapshots/20260312/src/gateway/device-auth.ts) | 设备签名验证 |
-| [`node-registry.ts`](../openclaw-snapshots/20260312/src/gateway/node-registry.ts) | 伴侣设备连接跟踪 |
-| [`src/infra/tls/gateway.ts`](../openclaw-snapshots/20260312/src/infra/tls/gateway.ts) | TLS 证书加载与自签名生成 |
+| [`server.impl.ts`](../openclaw-snapshots/20260405/src/gateway/server.impl.ts) | 主服务器生命周期 |
+| [`server-runtime-state.ts`](../openclaw-snapshots/20260405/src/gateway/server-runtime-state.ts) | HTTP 服务器创建、客户端集合、全局状态 |
+| [`server-http.ts`](../openclaw-snapshots/20260405/src/gateway/server-http.ts) | HTTP/HTTPS 服务器工厂 |
+| [`server-methods.ts`](../openclaw-snapshots/20260405/src/gateway/server-methods.ts) | RPC 处理器聚合与分发 |
+| [`server-broadcast.ts`](../openclaw-snapshots/20260405/src/gateway/server-broadcast.ts) | 带权限守卫的事件广播 |
+| [`server-maintenance.ts`](../openclaw-snapshots/20260405/src/gateway/server-maintenance.ts) | 周期性定时器（健康、心跳、清理） |
+| [`server-lanes.ts`](../openclaw-snapshots/20260405/src/gateway/server-lanes.ts) | 命令通道并发配置 |
+| [`server-constants.ts`](../openclaw-snapshots/20260405/src/gateway/server-constants.ts) | 最大负载、缓冲区限制 |
+| [`server/ws-connection.ts`](../openclaw-snapshots/20260405/src/gateway/server/ws-connection.ts) | WebSocket 连接生命周期 |
+| [`server/ws-connection/message-handler.ts`](../openclaw-snapshots/20260405/src/gateway/server/ws-connection/message-handler.ts) | 帧解析、认证、分发 |
+| [`server/ws-connection/auth-context.ts`](../openclaw-snapshots/20260405/src/gateway/server/ws-connection/auth-context.ts) | 认证状态解析 |
+| [`server/ws-types.ts`](../openclaw-snapshots/20260405/src/gateway/server/ws-types.ts) | GatewayWsClient 类型 |
+| [`server/health-state.ts`](../openclaw-snapshots/20260405/src/gateway/server/health-state.ts) | 健康快照缓存与版本管理 |
+| [`protocol/schema/frames.ts`](../openclaw-snapshots/20260405/src/gateway/protocol/schema/frames.ts) | 线路协议帧 schema |
+| [`protocol/index.ts`](../openclaw-snapshots/20260405/src/gateway/protocol/index.ts) | AJV 编译的校验器 |
+| [`auth-rate-limit.ts`](../openclaw-snapshots/20260405/src/gateway/auth-rate-limit.ts) | 滑动窗口认证限流器 |
+| [`control-plane-rate-limit.ts`](../openclaw-snapshots/20260405/src/gateway/control-plane-rate-limit.ts) | 配置写入限流器 |
+| [`device-auth.ts`](../openclaw-snapshots/20260405/src/gateway/device-auth.ts) | 设备签名验证 |
+| [`node-registry.ts`](../openclaw-snapshots/20260405/src/gateway/node-registry.ts) | 伴侣设备连接跟踪 |
+| [`src/infra/tls/gateway.ts`](../openclaw-snapshots/20260405/src/infra/tls/gateway.ts) | TLS 证书加载与自签名生成 |

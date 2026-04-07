@@ -33,7 +33,7 @@ Pi 提供基于事件驱动的 **ExtensionAPI** 系统。扩展通过 `api.on(ev
 
 ### 压缩安全扩展
 
-**文件**：[`src/agents/pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260312/src/agents/pi-extensions/compaction-safeguard.ts)
+**文件**：[`src/agents/pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260405/src/agents/pi-extensions/compaction-safeguard.ts)
 
 钩入 `session_before_compact` 以自定义对话历史在压缩前的摘要方式。
 
@@ -56,7 +56,7 @@ Pi 提供基于事件驱动的 **ExtensionAPI** 系统。扩展通过 `api.on(ev
 
 ### 上下文裁剪扩展
 
-**文件**：[`src/agents/pi-extensions/context-pruning/extension.ts`](../../openclaw-snapshots/20260312/src/agents/pi-extensions/context-pruning/extension.ts)
+**文件**：[`src/agents/pi-extensions/context-pruning/extension.ts`](../../openclaw-snapshots/20260405/src/agents/pi-extensions/context-pruning/extension.ts)
 
 钩入 `context` 事件，在请求时上下文构建过程中裁剪旧的工具结果。轻量级的逐请求优化（不同于压缩会重写磁盘历史）。
 
@@ -68,7 +68,7 @@ Pi 提供基于事件驱动的 **ExtensionAPI** 系统。扩展通过 `api.on(ev
 
 ## 嵌入式运行器架构
 
-**文件**：[`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/run.ts)
+**文件**：[`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run.ts)
 
 主编排循环，负责：
 
@@ -147,13 +147,13 @@ Pi 提供基于事件驱动的 **ExtensionAPI** 系统。扩展通过 `api.on(ev
 
 | 文件 | 用途 |
 |------|------|
-| [`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/run.ts) | 主编排器（降级、压缩） |
-| [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/run/attempt.ts) | 单次 API 请求 + 工具循环 |
-| [`src/agents/pi-embedded-runner/extensions.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/extensions.ts) | 扩展工厂构建器 |
-| [`src/agents/pi-embedded-runner/compact.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/compact.ts) | 压缩触发 + 扩展调用 |
-| [`src/agents/pi-embedded-runner/model.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/model.ts) | 模型解析 |
-| [`src/agents/pi-embedded-runner/system-prompt.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/system-prompt.ts) | 系统消息构建 |
-| [`src/agents/pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260312/src/agents/pi-extensions/compaction-safeguard.ts) | 历史摘要质量保障 |
-| [`src/agents/pi-extensions/context-pruning/extension.ts`](../../openclaw-snapshots/20260312/src/agents/pi-extensions/context-pruning/extension.ts) | 逐请求上下文优化 |
-| [`src/agents/pi-embedded-subscribe.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-subscribe.ts) | 流式事件订阅 |
-| [`src/agents/pi-embedded-messaging.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-messaging.ts) | 消息工具识别 |
+| [`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run.ts) | 主编排器（降级、压缩） |
+| [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run/attempt.ts) | 单次 API 请求 + 工具循环 |
+| [`src/agents/pi-embedded-runner/extensions.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/extensions.ts) | 扩展工厂构建器 |
+| [`src/agents/pi-embedded-runner/compact.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/compact.ts) | 压缩触发 + 扩展调用 |
+| [`src/agents/pi-embedded-runner/model.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/model.ts) | 模型解析 |
+| [`src/agents/pi-embedded-runner/system-prompt.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/system-prompt.ts) | 系统消息构建 |
+| [`src/agents/pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260405/src/agents/pi-extensions/compaction-safeguard.ts) | 历史摘要质量保障 |
+| [`src/agents/pi-extensions/context-pruning/extension.ts`](../../openclaw-snapshots/20260405/src/agents/pi-extensions/context-pruning/extension.ts) | 逐请求上下文优化 |
+| [`src/agents/pi-embedded-subscribe.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-subscribe.ts) | 流式事件订阅 |
+| [`src/agents/pi-embedded-messaging.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-messaging.ts) | 消息工具识别 |

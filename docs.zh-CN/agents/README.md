@@ -37,11 +37,11 @@ EmbeddedPiRunResult（负载、元数据、用量）
 
 ## 入口点
 
-- [`src/commands/agent.ts`](../../openclaw-snapshots/20260312/src/commands/agent.ts) — 主 Agent 命令处理器
-- [`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/run.ts) — 核心执行编排器
-- [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/run/attempt.ts) — 单次 API 请求 + 工具循环
-- [`src/agents/cli-runner.ts`](../../openclaw-snapshots/20260312/src/agents/cli-runner.ts) — 外部 CLI Agent 运行器（Claude CLI 等）
-- [`src/commands/agent-via-gateway.ts`](../../openclaw-snapshots/20260312/src/commands/agent-via-gateway.ts) — 基于网关的调用方式
+- [`src/commands/agent.ts`](../../openclaw-snapshots/20260405/src/commands/agent.ts) — 主 Agent 命令处理器
+- [`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run.ts) — 核心执行编排器
+- [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run/attempt.ts) — 单次 API 请求 + 工具循环
+- [`src/agents/cli-runner.ts`](../../openclaw-snapshots/20260405/src/agents/cli-runner.ts) — 外部 CLI Agent 运行器（Claude CLI 等）
+- [`src/commands/agent-via-gateway.ts`](../../openclaw-snapshots/20260405/src/commands/agent-via-gateway.ts) — 基于网关的调用方式
 
 ## Agent 配置与 Schema
 
@@ -144,6 +144,7 @@ bindings:
 - `before_model_resolve` — 插件可覆盖 provider/model
 - `before_agent_start` — 旧版模型覆盖
 - `before_prompt_build` — 修改会话消息
+- `before_agent_reply` — 在投递前拦截/修改回复（20260405 新增）
 
 ### 阶段 3：流式处理与工具执行
 - 通过 Pi SDK 会话流式传输模型响应
@@ -192,6 +193,10 @@ bindings:
 6. 模型提示（provider 能力、推理支持）
 7. 思考级别指导
 8. 心跳提示词（定期运行指令）
+
+## MCP 集成
+
+Agent 可将外部 MCP 服务器作为额外工具来源。配置通过 `src/agents/embedded-pi-mcp.ts` 中的 `loadEmbeddedPiMcpConfig()` 加载。支持 stdio 和 HTTP 传输（`mcp-stdio.ts`、`mcp-http.ts`）。详见 [mcp.md](../mcp.md)。
 
 ## 详细子系统文档
 

@@ -37,11 +37,11 @@ Session Update (persist to sessions.json + JSONL transcript)
 
 ## Entry Points
 
-- [`src/commands/agent.ts`](../../openclaw-snapshots/20260312/src/commands/agent.ts) — main agent command handler
-- [`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/run.ts) — core execution orchestrator
-- [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260312/src/agents/pi-embedded-runner/run/attempt.ts) — single API attempt + tool loop
-- [`src/agents/cli-runner.ts`](../../openclaw-snapshots/20260312/src/agents/cli-runner.ts) — external CLI agent runner (Claude CLI etc.)
-- [`src/commands/agent-via-gateway.ts`](../../openclaw-snapshots/20260312/src/commands/agent-via-gateway.ts) — gateway-based invocation
+- [`src/commands/agent.ts`](../../openclaw-snapshots/20260405/src/commands/agent.ts) — main agent command handler
+- [`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run.ts) — core execution orchestrator
+- [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run/attempt.ts) — single API attempt + tool loop
+- [`src/agents/cli-runner.ts`](../../openclaw-snapshots/20260405/src/agents/cli-runner.ts) — external CLI agent runner (Claude CLI etc.)
+- [`src/commands/agent-via-gateway.ts`](../../openclaw-snapshots/20260405/src/commands/agent-via-gateway.ts) — gateway-based invocation
 
 ## Agent Configuration & Schema
 
@@ -144,6 +144,7 @@ bindings:
 - `before_model_resolve` — plugin can override provider/model
 - `before_agent_start` — legacy model override
 - `before_prompt_build` — modify session messages
+- `before_agent_reply` — intercept/modify reply before delivery (new in 20260405)
 
 ### Phase 3: Streaming & Tool Execution
 - Stream model response via Pi SDK session
@@ -192,6 +193,10 @@ Components injected into the system prompt:
 6. Model hints (provider capabilities, reasoning support)
 7. Thinking level guidance
 8. Heartbeat prompt (periodic run instructions)
+
+## MCP Integration
+
+Agents can consume external MCP servers as additional tool sources. Configuration loaded via `loadEmbeddedPiMcpConfig()` in `src/agents/embedded-pi-mcp.ts`. Stdio and HTTP transports supported (`mcp-stdio.ts`, `mcp-http.ts`). See [mcp.md](../mcp.md) for full details.
 
 ## Detailed Subsystem Notes
 
