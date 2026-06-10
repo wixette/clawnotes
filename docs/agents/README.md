@@ -37,11 +37,11 @@ Session Update (persist to sessions.json + JSONL transcript)
 
 ## Entry Points
 
-- [`src/commands/agent.ts`](../../openclaw-snapshots/20260405/src/commands/agent.ts) — main agent command handler
-- [`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run.ts) — core execution orchestrator
-- [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run/attempt.ts) — single API attempt + tool loop
-- [`src/agents/cli-runner.ts`](../../openclaw-snapshots/20260405/src/agents/cli-runner.ts) — external CLI agent runner (Claude CLI etc.)
-- [`src/commands/agent-via-gateway.ts`](../../openclaw-snapshots/20260405/src/commands/agent-via-gateway.ts) — gateway-based invocation
+- [`src/commands/agent.ts`](../../openclaw-snapshots/20260605/src/commands/agent.ts) — main agent command handler
+- [`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-runner/run.ts) — core execution orchestrator
+- [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-runner/run/attempt.ts) — single API attempt + tool loop
+- [`src/agents/cli-runner.ts`](../../openclaw-snapshots/20260605/src/agents/cli-runner.ts) — external CLI agent runner (Claude CLI etc.)
+- [`src/commands/agent-via-gateway.ts`](../../openclaw-snapshots/20260605/src/commands/agent-via-gateway.ts) — gateway-based invocation
 
 ## Agent Configuration & Schema
 

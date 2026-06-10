@@ -1,6 +1,6 @@
 # 任务与流程
 
-持久化异步工作追踪系统。在 20260405 快照中引入。实现位于 [`src/tasks/`](../openclaw-snapshots/20260405/src/tasks/)（44 个文件）。
+持久化异步工作追踪系统。在 20260405 快照中引入。实现位于 [`src/tasks/`](../openclaw-snapshots/20260605/src/tasks/)（44 个文件）。
 
 ## 用途
 
@@ -80,11 +80,11 @@ SDK 导出的关键类型：`TaskRunDetail`、`TaskFlowDetail`、`TaskFlowView`�
 
 | 文件 | 用途 |
 |------|------|
-| [`src/tasks/task-registry.ts`](../openclaw-snapshots/20260405/src/tasks/task-registry.ts) | 核心内存任务注册表 + 生命周期 |
-| [`src/tasks/task-executor.ts`](../openclaw-snapshots/20260405/src/tasks/task-executor.ts) | 状态机 + 执行策略 |
-| [`src/tasks/task-flow-registry.ts`](../openclaw-snapshots/20260405/src/tasks/task-flow-registry.ts) | 流程生命周期 + 阻塞语义 |
-| [`src/tasks/task-registry-delivery-runtime.ts`](../openclaw-snapshots/20260405/src/tasks/task-registry-delivery-runtime.ts) | 状态更新的频道投递 |
-| [`src/tasks/task-registry.store.sqlite.ts`](../openclaw-snapshots/20260405/src/tasks/task-registry.store.sqlite.ts) | 任务的 SQLite 持久化 |
-| [`src/tasks/task-flow-registry.store.sqlite.ts`](../openclaw-snapshots/20260405/src/tasks/task-flow-registry.store.sqlite.ts) | 流程的 SQLite 持久化 |
-| [`src/tasks/task-registry.reconcile.ts`](../openclaw-snapshots/20260405/src/tasks/task-registry.reconcile.ts) | 崩溃恢复（running → lost） |
-| [`src/tasks/task-owner-access.ts`](../openclaw-snapshots/20260405/src/tasks/task-owner-access.ts) | 基于所有权的任务访问控制 |
+| [`src/tasks/task-registry.ts`](../openclaw-snapshots/20260605/src/tasks/task-registry.ts) | 核心内存任务注册表 + 生命周期 |
+| [`src/tasks/task-executor.ts`](../openclaw-snapshots/20260605/src/tasks/task-executor.ts) | 状态机 + 执行策略 |
+| [`src/tasks/task-flow-registry.ts`](../openclaw-snapshots/20260605/src/tasks/task-flow-registry.ts) | 流程生命周期 + 阻塞语义 |
+| [`src/tasks/task-registry-delivery-runtime.ts`](../openclaw-snapshots/20260605/src/tasks/task-registry-delivery-runtime.ts) | 状态更新的频道投递 |
+| [`src/tasks/task-registry.store.sqlite.ts`](../openclaw-snapshots/20260605/src/tasks/task-registry.store.sqlite.ts) | 任务的 SQLite 持久化 |
+| [`src/tasks/task-flow-registry.store.sqlite.ts`](../openclaw-snapshots/20260605/src/tasks/task-flow-registry.store.sqlite.ts) | 流程的 SQLite 持久化 |
+| [`src/tasks/task-registry.reconcile.ts`](../openclaw-snapshots/20260605/src/tasks/task-registry.reconcile.ts) | 崩溃恢复（running → lost） |
+| [`src/tasks/task-owner-access.ts`](../openclaw-snapshots/20260605/src/tasks/task-owner-access.ts) | 基于所有权的任务访问控制 |

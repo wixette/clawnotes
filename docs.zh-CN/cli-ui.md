@@ -238,21 +238,21 @@ CLI 和 TUI 共用的终端输出工具：
 
 | 文件 | 用途 |
 |------|---------|
-| [`src/cli/program/build-program.ts`](../openclaw-snapshots/20260405/src/cli/program/build-program.ts) | Commander.js 程序构建器 |
-| [`src/cli/program/command-registry.ts`](../openclaw-snapshots/20260405/src/cli/program/command-registry.ts) | 核心命令注册 |
-| [`src/cli/program/register.subclis.ts`](../openclaw-snapshots/20260405/src/cli/program/register.subclis.ts) | 子 CLI 命令注册 |
-| [`src/cli/program/register.agent.ts`](../openclaw-snapshots/20260405/src/cli/program/register.agent.ts) | Agent 命令定义 |
-| [`src/cli/deps.ts`](../openclaw-snapshots/20260405/src/cli/deps.ts) | CLI 依赖注入 |
-| [`src/tui/tui.ts`](../openclaw-snapshots/20260405/src/tui/tui.ts) | TUI 入口点 |
-| [`src/tui/commands.ts`](../openclaw-snapshots/20260405/src/tui/commands.ts) | 斜杠命令定义 |
-| [`src/tui/tui-command-handlers.ts`](../openclaw-snapshots/20260405/src/tui/tui-command-handlers.ts) | 命令执行逻辑 |
-| [`src/tui/components/`](../openclaw-snapshots/20260405/src/tui/components/) | 聊天日志、编辑器、消息组件 |
-| [`src/gateway/server-methods.ts`](../openclaw-snapshots/20260405/src/gateway/server-methods.ts) | RPC 处理器聚合 |
-| [`src/gateway/server-methods/`](../openclaw-snapshots/20260405/src/gateway/server-methods/) | 各 RPC 方法实现 |
-| [`src/gateway/protocol/`](../openclaw-snapshots/20260405/src/gateway/protocol/) | 传输协议 schema 和验证 |
-| [`src/gateway/server/ws-connection.ts`](../openclaw-snapshots/20260405/src/gateway/server/ws-connection.ts) | WebSocket 连接处理 |
-| [`ui/src/ui/app.ts`](../openclaw-snapshots/20260405/ui/src/ui/app.ts) | Web UI 主组件 |
-| [`ui/src/ui/gateway.ts`](../openclaw-snapshots/20260405/ui/src/ui/gateway.ts) | Web UI 网关客户端 |
-| [`ui/src/ui/views/`](../openclaw-snapshots/20260405/ui/src/ui/views/) | 页面/标签页组件 |
-| [`src/terminal/palette.ts`](../openclaw-snapshots/20260405/src/terminal/palette.ts) | ANSI 颜色调色板 |
-| [`src/terminal/progress.ts`](../openclaw-snapshots/20260405/src/terminal/progress.ts) | 进度旋转器 |
+| [`src/cli/program/build-program.ts`](../openclaw-snapshots/20260605/src/cli/program/build-program.ts) | Commander.js 程序构建器 |
+| [`src/cli/program/command-registry.ts`](../openclaw-snapshots/20260605/src/cli/program/command-registry.ts) | 核心命令注册 |
+| [`src/cli/program/register.subclis.ts`](../openclaw-snapshots/20260605/src/cli/program/register.subclis.ts) | 子 CLI 命令注册 |
+| [`src/cli/program/register.agent.ts`](../openclaw-snapshots/20260605/src/cli/program/register.agent.ts) | Agent 命令定义 |
+| [`src/cli/deps.ts`](../openclaw-snapshots/20260605/src/cli/deps.ts) | CLI 依赖注入 |
+| [`src/tui/tui.ts`](../openclaw-snapshots/20260605/src/tui/tui.ts) | TUI 入口点 |
+| [`src/tui/commands.ts`](../openclaw-snapshots/20260605/src/tui/commands.ts) | 斜杠命令定义 |
+| [`src/tui/tui-command-handlers.ts`](../openclaw-snapshots/20260605/src/tui/tui-command-handlers.ts) | 命令执行逻辑 |
+| [`src/tui/components/`](../openclaw-snapshots/20260605/src/tui/components/) | 聊天日志、编辑器、消息组件 |
+| [`src/gateway/server-methods.ts`](../openclaw-snapshots/20260605/src/gateway/server-methods.ts) | RPC 处理器聚合 |
+| [`src/gateway/server-methods/`](../openclaw-snapshots/20260605/src/gateway/server-methods/) | 各 RPC 方法实现 |
+| [`src/gateway/protocol/`](../openclaw-snapshots/20260605/src/gateway/protocol/) | 传输协议 schema 和验证 |
+| [`src/gateway/server/ws-connection.ts`](../openclaw-snapshots/20260605/src/gateway/server/ws-connection.ts) | WebSocket 连接处理 |
+| [`ui/src/ui/app.ts`](../openclaw-snapshots/20260605/ui/src/ui/app.ts) | Web UI 主组件 |
+| [`ui/src/ui/gateway.ts`](../openclaw-snapshots/20260605/ui/src/ui/gateway.ts) | Web UI 网关客户端 |
+| [`ui/src/ui/views/`](../openclaw-snapshots/20260605/ui/src/ui/views/) | 页面/标签页组件 |
+| [`src/terminal/palette.ts`](../openclaw-snapshots/20260605/src/terminal/palette.ts) | ANSI 颜色调色板 |
+| [`src/terminal/progress.ts`](../openclaw-snapshots/20260605/src/terminal/progress.ts) | 进度旋转器 |

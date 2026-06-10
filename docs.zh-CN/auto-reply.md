@@ -168,19 +168,19 @@ Your replies are automatically sent to the group.
 
 | 文件 | 用途 |
 |------|---------|
-| [`src/auto-reply/reply/get-reply.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/get-reply.ts) | 主管线入口点 |
-| [`src/auto-reply/reply/get-reply-run.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/get-reply-run.ts) | 带指令执行回复 |
-| [`src/auto-reply/reply/agent-runner.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/agent-runner.ts) | Agent 执行编排器 |
-| [`src/auto-reply/reply/agent-runner-execution.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/agent-runner-execution.ts) | 回退重试循环 |
-| [`src/auto-reply/reply/queue/types.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/queue/types.ts) | QueueMode、QueueSettings、FollowupRun |
-| [`src/auto-reply/reply/queue/enqueue.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/queue/enqueue.ts) | 带去重和丢弃策略的入队 |
-| [`src/auto-reply/reply/queue/drain.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/queue/drain.ts) | 异步队列排空循环 |
-| [`src/auto-reply/reply/groups.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/groups.ts) | 群组上下文、激活、提及检测 |
-| [`src/auto-reply/reply/abort.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/abort.ts) | 中止触发检测和执行 |
-| [`src/auto-reply/reply/reply-delivery.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/reply-delivery.ts) | 将回复路由到频道 |
-| [`src/auto-reply/reply/block-reply-pipeline.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/block-reply-pipeline.ts) | 流式负载构建器 |
-| [`src/auto-reply/commands-registry.ts`](../openclaw-snapshots/20260405/src/auto-reply/commands-registry.ts) | 300+ 命令定义 |
-| [`src/auto-reply/commands-registry.data.ts`](../openclaw-snapshots/20260405/src/auto-reply/commands-registry.data.ts) | 命令元数据 |
-| [`src/auto-reply/reply/session.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/session.ts) | 会话状态初始化/加载 |
-| [`src/auto-reply/fallback-state.ts`](../openclaw-snapshots/20260405/src/auto-reply/fallback-state.ts) | 回退尝试追踪 |
-| [`src/auto-reply/send-policy.ts`](../openclaw-snapshots/20260405/src/auto-reply/send-policy.ts) | 发送策略解析 |
+| [`src/auto-reply/reply/get-reply.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/get-reply.ts) | 主管线入口点 |
+| [`src/auto-reply/reply/get-reply-run.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/get-reply-run.ts) | 带指令执行回复 |
+| [`src/auto-reply/reply/agent-runner.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/agent-runner.ts) | Agent 执行编排器 |
+| [`src/auto-reply/reply/agent-runner-execution.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/agent-runner-execution.ts) | 回退重试循环 |
+| [`src/auto-reply/reply/queue/types.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/queue/types.ts) | QueueMode、QueueSettings、FollowupRun |
+| [`src/auto-reply/reply/queue/enqueue.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/queue/enqueue.ts) | 带去重和丢弃策略的入队 |
+| [`src/auto-reply/reply/queue/drain.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/queue/drain.ts) | 异步队列排空循环 |
+| [`src/auto-reply/reply/groups.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/groups.ts) | 群组上下文、激活、提及检测 |
+| [`src/auto-reply/reply/abort.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/abort.ts) | 中止触发检测和执行 |
+| [`src/auto-reply/reply/reply-delivery.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/reply-delivery.ts) | 将回复路由到频道 |
+| [`src/auto-reply/reply/block-reply-pipeline.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/block-reply-pipeline.ts) | 流式负载构建器 |
+| [`src/auto-reply/commands-registry.ts`](../openclaw-snapshots/20260605/src/auto-reply/commands-registry.ts) | 300+ 命令定义 |
+| [`src/auto-reply/commands-registry.data.ts`](../openclaw-snapshots/20260605/src/auto-reply/commands-registry.data.ts) | 命令元数据 |
+| [`src/auto-reply/reply/session.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/session.ts) | 会话状态初始化/加载 |
+| [`src/auto-reply/fallback-state.ts`](../openclaw-snapshots/20260605/src/auto-reply/fallback-state.ts) | 回退尝试追踪 |
+| [`src/auto-reply/send-policy.ts`](../openclaw-snapshots/20260605/src/auto-reply/send-policy.ts) | 发送策略解析 |

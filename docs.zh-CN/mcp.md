@@ -1,6 +1,6 @@
 # Model Context Protocol（MCP）
 
-OpenClaw 作为 **MCP 服务器**，向外部 MCP 客户端（如 Claude Code）暴露其工具和频道操作。在 20260405 快照中引入。实现位于 [`src/mcp/`](../openclaw-snapshots/20260405/src/mcp/)。
+OpenClaw 作为 **MCP 服务器**，向外部 MCP 客户端（如 Claude Code）暴露其工具和频道操作。在 20260405 快照中引入。实现位于 [`src/mcp/`](../openclaw-snapshots/20260605/src/mcp/)。
 
 ## 概述
 
@@ -58,13 +58,13 @@ Agent 可通过 `src/agents/embedded-pi-mcp.ts` 使用 MCP 服务器工具。MCP
 
 | 文件 | 用途 |
 |------|------|
-| [`src/mcp/plugin-tools-serve.ts`](../openclaw-snapshots/20260405/src/mcp/plugin-tools-serve.ts) | 暴露插件工具的 MCP 服务器 |
-| [`src/mcp/channel-server.ts`](../openclaw-snapshots/20260405/src/mcp/channel-server.ts) | 频道操作的 MCP 服务器 |
-| [`src/mcp/channel-bridge.ts`](../openclaw-snapshots/20260405/src/mcp/channel-bridge.ts) | Claude ↔ OpenClaw 双向桥接 |
-| [`src/mcp/channel-tools.ts`](../openclaw-snapshots/20260405/src/mcp/channel-tools.ts) | 频道操作的工具定义 |
-| [`src/agents/embedded-pi-mcp.ts`](../openclaw-snapshots/20260405/src/agents/embedded-pi-mcp.ts) | 嵌入式 Pi Agent 的 MCP 配置加载 |
-| [`src/agents/mcp-stdio.ts`](../openclaw-snapshots/20260405/src/agents/mcp-stdio.ts) | MCP 服务器的 stdio 传输 |
-| [`src/agents/mcp-http.ts`](../openclaw-snapshots/20260405/src/agents/mcp-http.ts) | MCP 服务器的 HTTP 传输 |
-| [`src/config/mcp-config.ts`](../openclaw-snapshots/20260405/src/config/mcp-config.ts) | MCP 服务器配置验证 |
-| [`src/config/types.mcp.ts`](../openclaw-snapshots/20260405/src/config/types.mcp.ts) | `McpServerConfig` 类型定义 |
-| [`src/plugins/bundle-mcp.ts`](../openclaw-snapshots/20260405/src/plugins/bundle-mcp.ts) | 插件 MCP 清单合并 |
+| [`src/mcp/plugin-tools-serve.ts`](../openclaw-snapshots/20260605/src/mcp/plugin-tools-serve.ts) | 暴露插件工具的 MCP 服务器 |
+| [`src/mcp/channel-server.ts`](../openclaw-snapshots/20260605/src/mcp/channel-server.ts) | 频道操作的 MCP 服务器 |
+| [`src/mcp/channel-bridge.ts`](../openclaw-snapshots/20260605/src/mcp/channel-bridge.ts) | Claude ↔ OpenClaw 双向桥接 |
+| [`src/mcp/channel-tools.ts`](../openclaw-snapshots/20260605/src/mcp/channel-tools.ts) | 频道操作的工具定义 |
+| [`src/agents/embedded-pi-mcp.ts`](../openclaw-snapshots/20260605/src/agents/embedded-pi-mcp.ts) | 嵌入式 Pi Agent 的 MCP 配置加载 |
+| [`src/agents/mcp-stdio.ts`](../openclaw-snapshots/20260605/src/agents/mcp-stdio.ts) | MCP 服务器的 stdio 传输 |
+| [`src/agents/mcp-http.ts`](../openclaw-snapshots/20260605/src/agents/mcp-http.ts) | MCP 服务器的 HTTP 传输 |
+| [`src/config/mcp-config.ts`](../openclaw-snapshots/20260605/src/config/mcp-config.ts) | MCP 服务器配置验证 |
+| [`src/config/types.mcp.ts`](../openclaw-snapshots/20260605/src/config/types.mcp.ts) | `McpServerConfig` 类型定义 |
+| [`src/plugins/bundle-mcp.ts`](../openclaw-snapshots/20260605/src/plugins/bundle-mcp.ts) | 插件 MCP 清单合并 |

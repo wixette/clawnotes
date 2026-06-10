@@ -263,13 +263,13 @@ Plugins can bundle MCP server configurations via `src/plugins/bundle-mcp.ts`. Bu
 
 | File | Purpose |
 |------|---------|
-| [`src/plugins/discovery.ts`](../openclaw-snapshots/20260405/src/plugins/discovery.ts) | Candidate scanning across 4 origins |
-| [`src/plugins/loader.ts`](../openclaw-snapshots/20260405/src/plugins/loader.ts) | Jiti-based module loading |
-| [`src/plugins/manifest.ts`](../openclaw-snapshots/20260405/src/plugins/manifest.ts) | Manifest parsing + validation |
-| [`src/plugins/types.ts`](../openclaw-snapshots/20260405/src/plugins/types.ts) | Plugin API types + hook event types |
-| [`src/plugins/registry.ts`](../openclaw-snapshots/20260405/src/plugins/registry.ts) | Central plugin registry |
-| [`src/plugins/hooks.ts`](../openclaw-snapshots/20260405/src/plugins/hooks.ts) | Hook execution runner |
-| [`src/plugins/tools.ts`](../openclaw-snapshots/20260405/src/plugins/tools.ts) | Plugin tool resolution |
-| [`src/plugins/manifest-registry.ts`](../openclaw-snapshots/20260405/src/plugins/manifest-registry.ts) | Manifest dedup cache |
-| [`src/plugin-sdk/index.ts`](../openclaw-snapshots/20260405/src/plugin-sdk/index.ts) | Public SDK exports |
-| [`src/hooks/internal-hooks.ts`](../openclaw-snapshots/20260405/src/hooks/internal-hooks.ts) | Core internal hook pipeline |
+| [`src/plugins/discovery.ts`](../openclaw-snapshots/20260605/src/plugins/discovery.ts) | Candidate scanning across 4 origins |
+| [`src/plugins/loader.ts`](../openclaw-snapshots/20260605/src/plugins/loader.ts) | Jiti-based module loading |
+| [`src/plugins/manifest.ts`](../openclaw-snapshots/20260605/src/plugins/manifest.ts) | Manifest parsing + validation |
+| [`src/plugins/types.ts`](../openclaw-snapshots/20260605/src/plugins/types.ts) | Plugin API types + hook event types |
+| [`src/plugins/registry.ts`](../openclaw-snapshots/20260605/src/plugins/registry.ts) | Central plugin registry |
+| [`src/plugins/hooks.ts`](../openclaw-snapshots/20260605/src/plugins/hooks.ts) | Hook execution runner |
+| [`src/plugins/tools.ts`](../openclaw-snapshots/20260605/src/plugins/tools.ts) | Plugin tool resolution |
+| [`src/plugins/manifest-registry.ts`](../openclaw-snapshots/20260605/src/plugins/manifest-registry.ts) | Manifest dedup cache |
+| [`src/plugin-sdk/index.ts`](../openclaw-snapshots/20260605/src/plugin-sdk/index.ts) | Public SDK exports |
+| [`src/hooks/internal-hooks.ts`](../openclaw-snapshots/20260605/src/hooks/internal-hooks.ts) | Core internal hook pipeline |

@@ -206,7 +206,7 @@ Max `MAX_OVERFLOW_COMPACTION_ATTEMPTS = 3`. Each compaction has a 5-minute safet
 
 ### Compaction Safeguard Extension
 
-The compaction-safeguard extension ([`pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260405/src/agents/pi-extensions/compaction-safeguard.ts)) hooks `session_before_compact` to enforce summary quality.
+The compaction-safeguard extension ([`pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260605/src/agents/pi-extensions/compaction-safeguard.ts)) hooks `session_before_compact` to enforce summary quality.
 
 **Recent turn preservation**:
 - Config: `recentTurnsPreserve` (0–12, default 3)
@@ -442,27 +442,27 @@ Parent spawns child with nested session key. Child inherits parent context (opti
 
 | Component | File |
 |-----------|------|
-| Session store | [`src/config/sessions/store.ts`](../../openclaw-snapshots/20260405/src/config/sessions/store.ts) |
-| Session store cache | [`src/config/sessions/store-cache.ts`](../../openclaw-snapshots/20260405/src/config/sessions/store-cache.ts) |
-| Write lock | [`src/agents/session-write-lock.ts`](../../openclaw-snapshots/20260405/src/agents/session-write-lock.ts) |
-| Transcript I/O | [`src/config/sessions/transcript.ts`](../../openclaw-snapshots/20260405/src/config/sessions/transcript.ts) |
-| JSONL reading | [`src/gateway/session-utils.fs.ts`](../../openclaw-snapshots/20260405/src/gateway/session-utils.fs.ts) |
-| SessionManager init | [`src/agents/pi-embedded-runner/session-manager-init.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/session-manager-init.ts) |
-| History limiting | [`src/agents/pi-embedded-runner/history.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/history.ts) |
-| Context assembly | [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run/attempt.ts) |
-| Compaction orchestrator | [`src/agents/pi-embedded-runner/compact.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/compact.ts) |
-| Compaction safeguard | [`src/agents/pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260405/src/agents/pi-extensions/compaction-safeguard.ts) |
-| Compaction timeout | [`src/agents/pi-embedded-runner/compaction-safety-timeout.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/compaction-safety-timeout.ts) |
-| Overflow detection | [`src/agents/pi-embedded-helpers/errors.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-helpers/errors.ts) |
-| Context engine types | [`src/context-engine/types.ts`](../../openclaw-snapshots/20260405/src/context-engine/types.ts) |
-| Context engine registry | [`src/context-engine/registry.ts`](../../openclaw-snapshots/20260405/src/context-engine/registry.ts) |
-| Memory manager | [`src/memory/manager.ts`](../../openclaw-snapshots/20260405/src/memory/manager.ts) |
-| Memory schema | [`src/memory/memory-schema.ts`](../../openclaw-snapshots/20260405/src/memory/memory-schema.ts) |
-| Hybrid search | [`src/memory/hybrid.ts`](../../openclaw-snapshots/20260405/src/memory/hybrid.ts) |
-| Query expansion | [`src/memory/query-expansion.ts`](../../openclaw-snapshots/20260405/src/memory/query-expansion.ts) |
-| Temporal decay | [`src/memory/temporal-decay.ts`](../../openclaw-snapshots/20260405/src/memory/temporal-decay.ts) |
-| MMR re-ranking | [`src/memory/mmr.ts`](../../openclaw-snapshots/20260405/src/memory/mmr.ts) |
-| Embedding ops | [`src/memory/manager-embedding-ops.ts`](../../openclaw-snapshots/20260405/src/memory/manager-embedding-ops.ts) |
-| Sync/watching | [`src/memory/manager-sync-ops.ts`](../../openclaw-snapshots/20260405/src/memory/manager-sync-ops.ts) |
-| Memory tools | [`src/agents/tools/memory-tool.ts`](../../openclaw-snapshots/20260405/src/agents/tools/memory-tool.ts) |
-| Session reaper | [`src/agents/session-reaper.ts`](../../openclaw-snapshots/20260405/src/agents/session-reaper.ts) |
+| Session store | [`src/config/sessions/store.ts`](../../openclaw-snapshots/20260605/src/config/sessions/store.ts) |
+| Session store cache | [`src/config/sessions/store-cache.ts`](../../openclaw-snapshots/20260605/src/config/sessions/store-cache.ts) |
+| Write lock | [`src/agents/session-write-lock.ts`](../../openclaw-snapshots/20260605/src/agents/session-write-lock.ts) |
+| Transcript I/O | [`src/config/sessions/transcript.ts`](../../openclaw-snapshots/20260605/src/config/sessions/transcript.ts) |
+| JSONL reading | [`src/gateway/session-utils.fs.ts`](../../openclaw-snapshots/20260605/src/gateway/session-utils.fs.ts) |
+| SessionManager init | [`src/agents/pi-embedded-runner/session-manager-init.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-runner/session-manager-init.ts) |
+| History limiting | [`src/agents/pi-embedded-runner/history.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-runner/history.ts) |
+| Context assembly | [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-runner/run/attempt.ts) |
+| Compaction orchestrator | [`src/agents/pi-embedded-runner/compact.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-runner/compact.ts) |
+| Compaction safeguard | [`src/agents/pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260605/src/agents/pi-extensions/compaction-safeguard.ts) |
+| Compaction timeout | [`src/agents/pi-embedded-runner/compaction-safety-timeout.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-runner/compaction-safety-timeout.ts) |
+| Overflow detection | [`src/agents/pi-embedded-helpers/errors.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-helpers/errors.ts) |
+| Context engine types | [`src/context-engine/types.ts`](../../openclaw-snapshots/20260605/src/context-engine/types.ts) |
+| Context engine registry | [`src/context-engine/registry.ts`](../../openclaw-snapshots/20260605/src/context-engine/registry.ts) |
+| Memory manager | [`src/memory/manager.ts`](../../openclaw-snapshots/20260605/src/memory/manager.ts) |
+| Memory schema | [`src/memory/memory-schema.ts`](../../openclaw-snapshots/20260605/src/memory/memory-schema.ts) |
+| Hybrid search | [`src/memory/hybrid.ts`](../../openclaw-snapshots/20260605/src/memory/hybrid.ts) |
+| Query expansion | [`src/memory/query-expansion.ts`](../../openclaw-snapshots/20260605/src/memory/query-expansion.ts) |
+| Temporal decay | [`src/memory/temporal-decay.ts`](../../openclaw-snapshots/20260605/src/memory/temporal-decay.ts) |
+| MMR re-ranking | [`src/memory/mmr.ts`](../../openclaw-snapshots/20260605/src/memory/mmr.ts) |
+| Embedding ops | [`src/memory/manager-embedding-ops.ts`](../../openclaw-snapshots/20260605/src/memory/manager-embedding-ops.ts) |
+| Sync/watching | [`src/memory/manager-sync-ops.ts`](../../openclaw-snapshots/20260605/src/memory/manager-sync-ops.ts) |
+| Memory tools | [`src/agents/tools/memory-tool.ts`](../../openclaw-snapshots/20260605/src/agents/tools/memory-tool.ts) |
+| Session reaper | [`src/agents/session-reaper.ts`](../../openclaw-snapshots/20260605/src/agents/session-reaper.ts) |

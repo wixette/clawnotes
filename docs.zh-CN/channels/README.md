@@ -7,8 +7,9 @@
 ### 用户自有账号（以你的身份发送）
 - [WhatsApp](whatsapp.md) — Baileys（WhatsApp Web），二维码配对
 - [Signal](signal.md) — signal-cli 守护进程，用户手机号
-- [iMessage](imessage.md) — BlueBubbles REST API，仅限 macOS
-- [Zalo Personal](zalo-personal.md) — zca-js，二维码登录
+- [iMessage](imessage.md) — steipete/imsg JSON-RPC，仅限 macOS
+- [Zalo Personal](zalo-personal.md) — zca-js（进程内），二维码登录
+- [微信](wechat.md) — 外部插件（@tencent-weixin/openclaw-weixin），扫码登录
 
 ### Bot 账号（你与之对话的助手）
 - [Telegram](telegram.md) — Grammy，Bot Token，轮询/Webhook
@@ -16,6 +17,10 @@
 - [Slack](slack.md) — Bolt 框架，Socket Mode/HTTP
 - [LINE](line.md) — @line/bot-sdk，Webhook
 - [Zalo Bot](zalo-bot.md) — 自定义 REST，Bot Token
+- [QQ Bot](qqbot.md) — 官方 QQ Bot API，WebSocket，可下载插件
+- [元宝](yuanbao.md) — 腾讯元宝 WebSocket Bot
+- [ClickClack](clickclack.md) — 自托管 ClickClack 工作区，Bot Token
+- [SMS](sms.md) — Twilio 短信，Webhook
 
 ### 可配置（Bot 或用户）
 - [Matrix](matrix.md) — @vector-im/matrix-bot-sdk，支持端到端加密
@@ -36,3 +41,6 @@
 
 ### 非消息类
 - [Voice Call](voice-call.md) — Twilio/Telnyx/Plivo，WebSocket 媒体流
+
+### 迁移指南
+- [iMessage 从 BlueBubbles 迁移](imessage-from-bluebubbles.md) — 从旧版 `channels.bluebubbles` 配置迁移至内置 iMessage 插件

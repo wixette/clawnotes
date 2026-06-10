@@ -174,19 +174,19 @@ Provider 通过扩展注册（Google Lyria、MiniMax、Udio、ComfyUI）。
 
 | 文件 | 用途 |
 |------|---------|
-| [`src/media/constants.ts`](../openclaw-snapshots/20260405/src/media/constants.ts) | 大小限制、类别映射、MIME 允许列表 |
-| [`src/media/mime.ts`](../openclaw-snapshots/20260405/src/media/mime.ts) | MIME 检测、扩展名映射 |
-| [`src/media/input-files.ts`](../openclaw-snapshots/20260405/src/media/input-files.ts) | 带限制的文件/图片获取 |
-| [`src/media/image-ops.ts`](../openclaw-snapshots/20260405/src/media/image-ops.ts) | 图像缩放、HEIC 转换、EXIF |
-| [`src/media/pdf-extract.ts`](../openclaw-snapshots/20260405/src/media/pdf-extract.ts) | PDF 文本/图像提取 |
-| [`src/media/store.ts`](../openclaw-snapshots/20260405/src/media/store.ts) | 媒体缓存和清理 |
-| [`src/media/fetch.ts`](../openclaw-snapshots/20260405/src/media/fetch.ts) | 带安全防护的远程媒体获取 |
-| [`src/media/parse.ts`](../openclaw-snapshots/20260405/src/media/parse.ts) | 从输出中解析 MEDIA 令牌 |
-| [`src/media-understanding/runner.ts`](../openclaw-snapshots/20260405/src/media-understanding/runner.ts) | 主执行引擎 |
-| [`src/media-understanding/apply.ts`](../openclaw-snapshots/20260405/src/media-understanding/apply.ts) | 管线集成 |
-| [`src/media-understanding/attachments.cache.ts`](../openclaw-snapshots/20260405/src/media-understanding/attachments.cache.ts) | 附件加载/缓存 |
-| [`src/tts/tts.ts`](../openclaw-snapshots/20260405/src/tts/tts.ts) | TTS 实现 |
-| [`src/tts/tts-core.ts`](../openclaw-snapshots/20260405/src/tts/tts-core.ts) | TTS 提供者逻辑 |
-| [`src/link-understanding/runner.ts`](../openclaw-snapshots/20260405/src/link-understanding/runner.ts) | URL 提取和处理 |
-| [`src/markdown/render.ts`](../openclaw-snapshots/20260405/src/markdown/render.ts) | Markdown IR 渲染 |
-| [`src/gateway/chat-attachments.ts`](../openclaw-snapshots/20260405/src/gateway/chat-attachments.ts) | 附件标准化 |
+| [`src/media/constants.ts`](../openclaw-snapshots/20260605/src/media/constants.ts) | 大小限制、类别映射、MIME 允许列表 |
+| [`src/media/mime.ts`](../openclaw-snapshots/20260605/src/media/mime.ts) | MIME 检测、扩展名映射 |
+| [`src/media/input-files.ts`](../openclaw-snapshots/20260605/src/media/input-files.ts) | 带限制的文件/图片获取 |
+| [`src/media/image-ops.ts`](../openclaw-snapshots/20260605/src/media/image-ops.ts) | 图像缩放、HEIC 转换、EXIF |
+| [`src/media/pdf-extract.ts`](../openclaw-snapshots/20260605/src/media/pdf-extract.ts) | PDF 文本/图像提取 |
+| [`src/media/store.ts`](../openclaw-snapshots/20260605/src/media/store.ts) | 媒体缓存和清理 |
+| [`src/media/fetch.ts`](../openclaw-snapshots/20260605/src/media/fetch.ts) | 带安全防护的远程媒体获取 |
+| [`src/media/parse.ts`](../openclaw-snapshots/20260605/src/media/parse.ts) | 从输出中解析 MEDIA 令牌 |
+| [`src/media-understanding/runner.ts`](../openclaw-snapshots/20260605/src/media-understanding/runner.ts) | 主执行引擎 |
+| [`src/media-understanding/apply.ts`](../openclaw-snapshots/20260605/src/media-understanding/apply.ts) | 管线集成 |
+| [`src/media-understanding/attachments.cache.ts`](../openclaw-snapshots/20260605/src/media-understanding/attachments.cache.ts) | 附件加载/缓存 |
+| [`src/tts/tts.ts`](../openclaw-snapshots/20260605/src/tts/tts.ts) | TTS 实现 |
+| [`src/tts/tts-core.ts`](../openclaw-snapshots/20260605/src/tts/tts-core.ts) | TTS 提供者逻辑 |
+| [`src/link-understanding/runner.ts`](../openclaw-snapshots/20260605/src/link-understanding/runner.ts) | URL 提取和处理 |
+| [`src/markdown/render.ts`](../openclaw-snapshots/20260605/src/markdown/render.ts) | Markdown IR 渲染 |
+| [`src/gateway/chat-attachments.ts`](../openclaw-snapshots/20260605/src/gateway/chat-attachments.ts) | 附件标准化 |

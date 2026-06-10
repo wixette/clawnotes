@@ -4,65 +4,67 @@ OpenClaw 代码库的结构指南。OpenClaw 是一个个人 AI 助手网关，�
 
 另请参阅：**[系统流程](system-flow.md)** — 端到端消息生命周期图。
 
-本概览基于 **20260405 快照**。相比 20260312 的主要新增内容：任务系统、MCP 服务器支持、图像/视频/音乐生成、Provider 扩展化、web-fetch/search Provider 路由。
+本概览基于 **20260605 快照**。相比 20260405 的主要新增内容：Packages monorepo 拆分（从 `src/` 提取出 22 个独立包）、新消息通道（QQ Bot、SMS、微信、元宝、ClickClack）、新增 LLM 提供商（Cerebras、DeepInfra、LM Studio、Novita）、配置格式迁移至 `openclaw.json`。
 
-## 核心运行时（[`src/`](../openclaw-snapshots/20260405/src/)）
+## 核心运行时（[`src/`](../openclaw-snapshots/20260605/src/)）
 
-网关是一个 Node.js 22+ TypeScript（ESM）进程。入口文件：[`src/entry.ts`](../openclaw-snapshots/20260405/src/entry.ts) → [`src/cli/program/build-program.ts`](../openclaw-snapshots/20260405/src/cli/program/build-program.ts)（Commander.js CLI）。
+网关是一个 Node.js 22.19+ TypeScript（ESM）进程（推荐使用 Node 24）。入口文件：[`src/entry.ts`](../openclaw-snapshots/20260605/src/entry.ts) → [`src/cli/program/build-program.ts`](../openclaw-snapshots/20260605/src/cli/program/build-program.ts)（Commander.js CLI）。
 
-### Agents（智能体）（[`src/agents/`](../openclaw-snapshots/20260405/src/agents/)）— 最大的子系统
+### Agents（智能体）（[`src/agents/`](../openclaw-snapshots/20260605/src/agents/)）— 最大的子系统
 
 AI 执行引擎。管理智能体实例、模型路由、工具/技能执行、沙箱隔离和会话上下文。子模块：
 
-- [`tools/`](../openclaw-snapshots/20260405/src/agents/tools/) — 内置工具定义和执行策略
-- [`pi-extensions/`](../openclaw-snapshots/20260405/src/agents/pi-extensions/) — Pi（助手框架）扩展点
-- [`pi-embedded-runner/`](../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/) — 嵌入式智能体运行器
-- [`sandbox/`](../openclaw-snapshots/20260405/src/agents/sandbox/) — 不可信代码的执行沙箱
-- [`schema/`](../openclaw-snapshots/20260405/src/agents/schema/) — 智能体配置模式
-- [`skills/`](../openclaw-snapshots/20260405/src/agents/skills/) — 内置技能定义（新技能发布到 ClawHub）
+- [`tools/`](../openclaw-snapshots/20260605/src/agents/tools/) — 内置工具定义和执行策略
+- [`pi-extensions/`](../openclaw-snapshots/20260605/src/agents/pi-extensions/) — Pi（助手框架）扩展点
+- [`pi-embedded-runner/`](../openclaw-snapshots/20260605/src/agents/pi-embedded-runner/) — 嵌入式智能体运行器
+- [`sandbox/`](../openclaw-snapshots/20260605/src/agents/sandbox/) — 不可信代码的执行沙箱
+- [`schema/`](../openclaw-snapshots/20260605/src/agents/schema/) — 智能体配置模式
+- [`skills/`](../openclaw-snapshots/20260605/src/agents/skills/) — 内置技能定义（新技能发布到 ClawHub）
 
-### Gateway（网关）（[`src/gateway/`](../openclaw-snapshots/20260405/src/gateway/)）
+### Gateway（网关）（[`src/gateway/`](../openclaw-snapshots/20260605/src/gateway/)）
 
-WebSocket 协议中心。处理所有客户端连接（应用、Web UI、CLI）、身份验证、速率限制和消息分发。关键文件：[`server.impl.ts`](../openclaw-snapshots/20260405/src/gateway/server.impl.ts)。
+WebSocket 协议中心。处理所有客户端连接（应用、Web UI、CLI）、身份验证、速率限制和消息分发。关键文件：[`server.impl.ts`](../openclaw-snapshots/20260605/src/gateway/server.impl.ts)。
 
-- [`server/`](../openclaw-snapshots/20260405/src/gateway/server/) — WebSocket 服务器生命周期
-- [`protocol/`](../openclaw-snapshots/20260405/src/gateway/protocol/) — 通信协议模式与验证
-- [`server-methods/`](../openclaw-snapshots/20260405/src/gateway/server-methods/) — RPC 方法处理器
+- [`server/`](../openclaw-snapshots/20260605/src/gateway/server/) — WebSocket 服务器生命周期
+- [`protocol/`](../openclaw-snapshots/20260605/src/gateway/protocol/) — 通信协议模式与验证
+- [`server-methods/`](../openclaw-snapshots/20260605/src/gateway/server-methods/) — RPC 方法处理器
 
-### Channel（消息通道）（[`src/channels/`](../openclaw-snapshots/20260405/src/channels/)）
+### Channel（消息通道）（[`src/channels/`](../openclaw-snapshots/20260605/src/channels/)）
 
 对消息平台的统一抽象。每个内置通道在 `src/` 下有独立目录：
 
-- [`src/telegram/`](../openclaw-snapshots/20260405/src/telegram/)、[`src/discord/`](../openclaw-snapshots/20260405/src/discord/)、[`src/slack/`](../openclaw-snapshots/20260405/src/slack/)、[`src/signal/`](../openclaw-snapshots/20260405/src/signal/)、[`src/imessage/`](../openclaw-snapshots/20260405/src/imessage/)、[`src/web/`](../openclaw-snapshots/20260405/src/web/)（WhatsApp）、[`src/line/`](../openclaw-snapshots/20260405/src/line/)
-- [`src/channels/`](../openclaw-snapshots/20260405/src/channels/) — 共享传输层、白名单/黑名单过滤、通道插件接口
-- [`src/routing/`](../openclaw-snapshots/20260405/src/routing/) — 账户解析、会话密钥派生、通道与智能体之间的消息路由
+- [`src/telegram/`](../openclaw-snapshots/20260605/src/telegram/)、[`src/discord/`](../openclaw-snapshots/20260605/src/discord/)、[`src/slack/`](../openclaw-snapshots/20260605/src/slack/)、[`src/signal/`](../openclaw-snapshots/20260605/src/signal/)、[`src/imessage/`](../openclaw-snapshots/20260605/src/imessage/)、[`src/web/`](../openclaw-snapshots/20260605/src/web/)（WhatsApp）、[`src/line/`](../openclaw-snapshots/20260605/src/line/)
+- [`src/channels/`](../openclaw-snapshots/20260605/src/channels/) — 共享传输层、白名单/黑名单过滤、通道插件接口
+- [`src/routing/`](../openclaw-snapshots/20260605/src/routing/) — 账户解析、会话密钥派生、通道与智能体之间的消息路由
 
-### Provider（模型提供商）（[`src/providers/`](../openclaw-snapshots/20260405/src/providers/)）
+### Provider（模型提供商）（[`src/providers/`](../openclaw-snapshots/20260605/src/providers/)）
 
 AI 模型提供商集成（Anthropic、OpenAI、Google、DeepSeek 等）。通过统一接口进行抽象，使智能体与具体模型无关。
 
 ### 配置与状态
 
-- [`src/config/`](../openclaw-snapshots/20260405/src/config/) — 配置文件加载、验证、通道能力、认证模式
-- [`src/sessions/`](../openclaw-snapshots/20260405/src/sessions/) — 会话状态与生命周期
-- [`src/memory/`](../openclaw-snapshots/20260405/src/memory/) — 基于 Embedding 的检索、上下文持久化（LanceDB 后端）
-- [`src/context-engine/`](../openclaw-snapshots/20260405/src/context-engine/) — 智能体提示词的上下文检索与增强
+- [`src/config/`](../openclaw-snapshots/20260605/src/config/) — 配置文件加载、验证、通道能力、认证模式。配置文件位于 `~/.openclaw/openclaw.json`（JSON5 格式）
+- [`src/sessions/`](../openclaw-snapshots/20260605/src/sessions/) — 会话状态与生命周期
+- [`src/memory/`](../openclaw-snapshots/20260605/src/memory/) — 基于 Embedding 的检索、上下文持久化（LanceDB 后端）
+- [`src/context-engine/`](../openclaw-snapshots/20260605/src/context-engine/) — 智能体提示词的上下文检索与增强
+- [`src/model-catalog/`](../openclaw-snapshots/20260605/src/model-catalog/) — Provider/模型能力注册表；驱动模型选择 UI 和路由决策
+- [`src/provider-runtime/`](../openclaw-snapshots/20260605/src/provider-runtime/) — Provider 运行时抽象层（认证、凭证解析、模型路由）
 
 ### 内容处理
 
-- [`src/media/`](../openclaw-snapshots/20260405/src/media/) — 文件类型检测、图片/文档处理
-- [`src/media-understanding/`](../openclaw-snapshots/20260405/src/media-understanding/) — 视觉/图像分析
-- [`src/markdown/`](../openclaw-snapshots/20260405/src/markdown/) — HTML/Markdown 转换
-- [`src/link-understanding/`](../openclaw-snapshots/20260405/src/link-understanding/) — URL 元数据提取
+- [`src/media/`](../openclaw-snapshots/20260605/src/media/) — 文件类型检测、图片/文档处理
+- [`src/media-understanding/`](../openclaw-snapshots/20260605/src/media-understanding/) — 视觉/图像分析
+- [`src/markdown/`](../openclaw-snapshots/20260605/src/markdown/) — HTML/Markdown 转换
+- [`src/link-understanding/`](../openclaw-snapshots/20260605/src/link-understanding/) — URL 元数据提取
 
 ### CLI 与 UI
 
-- [`src/cli/`](../openclaw-snapshots/20260405/src/cli/) — 命令解析、交互式提示、进度指示器
-- [`src/commands/`](../openclaw-snapshots/20260405/src/commands/) — CLI 命令实现（智能体、通道、引导设置、状态、配置）
-- [`src/tui/`](../openclaw-snapshots/20260405/src/tui/) — 终端 UI
-- [`src/terminal/`](../openclaw-snapshots/20260405/src/terminal/) — 表格渲染、ANSI 安全换行、配色方案
+- [`src/cli/`](../openclaw-snapshots/20260605/src/cli/) — 命令解析、交互式提示、进度指示器
+- [`src/commands/`](../openclaw-snapshots/20260605/src/commands/) — CLI 命令实现（智能体、通道、引导设置、状态、配置）
+- [`src/tui/`](../openclaw-snapshots/20260605/src/tui/) — 终端 UI
+- [`src/terminal/`](../openclaw-snapshots/20260605/src/terminal/) — 表格渲染、ANSI 安全换行、配色方案
 
-### 任务与流程（[`src/tasks/`](../openclaw-snapshots/20260405/src/tasks/)）
+### 任务与流程（[`src/tasks/`](../openclaw-snapshots/20260605/src/tasks/)）
 
 持久化任务/流程编排系统。追踪跨对话轮次的异步工作（子 Agent 运行、后台生成任务、ACP 流程），以 SQLite 为状态后端。详见 [tasks.md](tasks.md)。
 
@@ -71,14 +73,14 @@ AI 模型提供商集成（Anthropic、OpenAI、Google、DeepSeek 等）。通�
 - 投递运行时：根据通知策略将状态更新推送到消息频道
 - 插件访问接口：`PluginRuntimeTasks`、`BoundTaskRunsRuntime`、`BoundTaskFlowsRuntime`
 
-### MCP（[`src/mcp/`](../openclaw-snapshots/20260405/src/mcp/)）
+### MCP（[`src/mcp/`](../openclaw-snapshots/20260605/src/mcp/)）
 
 Model Context Protocol 服务器支持。详见 [mcp.md](mcp.md)。
 
 - 向外部 MCP 客户端（如 Claude Code）暴露 OpenClaw 工具（记忆、频道）
 - 支持 stdio 和 HTTP（SSE / streamable-http）传输
 - `channel-bridge.ts` — Claude ↔ OpenClaw 双向消息路由
-- 配置：`~/.openclaw/config.yml` 中的 `mcpServers` 映射
+- 配置：`~/.openclaw/openclaw.json` 中的 `mcpServers` 映射
 
 ### 媒体生成
 
@@ -86,13 +88,13 @@ Model Context Protocol 服务器支持。详见 [mcp.md](mcp.md)。
 
 | 目录 | 工具 | Provider（通过扩展） |
 |------|------|---------------------|
-| [`src/image-generation/`](../openclaw-snapshots/20260405/src/image-generation/) | `image_generate` | OpenAI DALL-E、xAI、Fal、ComfyUI |
-| [`src/video-generation/`](../openclaw-snapshots/20260405/src/video-generation/) | `video_generate` | Runway、Alibaba Wan、Google、Haiper |
-| [`src/music-generation/`](../openclaw-snapshots/20260405/src/music-generation/) | `music_generate` | Google Lyria、MiniMax、Udio、ComfyUI |
+| [`src/image-generation/`](../openclaw-snapshots/20260605/src/image-generation/) | `image_generate` | OpenAI DALL-E、xAI、Fal、ComfyUI |
+| [`src/video-generation/`](../openclaw-snapshots/20260605/src/video-generation/) | `video_generate` | Runway、Alibaba Wan、Google、Haiper |
+| [`src/music-generation/`](../openclaw-snapshots/20260605/src/music-generation/) | `music_generate` | Google Lyria、MiniMax、Udio、ComfyUI |
 
 三者均遵循相同模式：Provider 注册表 → 能力检查 → 生成请求（失败时回退）。支持生成和编辑（图像）模式，提供分辨率/宽高比/时长控制。
 
-### Web 工具（[`src/web-fetch/`](../openclaw-snapshots/20260405/src/web-fetch/)、[`src/web-search/`](../openclaw-snapshots/20260405/src/web-search/)）
+### Web 工具（[`src/web-fetch/`](../openclaw-snapshots/20260605/src/web-fetch/)、[`src/web-search/`](../openclaw-snapshots/20260605/src/web-search/)）
 
 基于 Provider 路由的 Web 访问工具：
 
@@ -103,35 +105,39 @@ Model Context Protocol 服务器支持。详见 [mcp.md](mcp.md)。
 
 | 目录 | 用途 |
 |------|------|
-| [`src/realtime-voice/`](../openclaw-snapshots/20260405/src/realtime-voice/) | 双向语音对话（ElevenLabs 等）— 音频流、工具调用事件、标记同步的 Provider 接口 |
-| [`src/realtime-transcription/`](../openclaw-snapshots/20260405/src/realtime-transcription/) | 流式语音转文字 — 部分/最终转录回调、语音检测 |
+| [`src/realtime-voice/`](../openclaw-snapshots/20260605/src/realtime-voice/) | 双向语音对话（ElevenLabs 等）— 音频流、工具调用事件、标记同步的 Provider 接口 |
+| [`src/realtime-transcription/`](../openclaw-snapshots/20260605/src/realtime-transcription/) | 流式语音转文字 — 部分/最终转录回调、语音检测 |
 
 ### 其他重要子系统
 
 | 目录 | 用途 |
 |------|------|
-| [`src/acp/`](../openclaw-snapshots/20260405/src/acp/) | Agent Control Protocol — 智能体间通信 |
-| [`src/plugins/`](../openclaw-snapshots/20260405/src/plugins/) | 插件发现、加载、钩子系统 |
-| [`src/plugin-sdk/`](../openclaw-snapshots/20260405/src/plugin-sdk/) | 面向扩展开发者的公共 API（300+ 导出项） |
-| [`src/flows/`](../openclaw-snapshots/20260405/src/flows/) | 声明式 UI 流程贡献，用于引导向导（频道设置、Provider 选择器、模型选择器、健康检查） |
-| [`src/interactive/`](../openclaw-snapshots/20260405/src/interactive/) | 频道消息的交互式 UI 元素（按钮、下拉菜单） |
-| [`src/bindings/`](../openclaw-snapshots/20260405/src/bindings/) | 会话绑定记录 — 跨频道的对话到会话关联 |
-| [`src/memory-host-sdk/`](../openclaw-snapshots/20260405/src/memory-host-sdk/) | 记忆管理 SDK：Embedding（Voyage、Mistral、Bedrock、Ollama、Gemini）、向量搜索、Dreaming（轻度/深度/REM 整合） |
-| [`src/bootstrap/`](../openclaw-snapshots/20260405/src/bootstrap/) | Node.js 启动：TLS 环境设置、系统 CA 证书检测 |
-| [`src/pairing/`](../openclaw-snapshots/20260405/src/pairing/) | 设备配对流程 |
-| [`src/canvas-host/`](../openclaw-snapshots/20260405/src/canvas-host/) | A2UI — 助手渲染的实时画布 |
-| [`src/browser/`](../openclaw-snapshots/20260405/src/browser/) | 浏览器自动化 |
-| [`src/node-host/`](../openclaw-snapshots/20260405/src/node-host/) | 沙箱化 Node.js 执行环境 |
-| [`src/tts/`](../openclaw-snapshots/20260405/src/tts/) | 文字转语音 |
-| [`src/auto-reply/`](../openclaw-snapshots/20260405/src/auto-reply/) | 离线/批量回复、广播组 |
-| [`src/hooks/`](../openclaw-snapshots/20260405/src/hooks/) | 插件钩子定义 |
-| [`src/security/`](../openclaw-snapshots/20260405/src/security/) | 安全工具 |
-| [`src/secrets/`](../openclaw-snapshots/20260405/src/secrets/) | 凭证管理 |
-| [`src/i18n/`](../openclaw-snapshots/20260405/src/i18n/) | 国际化 |
-| [`src/logging/`](../openclaw-snapshots/20260405/src/logging/) | 结构化日志 |
-| [`src/infra/`](../openclaw-snapshots/20260405/src/infra/) | 端口管理、网络、进程生命周期 |
+| [`src/acp/`](../openclaw-snapshots/20260605/src/acp/) | Agent Control Protocol — 智能体间通信 |
+| [`src/llm/`](../openclaw-snapshots/20260605/src/llm/) | LLM 工具与模型辅助（从 providers 子系统提取；由智能体和实时路径共享） |
+| [`src/plugins/`](../openclaw-snapshots/20260605/src/plugins/) | 插件发现、加载、钩子系统 |
+| [`src/plugin-sdk/`](../openclaw-snapshots/20260605/src/plugin-sdk/) | 面向扩展开发者的公共 API（300+ 导出项） |
+| [`src/flows/`](../openclaw-snapshots/20260605/src/flows/) | 声明式 UI 流程贡献，用于引导向导（频道设置、Provider 选择器、模型选择器、健康检查） |
+| [`src/interactive/`](../openclaw-snapshots/20260605/src/interactive/) | 频道消息的交互式 UI 元素（按钮、下拉菜单） |
+| [`src/bindings/`](../openclaw-snapshots/20260605/src/bindings/) | 会话绑定记录 — 跨频道的对话到会话关联 |
+| [`src/memory-host-sdk/`](../openclaw-snapshots/20260605/src/memory-host-sdk/) | 记忆管理 SDK：Embedding（Voyage、Mistral、Bedrock、Ollama、Gemini）、向量搜索、Dreaming（轻度/深度/REM 整合） |
+| [`src/bootstrap/`](../openclaw-snapshots/20260605/src/bootstrap/) | Node.js 启动：TLS 环境设置、系统 CA 证书检测 |
+| [`src/pairing/`](../openclaw-snapshots/20260605/src/pairing/) | 设备配对流程 |
+| [`src/canvas-host/`](../openclaw-snapshots/20260605/src/canvas-host/) | A2UI — 助手渲染的实时画布 |
+| [`src/browser/`](../openclaw-snapshots/20260605/src/browser/) | 浏览器自动化 |
+| [`src/node-host/`](../openclaw-snapshots/20260605/src/node-host/) | 沙箱化 Node.js 执行环境 |
+| [`src/tts/`](../openclaw-snapshots/20260605/src/tts/) | 文字转语音 |
+| [`src/auto-reply/`](../openclaw-snapshots/20260605/src/auto-reply/) | 离线/批量回复、广播组 |
+| [`src/hooks/`](../openclaw-snapshots/20260605/src/hooks/) | 插件钩子定义 |
+| [`src/security/`](../openclaw-snapshots/20260605/src/security/) | 安全工具 |
+| [`src/secrets/`](../openclaw-snapshots/20260605/src/secrets/) | 凭证管理 |
+| [`src/i18n/`](../openclaw-snapshots/20260605/src/i18n/) | 国际化 |
+| [`src/logging/`](../openclaw-snapshots/20260605/src/logging/) | 结构化日志 |
+| [`src/infra/`](../openclaw-snapshots/20260605/src/infra/) | 端口管理、网络、进程生命周期 |
+| [`src/talk/`](../openclaw-snapshots/20260605/src/talk/) | 对话管理工具 |
+| [`src/trajectory/`](../openclaw-snapshots/20260605/src/trajectory/) | 智能体轨迹与运行追踪 |
+| [`src/transcripts/`](../openclaw-snapshots/20260605/src/transcripts/) | 对话记录存储与管理（JSONL、SQLite 后端） |
 
-## 扩展（[`extensions/`](../openclaw-snapshots/20260405/extensions/)）
+## 扩展（[`extensions/`](../openclaw-snapshots/20260605/extensions/)）
 
 通道与功能插件，每个都是一个 pnpm 工作区包，命名为 `@openclaw/<name>`。模式：
 
@@ -146,29 +152,55 @@ Model Context Protocol 服务器支持。详见 [mcp.md](mcp.md)。
 
 单一 `index.ts` 入口文件，运行时动态加载。运行时依赖放在 `dependencies` 中；核心 `openclaw` 包放在 `peerDependencies` 中（通过 jiti 别名解析）。
 
-扩展目录大幅增长 — 从约 42 个包扩展到约 106 个。AI 模型 Provider 现在以扩展形式捆绑，而非内嵌在 `src/providers/`。
+扩展目录现包含约 136 个包（相比 20260405 新增 37 个）。AI 模型 Provider 以扩展形式捆绑，而非内嵌在 `src/providers/`。
 
-**消息类扩展：** slack、discord、telegram、msteams、signal、whatsapp、imessage、irc、matrix、mattermost、googlechat、synology-chat、feishu、line、nextcloud-talk、zalo、zalouser、tlon、nostr、twitch、bluebubbles
+**消息类扩展：** slack、discord、telegram、msteams、signal、whatsapp、imessage、irc、matrix、mattermost、googlechat、synology-chat、feishu、line、nextcloud-talk、zalo、zalouser、tlon、nostr、twitch、qqbot、sms、clickclack、yuanbao
 
-**功能类扩展：** voice-call、talk-voice、phone-control、memory-core、memory-lancedb、copilot-proxy、llm-task、acpx、device-pair、diagnostics-otel、diffs、open-prose、thread-ownership、lobster
+**功能类扩展：** voice-call、talk-voice、phone-control、memory-core、memory-lancedb、copilot-proxy、llm-task、acpx、device-pair、diagnostics-otel、diffs、open-prose、thread-ownership、lobster、canvas、workboard
 
-**AI Provider 扩展（20260405 新增）：** anthropic、openai、google、amazon-bedrock、amazon-bedrock-mantle、microsoft、microsoft-foundry、mistral、groq、fireworks、together、deepseek、qwen、alibaba、byteplus、moonshot、minimax、stepfun、venice、xai、ollama、litellm、sglang、openrouter、vllm、perplexity、huggingface、deepgram、elevenlabs、fal、nvidia、xiaomi、kimi-coding、kilocode
+**AI Provider 扩展：** anthropic、openai、google、amazon-bedrock、amazon-bedrock-mantle、microsoft、microsoft-foundry、mistral、groq、fireworks、together、deepseek、qwen、alibaba、byteplus、moonshot、minimax、stepfun、venice、xai、ollama、litellm、sglang、openrouter、vllm、perplexity、huggingface、deepgram、elevenlabs、fal、nvidia、xiaomi、kimi-coding、kilocode、cerebras、deepinfra、lmstudio、novita、arcee
 
-**搜索 Provider 扩展（20260405 新增）：** brave、duckduckgo、exa、searxng、tavily、firecrawl
+**搜索 Provider 扩展：** brave、duckduckgo、exa、searxng、tavily、firecrawl
 
-**生成类扩展（20260405 新增）：** comfy（ComfyUI 工作流）、runway（视频）、synthetic
+**生成类扩展：** comfy（ComfyUI 工作流）、runway（视频）、synthetic、pixverse（视频）
 
-**基础设施扩展（20260405 新增）：** cloudflare-ai-gateway、vercel-ai-gateway、opencode、opencode-go、openshell
+**基础设施扩展：** cloudflare-ai-gateway、vercel-ai-gateway、opencode、opencode-go、openshell、bonjour（mDNS 发现）、admin-http-rpc（管理 API）、policy（访问策略引擎）、tokenjuice（速率/Token 预算管理）、webhooks（出站 Webhook 投递）
 
-**QA/测试扩展（20260405 新增）：** qa-channel（合成 QA 频道）、qa-lab（QA 自动化 + 调试 UI）
+**QA/测试扩展：** qa-channel（合成 QA 频道）、qa-lab（QA 自动化 + 调试 UI）、qa-matrix（跨通道 QA 矩阵）、diagnostics-prometheus
 
 **认证类扩展：** google-gemini-cli-auth、qwen-portal-auth、minimax-portal-auth
 
-**共享模块：** [`extensions/shared/`](../openclaw-snapshots/20260405/extensions/shared/) 提供通用测试辅助工具。
+**共享模块：** [`extensions/shared/`](../openclaw-snapshots/20260605/extensions/shared/) 提供通用测试辅助工具。
 
-## 配套应用（[`apps/`](../openclaw-snapshots/20260405/apps/)）
+## 包（[`packages/`](../openclaw-snapshots/20260605/packages/)）
 
-### 共享 SDK（[`apps/shared/OpenClawKit/`](../openclaw-snapshots/20260405/apps/shared/OpenClawKit/)）
+从 `src/` 提取为独立工作区包的核心协议和运行时库（20260605 新增）。此拆分使 SDK 可独立分发，并实现更清晰的依赖图。
+
+| 包名 | 用途 |
+|------|------|
+| `acp-core` | ACP 协议类型与序列化 |
+| `agent-core` | 智能体运行时核心（运行器、会话管理） |
+| `gateway-client` | 连接网关的 TypeScript 客户端 SDK |
+| `gateway-protocol` | 网关通信协议模式与验证 |
+| `llm-core` | LLM Provider 接口与路由 |
+| `llm-runtime` | LLM 执行与流式运行时 |
+| `markdown-core` | Markdown 处理工具 |
+| `media-core` | 媒体类型处理与格式检测 |
+| `media-generation-core` | 统一媒体生成接口 |
+| `media-understanding-common` | 共享媒体理解工具 |
+| `model-catalog-core` | 模型目录与能力注册表 |
+| `net-policy` | 网络策略执行 |
+| `normalization-core` | 输入规范化工具 |
+| `plugin-sdk` | 公共插件开发 SDK |
+| `sdk` | 根客户端 SDK |
+| `speech-core` | 语音处理接口（STT/TTS） |
+| `terminal-core` | 终端 UI 组件 |
+| `tool-call-repair` | 工具调用错误修正与重试 |
+| `web-content-core` | Web 内容提取工具 |
+
+## 配套应用（[`apps/`](../openclaw-snapshots/20260605/apps/)）
+
+### 共享 SDK（[`apps/shared/OpenClawKit/`](../openclaw-snapshots/20260605/apps/shared/OpenClawKit/)）
 
 一个 Swift 包（iOS 18+、macOS 15+），导出三个库供移动端和桌面端应用共同使用：
 
@@ -178,7 +210,7 @@ Model Context Protocol 服务器支持。详见 [mcp.md](mcp.md)。
 
 依赖项：ElevenLabsKit（语音）、Textual（UI 渲染）。
 
-### macOS（[`apps/macos/`](../openclaw-snapshots/20260405/apps/macos/)）
+### macOS（[`apps/macos/`](../openclaw-snapshots/20260605/apps/macos/)）
 
 Xcode 项目，包含多个模块化目标：
 
@@ -188,15 +220,15 @@ Xcode 项目，包含多个模块化目标：
 - **OpenClawMacCLI** — `openclaw-mac` 命令行桥接
 - **OpenClawProtocol** — 共享协议定义
 
-### iOS（[`apps/ios/`](../openclaw-snapshots/20260405/apps/ios/)）
+### iOS（[`apps/ios/`](../openclaw-snapshots/20260605/apps/ios/)）
 
 SwiftUI 应用，按功能领域组织：日历、相机、聊天、通讯录、设备、网关、实时活动、位置、媒体、运动、引导设置、提醒事项、屏幕、设置、状态、语音。包含 WatchApp/WatchExtension、ShareExtension 和 ActivityWidget。使用 `@Observable`（Observation 框架），不使用旧版 `ObservableObject`。
 
-### Android（[`apps/android/`](../openclaw-snapshots/20260405/apps/android/)）
+### Android（[`apps/android/`](../openclaw-snapshots/20260605/apps/android/)）
 
 Kotlin 应用（`ai.openclaw.app`）。关键组件：`MainActivity`、`MainViewModel`、`NodeRuntime`（嵌入式 Node.js）、`GatewaySession`、`GatewayDiscovery`（mDNS）、`ChatController`、`CameraCaptureManager`。将 Node.js 网关作为前台服务运行（`NodeForegroundService`）。
 
-## Swabble（[`Swabble/`](../openclaw-snapshots/20260405/Swabble/)）
+## Swabble（[`Swabble/`](../openclaw-snapshots/20260605/Swabble/)）
 
 独立的 Swift 6.2 包 — 基于 macOS 26 Speech.framework 的设备端唤醒词守护程序。
 

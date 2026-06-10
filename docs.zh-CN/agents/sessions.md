@@ -206,7 +206,7 @@ agent.start(messages) → 流式传输到模型 API
 
 ### 压缩安全扩展
 
-压缩安全扩展（[`pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260405/src/agents/pi-extensions/compaction-safeguard.ts)）钩入 `session_before_compact` 以保证摘要质量。
+压缩安全扩展（[`pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260605/src/agents/pi-extensions/compaction-safeguard.ts)）钩入 `session_before_compact` 以保证摘要质量。
 
 **近期轮次保留**：
 - 配置：`recentTurnsPreserve`（0–12，默认 3）
@@ -442,27 +442,27 @@ extractKeywords() — 分词，移除多语言停用词（EN/ES/PT/AR/KO/JA/ZH�
 
 | 组件 | 文件 |
 |------|------|
-| 会话存储 | [`src/config/sessions/store.ts`](../../openclaw-snapshots/20260405/src/config/sessions/store.ts) |
-| 会话存储缓存 | [`src/config/sessions/store-cache.ts`](../../openclaw-snapshots/20260405/src/config/sessions/store-cache.ts) |
-| 写锁 | [`src/agents/session-write-lock.ts`](../../openclaw-snapshots/20260405/src/agents/session-write-lock.ts) |
-| 会话记录 I/O | [`src/config/sessions/transcript.ts`](../../openclaw-snapshots/20260405/src/config/sessions/transcript.ts) |
-| JSONL 读取 | [`src/gateway/session-utils.fs.ts`](../../openclaw-snapshots/20260405/src/gateway/session-utils.fs.ts) |
-| SessionManager 初始化 | [`src/agents/pi-embedded-runner/session-manager-init.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/session-manager-init.ts) |
-| 历史限制 | [`src/agents/pi-embedded-runner/history.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/history.ts) |
-| 上下文组装 | [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run/attempt.ts) |
-| 压缩编排器 | [`src/agents/pi-embedded-runner/compact.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/compact.ts) |
-| 压缩安全扩展 | [`src/agents/pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260405/src/agents/pi-extensions/compaction-safeguard.ts) |
-| 压缩超时 | [`src/agents/pi-embedded-runner/compaction-safety-timeout.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/compaction-safety-timeout.ts) |
-| 溢出检测 | [`src/agents/pi-embedded-helpers/errors.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-helpers/errors.ts) |
-| 上下文引擎类型 | [`src/context-engine/types.ts`](../../openclaw-snapshots/20260405/src/context-engine/types.ts) |
-| 上下文引擎注册表 | [`src/context-engine/registry.ts`](../../openclaw-snapshots/20260405/src/context-engine/registry.ts) |
-| 记忆管理器 | [`src/memory/manager.ts`](../../openclaw-snapshots/20260405/src/memory/manager.ts) |
-| 记忆 Schema | [`src/memory/memory-schema.ts`](../../openclaw-snapshots/20260405/src/memory/memory-schema.ts) |
-| 混合搜索 | [`src/memory/hybrid.ts`](../../openclaw-snapshots/20260405/src/memory/hybrid.ts) |
-| 查询扩展 | [`src/memory/query-expansion.ts`](../../openclaw-snapshots/20260405/src/memory/query-expansion.ts) |
-| 时间衰减 | [`src/memory/temporal-decay.ts`](../../openclaw-snapshots/20260405/src/memory/temporal-decay.ts) |
-| MMR 重排序 | [`src/memory/mmr.ts`](../../openclaw-snapshots/20260405/src/memory/mmr.ts) |
-| Embedding 操作 | [`src/memory/manager-embedding-ops.ts`](../../openclaw-snapshots/20260405/src/memory/manager-embedding-ops.ts) |
-| 同步/监听 | [`src/memory/manager-sync-ops.ts`](../../openclaw-snapshots/20260405/src/memory/manager-sync-ops.ts) |
-| 记忆工具 | [`src/agents/tools/memory-tool.ts`](../../openclaw-snapshots/20260405/src/agents/tools/memory-tool.ts) |
-| 会话回收器 | [`src/agents/session-reaper.ts`](../../openclaw-snapshots/20260405/src/agents/session-reaper.ts) |
+| 会话存储 | [`src/config/sessions/store.ts`](../../openclaw-snapshots/20260605/src/config/sessions/store.ts) |
+| 会话存储缓存 | [`src/config/sessions/store-cache.ts`](../../openclaw-snapshots/20260605/src/config/sessions/store-cache.ts) |
+| 写锁 | [`src/agents/session-write-lock.ts`](../../openclaw-snapshots/20260605/src/agents/session-write-lock.ts) |
+| 会话记录 I/O | [`src/config/sessions/transcript.ts`](../../openclaw-snapshots/20260605/src/config/sessions/transcript.ts) |
+| JSONL 读取 | [`src/gateway/session-utils.fs.ts`](../../openclaw-snapshots/20260605/src/gateway/session-utils.fs.ts) |
+| SessionManager 初始化 | [`src/agents/pi-embedded-runner/session-manager-init.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-runner/session-manager-init.ts) |
+| 历史限制 | [`src/agents/pi-embedded-runner/history.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-runner/history.ts) |
+| 上下文组装 | [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-runner/run/attempt.ts) |
+| 压缩编排器 | [`src/agents/pi-embedded-runner/compact.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-runner/compact.ts) |
+| 压缩安全扩展 | [`src/agents/pi-extensions/compaction-safeguard.ts`](../../openclaw-snapshots/20260605/src/agents/pi-extensions/compaction-safeguard.ts) |
+| 压缩超时 | [`src/agents/pi-embedded-runner/compaction-safety-timeout.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-runner/compaction-safety-timeout.ts) |
+| 溢出检测 | [`src/agents/pi-embedded-helpers/errors.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-helpers/errors.ts) |
+| 上下文引擎类型 | [`src/context-engine/types.ts`](../../openclaw-snapshots/20260605/src/context-engine/types.ts) |
+| 上下文引擎注册表 | [`src/context-engine/registry.ts`](../../openclaw-snapshots/20260605/src/context-engine/registry.ts) |
+| 记忆管理器 | [`src/memory/manager.ts`](../../openclaw-snapshots/20260605/src/memory/manager.ts) |
+| 记忆 Schema | [`src/memory/memory-schema.ts`](../../openclaw-snapshots/20260605/src/memory/memory-schema.ts) |
+| 混合搜索 | [`src/memory/hybrid.ts`](../../openclaw-snapshots/20260605/src/memory/hybrid.ts) |
+| 查询扩展 | [`src/memory/query-expansion.ts`](../../openclaw-snapshots/20260605/src/memory/query-expansion.ts) |
+| 时间衰减 | [`src/memory/temporal-decay.ts`](../../openclaw-snapshots/20260605/src/memory/temporal-decay.ts) |
+| MMR 重排序 | [`src/memory/mmr.ts`](../../openclaw-snapshots/20260605/src/memory/mmr.ts) |
+| Embedding 操作 | [`src/memory/manager-embedding-ops.ts`](../../openclaw-snapshots/20260605/src/memory/manager-embedding-ops.ts) |
+| 同步/监听 | [`src/memory/manager-sync-ops.ts`](../../openclaw-snapshots/20260605/src/memory/manager-sync-ops.ts) |
+| 记忆工具 | [`src/agents/tools/memory-tool.ts`](../../openclaw-snapshots/20260605/src/agents/tools/memory-tool.ts) |
+| 会话回收器 | [`src/agents/session-reaper.ts`](../../openclaw-snapshots/20260605/src/agents/session-reaper.ts) |
