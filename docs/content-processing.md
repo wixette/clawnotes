@@ -174,19 +174,19 @@ Providers registered via extensions (Google Lyria, MiniMax, Udio, ComfyUI).
 
 | File | Purpose |
 |------|---------|
-| [`src/media/constants.ts`](../openclaw-snapshots/20260405/src/media/constants.ts) | Size limits, kind mapping, MIME allowlists |
-| [`src/media/mime.ts`](../openclaw-snapshots/20260405/src/media/mime.ts) | MIME detection, extension mapping |
-| [`src/media/input-files.ts`](../openclaw-snapshots/20260405/src/media/input-files.ts) | File/image fetching with limits |
-| [`src/media/image-ops.ts`](../openclaw-snapshots/20260405/src/media/image-ops.ts) | Image resize, HEIC conversion, EXIF |
-| [`src/media/pdf-extract.ts`](../openclaw-snapshots/20260405/src/media/pdf-extract.ts) | PDF text/image extraction |
-| [`src/media/store.ts`](../openclaw-snapshots/20260405/src/media/store.ts) | Media caching and cleanup |
-| [`src/media/fetch.ts`](../openclaw-snapshots/20260405/src/media/fetch.ts) | Remote media fetching with guards |
-| [`src/media/parse.ts`](../openclaw-snapshots/20260405/src/media/parse.ts) | MEDIA token parsing from output |
-| [`src/media-understanding/runner.ts`](../openclaw-snapshots/20260405/src/media-understanding/runner.ts) | Main execution engine |
-| [`src/media-understanding/apply.ts`](../openclaw-snapshots/20260405/src/media-understanding/apply.ts) | Pipeline integration |
-| [`src/media-understanding/attachments.cache.ts`](../openclaw-snapshots/20260405/src/media-understanding/attachments.cache.ts) | Attachment loading/caching |
-| [`src/tts/tts.ts`](../openclaw-snapshots/20260405/src/tts/tts.ts) | TTS implementation |
-| [`src/tts/tts-core.ts`](../openclaw-snapshots/20260405/src/tts/tts-core.ts) | TTS provider logic |
-| [`src/link-understanding/runner.ts`](../openclaw-snapshots/20260405/src/link-understanding/runner.ts) | URL extraction and processing |
-| [`src/markdown/render.ts`](../openclaw-snapshots/20260405/src/markdown/render.ts) | Markdown IR rendering |
-| [`src/gateway/chat-attachments.ts`](../openclaw-snapshots/20260405/src/gateway/chat-attachments.ts) | Attachment normalization |
+| [`src/media/constants.ts`](../openclaw-snapshots/20260605/src/media/constants.ts) | Size limits, kind mapping, MIME allowlists |
+| [`src/media/mime.ts`](../openclaw-snapshots/20260605/src/media/mime.ts) | MIME detection, extension mapping |
+| [`src/media/input-files.ts`](../openclaw-snapshots/20260605/src/media/input-files.ts) | File/image fetching with limits |
+| [`src/media/image-ops.ts`](../openclaw-snapshots/20260605/src/media/image-ops.ts) | Image resize, HEIC conversion, EXIF |
+| [`src/media/pdf-extract.ts`](../openclaw-snapshots/20260605/src/media/pdf-extract.ts) | PDF text/image extraction |
+| [`src/media/store.ts`](../openclaw-snapshots/20260605/src/media/store.ts) | Media caching and cleanup |
+| [`src/media/fetch.ts`](../openclaw-snapshots/20260605/src/media/fetch.ts) | Remote media fetching with guards |
+| [`src/media/parse.ts`](../openclaw-snapshots/20260605/src/media/parse.ts) | MEDIA token parsing from output |
+| [`src/media-understanding/runner.ts`](../openclaw-snapshots/20260605/src/media-understanding/runner.ts) | Main execution engine |
+| [`src/media-understanding/apply.ts`](../openclaw-snapshots/20260605/src/media-understanding/apply.ts) | Pipeline integration |
+| [`src/media-understanding/attachments.cache.ts`](../openclaw-snapshots/20260605/src/media-understanding/attachments.cache.ts) | Attachment loading/caching |
+| [`src/tts/tts.ts`](../openclaw-snapshots/20260605/src/tts/tts.ts) | TTS implementation |
+| [`src/tts/tts-core.ts`](../openclaw-snapshots/20260605/src/tts/tts-core.ts) | TTS provider logic |
+| [`src/link-understanding/runner.ts`](../openclaw-snapshots/20260605/src/link-understanding/runner.ts) | URL extraction and processing |
+| [`src/markdown/render.ts`](../openclaw-snapshots/20260605/src/markdown/render.ts) | Markdown IR rendering |
+| [`src/gateway/chat-attachments.ts`](../openclaw-snapshots/20260605/src/gateway/chat-attachments.ts) | Attachment normalization |

@@ -37,7 +37,7 @@ Provider ID 通过 `normalizeProviderId()` 进行规范化（例如 `"z.ai"` →
 
 ## 模型选择
 
-[`model-selection.ts`](../../openclaw-snapshots/20260405/src/agents/model-selection.ts) 中的解析顺序：
+[`model-selection.ts`](../../openclaw-snapshots/20260605/src/agents/model-selection.ts) 中的解析顺序：
 
 1. **Agent 级覆盖**：`agents.{id}.model.primary`
 2. **全局默认**：`agents.defaults.model`
@@ -50,7 +50,7 @@ Provider ID 通过 `normalizeProviderId()` 进行规范化（例如 `"z.ai"` →
 
 ## 降级逻辑
 
-当模型失败时，[`model-fallback.ts`](../../openclaw-snapshots/20260405/src/agents/model-fallback.ts) 编排恢复流程：
+当模型失败时，[`model-fallback.ts`](../../openclaw-snapshots/20260605/src/agents/model-fallback.ts) 编排恢复流程：
 
 ```
 主模型 → 失败 → 认证配置轮换 → 失败 → 下一个备选模型 → ... → 最终兜底
@@ -60,11 +60,11 @@ Provider ID 通过 `normalizeProviderId()` 进行规范化（例如 `"z.ai"` →
 
 **认证配置轮换**：失败的配置标记冷却计时器。`isProfileInCooldown()` 在重试前检查。冷却时间随失败次数递增。
 
-**错误分类**（[`failover-error.ts`](../../openclaw-snapshots/20260405/src/agents/failover-error.ts)）：`auth`、`rate_limit`、`overloaded`、`timeout`、`billing`、`context_overflow`、`model_not_found`、`image_size`、`session_expired`、`unknown`。
+**错误分类**（[`failover-error.ts`](../../openclaw-snapshots/20260605/src/agents/failover-error.ts)）：`auth`、`rate_limit`、`overloaded`、`timeout`、`billing`、`context_overflow`、`model_not_found`、`image_size`、`session_expired`、`unknown`。
 
 ## API Key 解析
 
-[`model-auth.ts`](../../openclaw-snapshots/20260405/src/agents/model-auth.ts) 中的优先顺序：
+[`model-auth.ts`](../../openclaw-snapshots/20260605/src/agents/model-auth.ts) 中的优先顺序：
 
 1. **环境变量**：配置中使用 `${VARNAME}` 语法
 2. **认证配置**：存储在 `~/.openclaw/agents/{agentId}/profiles.json`（类型：`api_key`、`token`、`oauth`）
@@ -108,10 +108,10 @@ models:
 
 | Provider | 包装器 | 关键行为 |
 |----------|--------|---------|
-| **Anthropic** | [`anthropic-stream-wrappers.ts`](../../openclaw-snapshots/20260405/src/agents/anthropic-stream-wrappers.ts) | Beta 头合并、context-1m 支持、缓存保留模式、OAuth Key 检测 |
-| **OpenAI** | [`openai-stream-wrappers.ts`](../../openclaw-snapshots/20260405/src/agents/openai-stream-wrappers.ts) | Responses API `store` 标志、服务端压缩（`context_management`）、服务层级选择 |
-| **Google** | [`google.ts`](../../openclaw-snapshots/20260405/src/agents/google.ts) | 跨会话消息前缀、思考签名清理、轮次排序引导、图片清理 |
-| **其他** | [`proxy-stream-wrappers.ts`](../../openclaw-snapshots/20260405/src/agents/proxy-stream-wrappers.ts) | 通用代理流式处理 |
+| **Anthropic** | [`anthropic-stream-wrappers.ts`](../../openclaw-snapshots/20260605/src/agents/anthropic-stream-wrappers.ts) | Beta 头合并、context-1m 支持、缓存保留模式、OAuth Key 检测 |
+| **OpenAI** | [`openai-stream-wrappers.ts`](../../openclaw-snapshots/20260605/src/agents/openai-stream-wrappers.ts) | Responses API `store` 标志、服务端压缩（`context_management`）、服务层级选择 |
+| **Google** | [`google.ts`](../../openclaw-snapshots/20260605/src/agents/google.ts) | 跨会话消息前缀、思考签名清理、轮次排序引导、图片清理 |
+| **其他** | [`proxy-stream-wrappers.ts`](../../openclaw-snapshots/20260605/src/agents/proxy-stream-wrappers.ts) | 通用代理流式处理 |
 
 ## Token 计数与上下文窗口
 
@@ -141,11 +141,11 @@ models:
 
 | 文件 | 用途 |
 |------|------|
-| [`github-copilot-auth.ts`](../../openclaw-snapshots/20260405/src/providers/github-copilot-auth.ts) | Copilot OAuth 流程——设备代码授权、Token 持久化 |
-| [`github-copilot-token.ts`](../../openclaw-snapshots/20260405/src/providers/github-copilot-token.ts) | 短效期 Token 交换 + 定时刷新（Token 过期频繁） |
-| [`github-copilot-models.ts`](../../openclaw-snapshots/20260405/src/providers/github-copilot-models.ts) | 从 Copilot API 动态发现模型（可用模型因订阅而异） |
+| [`github-copilot-auth.ts`](../../openclaw-snapshots/20260605/src/providers/github-copilot-auth.ts) | Copilot OAuth 流程——设备代码授权、Token 持久化 |
+| [`github-copilot-token.ts`](../../openclaw-snapshots/20260605/src/providers/github-copilot-token.ts) | 短效期 Token 交换 + 定时刷新（Token 过期频繁） |
+| [`github-copilot-models.ts`](../../openclaw-snapshots/20260605/src/providers/github-copilot-models.ts) | 从 Copilot API 动态发现模型（可用模型因订阅而异） |
 | `google-shared.*.ts` | Google/Gemini 轮次排序——确保函数调用结果始终跟在用户轮次之后（Gemini API 要求） |
-| [`kilocode-shared.ts`](../../openclaw-snapshots/20260405/src/providers/kilocode-shared.ts) | Kilocode Provider 共享工具函数 |
-| [`qwen-portal-oauth.ts`](../../openclaw-snapshots/20260405/src/providers/qwen-portal-oauth.ts) | Qwen/Alibaba ModelStudio OAuth Token 管理 |
+| [`kilocode-shared.ts`](../../openclaw-snapshots/20260605/src/providers/kilocode-shared.ts) | Kilocode Provider 共享工具函数 |
+| [`qwen-portal-oauth.ts`](../../openclaw-snapshots/20260605/src/providers/qwen-portal-oauth.ts) | Qwen/Alibaba ModelStudio OAuth Token 管理 |
 
 这些文件被 `src/agents/` 中的流式包装器和模型解析代码使用。之所以单独存放，是因为它们包含的是 Provider 特定但非 Agent 特定的认证/Token 生命周期逻辑。

@@ -146,17 +146,17 @@ Used for ACP session creation, control-plane writes, and other abuse-sensitive e
 
 | File | Purpose |
 |------|---------|
-| [`src/secrets/resolve.ts`](../openclaw-snapshots/20260405/src/secrets/resolve.ts) | Secret resolution engine (env, file, exec backends) |
-| [`src/secrets/ref-contract.ts`](../openclaw-snapshots/20260405/src/secrets/ref-contract.ts) | Reference ID validation patterns |
-| [`src/secrets/shared.ts`](../openclaw-snapshots/20260405/src/secrets/shared.ts) | Secure file write helpers (0o600 permissions) |
-| [`src/config/types.secrets.ts`](../openclaw-snapshots/20260405/src/config/types.secrets.ts) | Secret provider config types |
-| [`src/security/secret-equal.ts`](../openclaw-snapshots/20260405/src/security/secret-equal.ts) | Timing-safe comparison |
-| [`src/security/safe-regex.ts`](../openclaw-snapshots/20260405/src/security/safe-regex.ts) | ReDoS prevention |
-| [`src/security/external-content.ts`](../openclaw-snapshots/20260405/src/security/external-content.ts) | Prompt injection detection |
-| [`src/security/dangerous-tools.ts`](../openclaw-snapshots/20260405/src/security/dangerous-tools.ts) | Dangerous tool list for ACP |
-| [`src/agents/auth-profiles/oauth.ts`](../openclaw-snapshots/20260405/src/agents/auth-profiles/oauth.ts) | OAuth credential handling |
-| [`src/agents/auth-profiles/profiles.ts`](../openclaw-snapshots/20260405/src/agents/auth-profiles/profiles.ts) | Auth profile management |
-| [`src/infra/device-identity.ts`](../openclaw-snapshots/20260405/src/infra/device-identity.ts) | Device ID (SHA-256) |
-| [`src/infra/device-auth-store.ts`](../openclaw-snapshots/20260405/src/infra/device-auth-store.ts) | Device auth token storage |
-| [`src/infra/net/ssrf.ts`](../openclaw-snapshots/20260405/src/infra/net/ssrf.ts) | SSRF prevention |
-| [`src/infra/fixed-window-rate-limit.ts`](../openclaw-snapshots/20260405/src/infra/fixed-window-rate-limit.ts) | Rate limiter |
+| [`src/secrets/resolve.ts`](../openclaw-snapshots/20260605/src/secrets/resolve.ts) | Secret resolution engine (env, file, exec backends) |
+| [`src/secrets/ref-contract.ts`](../openclaw-snapshots/20260605/src/secrets/ref-contract.ts) | Reference ID validation patterns |
+| [`src/secrets/shared.ts`](../openclaw-snapshots/20260605/src/secrets/shared.ts) | Secure file write helpers (0o600 permissions) |
+| [`src/config/types.secrets.ts`](../openclaw-snapshots/20260605/src/config/types.secrets.ts) | Secret provider config types |
+| [`src/security/secret-equal.ts`](../openclaw-snapshots/20260605/src/security/secret-equal.ts) | Timing-safe comparison |
+| [`src/security/safe-regex.ts`](../openclaw-snapshots/20260605/src/security/safe-regex.ts) | ReDoS prevention |
+| [`src/security/external-content.ts`](../openclaw-snapshots/20260605/src/security/external-content.ts) | Prompt injection detection |
+| [`src/security/dangerous-tools.ts`](../openclaw-snapshots/20260605/src/security/dangerous-tools.ts) | Dangerous tool list for ACP |
+| [`src/agents/auth-profiles/oauth.ts`](../openclaw-snapshots/20260605/src/agents/auth-profiles/oauth.ts) | OAuth credential handling |
+| [`src/agents/auth-profiles/profiles.ts`](../openclaw-snapshots/20260605/src/agents/auth-profiles/profiles.ts) | Auth profile management |
+| [`src/infra/device-identity.ts`](../openclaw-snapshots/20260605/src/infra/device-identity.ts) | Device ID (SHA-256) |
+| [`src/infra/device-auth-store.ts`](../openclaw-snapshots/20260605/src/infra/device-auth-store.ts) | Device auth token storage |
+| [`src/infra/net/ssrf.ts`](../openclaw-snapshots/20260605/src/infra/net/ssrf.ts) | SSRF prevention |
+| [`src/infra/fixed-window-rate-limit.ts`](../openclaw-snapshots/20260605/src/infra/fixed-window-rate-limit.ts) | Rate limiter |

@@ -1,6 +1,6 @@
 # Tasks & Flows
 
-Durable async work tracking. Introduced in the 20260405 snapshot. Implementation: [`src/tasks/`](../openclaw-snapshots/20260405/src/tasks/) (44 files).
+Durable async work tracking. Introduced in the 20260405 snapshot. Implementation: [`src/tasks/`](../openclaw-snapshots/20260605/src/tasks/) (44 files).
 
 ## Purpose
 
@@ -80,11 +80,11 @@ Key SDK exports: `TaskRunDetail`, `TaskFlowDetail`, `TaskFlowView`, `TaskRunView
 
 | File | Purpose |
 |------|---------|
-| [`src/tasks/task-registry.ts`](../openclaw-snapshots/20260405/src/tasks/task-registry.ts) | Core in-memory task registry + lifecycle |
-| [`src/tasks/task-executor.ts`](../openclaw-snapshots/20260405/src/tasks/task-executor.ts) | State machine + execution policy |
-| [`src/tasks/task-flow-registry.ts`](../openclaw-snapshots/20260405/src/tasks/task-flow-registry.ts) | Flow lifecycle + blocking semantics |
-| [`src/tasks/task-registry-delivery-runtime.ts`](../openclaw-snapshots/20260405/src/tasks/task-registry-delivery-runtime.ts) | Channel delivery of status updates |
-| [`src/tasks/task-registry.store.sqlite.ts`](../openclaw-snapshots/20260405/src/tasks/task-registry.store.sqlite.ts) | SQLite persistence for tasks |
-| [`src/tasks/task-flow-registry.store.sqlite.ts`](../openclaw-snapshots/20260405/src/tasks/task-flow-registry.store.sqlite.ts) | SQLite persistence for flows |
-| [`src/tasks/task-registry.reconcile.ts`](../openclaw-snapshots/20260405/src/tasks/task-registry.reconcile.ts) | Crash recovery (running → lost) |
-| [`src/tasks/task-owner-access.ts`](../openclaw-snapshots/20260405/src/tasks/task-owner-access.ts) | Ownership-scoped task access |
+| [`src/tasks/task-registry.ts`](../openclaw-snapshots/20260605/src/tasks/task-registry.ts) | Core in-memory task registry + lifecycle |
+| [`src/tasks/task-executor.ts`](../openclaw-snapshots/20260605/src/tasks/task-executor.ts) | State machine + execution policy |
+| [`src/tasks/task-flow-registry.ts`](../openclaw-snapshots/20260605/src/tasks/task-flow-registry.ts) | Flow lifecycle + blocking semantics |
+| [`src/tasks/task-registry-delivery-runtime.ts`](../openclaw-snapshots/20260605/src/tasks/task-registry-delivery-runtime.ts) | Channel delivery of status updates |
+| [`src/tasks/task-registry.store.sqlite.ts`](../openclaw-snapshots/20260605/src/tasks/task-registry.store.sqlite.ts) | SQLite persistence for tasks |
+| [`src/tasks/task-flow-registry.store.sqlite.ts`](../openclaw-snapshots/20260605/src/tasks/task-flow-registry.store.sqlite.ts) | SQLite persistence for flows |
+| [`src/tasks/task-registry.reconcile.ts`](../openclaw-snapshots/20260605/src/tasks/task-registry.reconcile.ts) | Crash recovery (running → lost) |
+| [`src/tasks/task-owner-access.ts`](../openclaw-snapshots/20260605/src/tasks/task-owner-access.ts) | Ownership-scoped task access |

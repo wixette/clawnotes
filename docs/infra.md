@@ -182,21 +182,21 @@ Retry/backoff, fixed-window rate limiting, file locking, environment variable ha
 
 | File | Purpose |
 |------|---------|
-| [`src/infra/exec-approvals-allowlist.ts`](../openclaw-snapshots/20260405/src/infra/exec-approvals-allowlist.ts) | Allowlist pattern matching |
-| [`src/infra/exec-approvals-analysis.ts`](../openclaw-snapshots/20260405/src/infra/exec-approvals-analysis.ts) | Shell command parsing + analysis |
-| [`src/infra/exec-safe-bin-policy.ts`](../openclaw-snapshots/20260405/src/infra/exec-safe-bin-policy.ts) | Safe binary profiles + arg validation |
-| [`src/infra/exec-obfuscation-detect.ts`](../openclaw-snapshots/20260405/src/infra/exec-obfuscation-detect.ts) | Shell obfuscation detection |
-| [`src/infra/exec-approval-forwarder.ts`](../openclaw-snapshots/20260405/src/infra/exec-approval-forwarder.ts) | Approval request forwarding |
-| [`src/infra/outbound/deliver.ts`](../openclaw-snapshots/20260405/src/infra/outbound/deliver.ts) | Outbound message delivery |
-| [`src/infra/outbound/delivery-queue.ts`](../openclaw-snapshots/20260405/src/infra/outbound/delivery-queue.ts) | Delivery queue with retry |
-| [`src/infra/restart.ts`](../openclaw-snapshots/20260405/src/infra/restart.ts) | Graceful restart orchestration |
-| [`src/infra/process-respawn.ts`](../openclaw-snapshots/20260405/src/infra/process-respawn.ts) | Detached process respawn |
-| [`src/infra/net/ssrf.ts`](../openclaw-snapshots/20260405/src/infra/net/ssrf.ts) | SSRF prevention |
-| [`src/infra/net/proxy-env.ts`](../openclaw-snapshots/20260405/src/infra/net/proxy-env.ts) | Proxy environment handling |
-| [`src/infra/bonjour-discovery.ts`](../openclaw-snapshots/20260405/src/infra/bonjour-discovery.ts) | mDNS service discovery |
-| [`src/infra/update-check.ts`](../openclaw-snapshots/20260405/src/infra/update-check.ts) | Version checking |
-| [`src/infra/heartbeat-runner.ts`](../openclaw-snapshots/20260405/src/infra/heartbeat-runner.ts) | Heartbeat orchestration |
-| [`src/infra/session-cost-usage.ts`](../openclaw-snapshots/20260405/src/infra/session-cost-usage.ts) | Token usage parsing |
-| [`src/infra/archive.ts`](../openclaw-snapshots/20260405/src/infra/archive.ts) | Safe archive extraction |
-| [`src/infra/device-identity.ts`](../openclaw-snapshots/20260405/src/infra/device-identity.ts) | Device ID generation |
-| [`src/infra/fixed-window-rate-limit.ts`](../openclaw-snapshots/20260405/src/infra/fixed-window-rate-limit.ts) | Rate limiter |
+| [`src/infra/exec-approvals-allowlist.ts`](../openclaw-snapshots/20260605/src/infra/exec-approvals-allowlist.ts) | Allowlist pattern matching |
+| [`src/infra/exec-approvals-analysis.ts`](../openclaw-snapshots/20260605/src/infra/exec-approvals-analysis.ts) | Shell command parsing + analysis |
+| [`src/infra/exec-safe-bin-policy.ts`](../openclaw-snapshots/20260605/src/infra/exec-safe-bin-policy.ts) | Safe binary profiles + arg validation |
+| [`src/infra/exec-obfuscation-detect.ts`](../openclaw-snapshots/20260605/src/infra/exec-obfuscation-detect.ts) | Shell obfuscation detection |
+| [`src/infra/exec-approval-forwarder.ts`](../openclaw-snapshots/20260605/src/infra/exec-approval-forwarder.ts) | Approval request forwarding |
+| [`src/infra/outbound/deliver.ts`](../openclaw-snapshots/20260605/src/infra/outbound/deliver.ts) | Outbound message delivery |
+| [`src/infra/outbound/delivery-queue.ts`](../openclaw-snapshots/20260605/src/infra/outbound/delivery-queue.ts) | Delivery queue with retry |
+| [`src/infra/restart.ts`](../openclaw-snapshots/20260605/src/infra/restart.ts) | Graceful restart orchestration |
+| [`src/infra/process-respawn.ts`](../openclaw-snapshots/20260605/src/infra/process-respawn.ts) | Detached process respawn |
+| [`src/infra/net/ssrf.ts`](../openclaw-snapshots/20260605/src/infra/net/ssrf.ts) | SSRF prevention |
+| [`src/infra/net/proxy-env.ts`](../openclaw-snapshots/20260605/src/infra/net/proxy-env.ts) | Proxy environment handling |
+| [`src/infra/bonjour-discovery.ts`](../openclaw-snapshots/20260605/src/infra/bonjour-discovery.ts) | mDNS service discovery |
+| [`src/infra/update-check.ts`](../openclaw-snapshots/20260605/src/infra/update-check.ts) | Version checking |
+| [`src/infra/heartbeat-runner.ts`](../openclaw-snapshots/20260605/src/infra/heartbeat-runner.ts) | Heartbeat orchestration |
+| [`src/infra/session-cost-usage.ts`](../openclaw-snapshots/20260605/src/infra/session-cost-usage.ts) | Token usage parsing |
+| [`src/infra/archive.ts`](../openclaw-snapshots/20260605/src/infra/archive.ts) | Safe archive extraction |
+| [`src/infra/device-identity.ts`](../openclaw-snapshots/20260605/src/infra/device-identity.ts) | Device ID generation |
+| [`src/infra/fixed-window-rate-limit.ts`](../openclaw-snapshots/20260605/src/infra/fixed-window-rate-limit.ts) | Rate limiter |

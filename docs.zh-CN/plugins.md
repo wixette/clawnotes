@@ -263,13 +263,13 @@ extensions/discord/
 
 | 文件 | 用途 |
 |------|---------|
-| [`src/plugins/discovery.ts`](../openclaw-snapshots/20260405/src/plugins/discovery.ts) | 跨 4 个来源的候选扫描 |
-| [`src/plugins/loader.ts`](../openclaw-snapshots/20260405/src/plugins/loader.ts) | 基于 Jiti 的模块加载 |
-| [`src/plugins/manifest.ts`](../openclaw-snapshots/20260405/src/plugins/manifest.ts) | 清单解析和验证 |
-| [`src/plugins/types.ts`](../openclaw-snapshots/20260405/src/plugins/types.ts) | 插件 API 类型 + Hook 事件类型 |
-| [`src/plugins/registry.ts`](../openclaw-snapshots/20260405/src/plugins/registry.ts) | 中央插件注册表 |
-| [`src/plugins/hooks.ts`](../openclaw-snapshots/20260405/src/plugins/hooks.ts) | Hook 执行运行器 |
-| [`src/plugins/tools.ts`](../openclaw-snapshots/20260405/src/plugins/tools.ts) | 插件工具解析 |
-| [`src/plugins/manifest-registry.ts`](../openclaw-snapshots/20260405/src/plugins/manifest-registry.ts) | 清单去重缓存 |
-| [`src/plugin-sdk/index.ts`](../openclaw-snapshots/20260405/src/plugin-sdk/index.ts) | 公共 SDK 导出 |
-| [`src/hooks/internal-hooks.ts`](../openclaw-snapshots/20260405/src/hooks/internal-hooks.ts) | 核心内部 Hook 管线 |
+| [`src/plugins/discovery.ts`](../openclaw-snapshots/20260605/src/plugins/discovery.ts) | 跨 4 个来源的候选扫描 |
+| [`src/plugins/loader.ts`](../openclaw-snapshots/20260605/src/plugins/loader.ts) | 基于 Jiti 的模块加载 |
+| [`src/plugins/manifest.ts`](../openclaw-snapshots/20260605/src/plugins/manifest.ts) | 清单解析和验证 |
+| [`src/plugins/types.ts`](../openclaw-snapshots/20260605/src/plugins/types.ts) | 插件 API 类型 + Hook 事件类型 |
+| [`src/plugins/registry.ts`](../openclaw-snapshots/20260605/src/plugins/registry.ts) | 中央插件注册表 |
+| [`src/plugins/hooks.ts`](../openclaw-snapshots/20260605/src/plugins/hooks.ts) | Hook 执行运行器 |
+| [`src/plugins/tools.ts`](../openclaw-snapshots/20260605/src/plugins/tools.ts) | 插件工具解析 |
+| [`src/plugins/manifest-registry.ts`](../openclaw-snapshots/20260605/src/plugins/manifest-registry.ts) | 清单去重缓存 |
+| [`src/plugin-sdk/index.ts`](../openclaw-snapshots/20260605/src/plugin-sdk/index.ts) | 公共 SDK 导出 |
+| [`src/hooks/internal-hooks.ts`](../openclaw-snapshots/20260605/src/hooks/internal-hooks.ts) | 核心内部 Hook 管线 |

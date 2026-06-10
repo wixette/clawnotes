@@ -37,11 +37,11 @@ EmbeddedPiRunResult（负载、元数据、用量）
 
 ## 入口点
 
-- [`src/commands/agent.ts`](../../openclaw-snapshots/20260405/src/commands/agent.ts) — 主 Agent 命令处理器
-- [`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run.ts) — 核心执行编排器
-- [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260405/src/agents/pi-embedded-runner/run/attempt.ts) — 单次 API 请求 + 工具循环
-- [`src/agents/cli-runner.ts`](../../openclaw-snapshots/20260405/src/agents/cli-runner.ts) — 外部 CLI Agent 运行器（Claude CLI 等）
-- [`src/commands/agent-via-gateway.ts`](../../openclaw-snapshots/20260405/src/commands/agent-via-gateway.ts) — 基于网关的调用方式
+- [`src/commands/agent.ts`](../../openclaw-snapshots/20260605/src/commands/agent.ts) — 主 Agent 命令处理器
+- [`src/agents/pi-embedded-runner/run.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-runner/run.ts) — 核心执行编排器
+- [`src/agents/pi-embedded-runner/run/attempt.ts`](../../openclaw-snapshots/20260605/src/agents/pi-embedded-runner/run/attempt.ts) — 单次 API 请求 + 工具循环
+- [`src/agents/cli-runner.ts`](../../openclaw-snapshots/20260605/src/agents/cli-runner.ts) — 外部 CLI Agent 运行器（Claude CLI 等）
+- [`src/commands/agent-via-gateway.ts`](../../openclaw-snapshots/20260605/src/commands/agent-via-gateway.ts) — 基于网关的调用方式
 
 ## Agent 配置与 Schema
 

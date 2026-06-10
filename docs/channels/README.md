@@ -7,8 +7,9 @@ Individual technical notes for each messaging channel integrated with OpenClaw. 
 ### User's Own Account (acts as you)
 - [WhatsApp](whatsapp.md) — Baileys (WhatsApp Web), QR pairing
 - [Signal](signal.md) — signal-cli daemon, user's phone number
-- [iMessage](imessage.md) — BlueBubbles REST API, macOS only
-- [Zalo Personal](zalo-personal.md) — zca-js, QR login
+- [iMessage](imessage.md) — steipete/imsg JSON-RPC, macOS only
+- [Zalo Personal](zalo-personal.md) — zca-js (in-process), QR login
+- [WeChat](wechat.md) — external plugin (@tencent-weixin/openclaw-weixin), QR login
 
 ### Bot Account (assistant you talk to)
 - [Telegram](telegram.md) — Grammy, bot token, polling/webhook
@@ -16,6 +17,10 @@ Individual technical notes for each messaging channel integrated with OpenClaw. 
 - [Slack](slack.md) — Bolt framework, Socket Mode/HTTP
 - [LINE](line.md) — @line/bot-sdk, webhook
 - [Zalo Bot](zalo-bot.md) — Custom REST, bot token
+- [QQ Bot](qqbot.md) — Official QQ Bot API, WebSocket, downloadable plugin
+- [Yuanbao](yuanbao.md) — Tencent Yuanbao WebSocket bot
+- [ClickClack](clickclack.md) — Self-hosted ClickClack workspace, bot token
+- [SMS](sms.md) — Twilio SMS, webhook
 
 ### Configurable (bot or user)
 - [Matrix](matrix.md) — @vector-im/matrix-bot-sdk, E2EE support
@@ -36,3 +41,6 @@ Individual technical notes for each messaging channel integrated with OpenClaw. 
 
 ### Non-Messaging
 - [Voice Call](voice-call.md) — Twilio/Telnyx/Plivo, WebSocket media streams
+
+### Migration Guides
+- [iMessage from BlueBubbles](imessage-from-bluebubbles.md) — migrate from old `channels.bluebubbles` config to bundled iMessage plugin

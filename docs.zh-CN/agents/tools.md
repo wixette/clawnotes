@@ -8,7 +8,7 @@
 
 工具使用 TypeBox Schema 进行参数校验。每个工具包含 `name`、`description`、`parameters` Schema 和 `execute` 函数。工厂函数（如 `createBrowserTool()`、`createWebFetchTool()`）接收配置并返回 `AnyAgentTool`。
 
-[`src/agents/openclaw-tools.ts`](../../openclaw-snapshots/20260405/src/agents/openclaw-tools.ts) 中的 `createOpenClawTools()` 组装所有内置工具。插件工具通过 [`src/plugins/tools.ts`](../../openclaw-snapshots/20260405/src/plugins/tools.ts) 中的 `resolvePluginTools()` 加载，标记有 `pluginId` 和 `optional` 标志。
+[`src/agents/openclaw-tools.ts`](../../openclaw-snapshots/20260605/src/agents/openclaw-tools.ts) 中的 `createOpenClawTools()` 组装所有内置工具。插件工具通过 [`src/plugins/tools.ts`](../../openclaw-snapshots/20260605/src/plugins/tools.ts) 中的 `resolvePluginTools()` 加载，标记有 `pluginId` 和 `optional` 标志。
 
 ## 内置工具目录
 
@@ -86,7 +86,7 @@
 
 ## Exec 审批系统
 
-Shell 命令经过审批流程（[`src/infra/exec-approvals.ts`](../../openclaw-snapshots/20260405/src/infra/exec-approvals.ts)）：
+Shell 命令经过审批流程（[`src/infra/exec-approvals.ts`](../../openclaw-snapshots/20260605/src/infra/exec-approvals.ts)）：
 
 - **安全模式**：`deny`（阻止）、`allowlist`（安全二进制文件检查）、`full`（全部允许）
 - **询问模式**：`off`（不提示）、`on-miss`（不在白名单时询问）、`always`
@@ -96,7 +96,7 @@ Shell 命令经过审批流程（[`src/infra/exec-approvals.ts`](../../openclaw-
 
 ## 循环检测
 
-检测器位于 [`pi-tools.before-tool-call.ts`](../../openclaw-snapshots/20260405/src/agents/pi-tools.before-tool-call.ts)：
+检测器位于 [`pi-tools.before-tool-call.ts`](../../openclaw-snapshots/20260605/src/agents/pi-tools.before-tool-call.ts)：
 
 | 检测器 | 捕获的情况 |
 |--------|-----------|

@@ -168,19 +168,19 @@ Detects "stop" in 20+ languages (78+ trigger phrases including "stop", "esc", "å
 
 | File | Purpose |
 |------|---------|
-| [`src/auto-reply/reply/get-reply.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/get-reply.ts) | Main pipeline entry point |
-| [`src/auto-reply/reply/get-reply-run.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/get-reply-run.ts) | Execute reply with directives |
-| [`src/auto-reply/reply/agent-runner.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/agent-runner.ts) | Agent execution orchestrator |
-| [`src/auto-reply/reply/agent-runner-execution.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/agent-runner-execution.ts) | Fallback retry loop |
-| [`src/auto-reply/reply/queue/types.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/queue/types.ts) | QueueMode, QueueSettings, FollowupRun |
-| [`src/auto-reply/reply/queue/enqueue.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/queue/enqueue.ts) | Enqueue with dedup + drop policy |
-| [`src/auto-reply/reply/queue/drain.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/queue/drain.ts) | Async queue drain loop |
-| [`src/auto-reply/reply/groups.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/groups.ts) | Group context, activation, mention detection |
-| [`src/auto-reply/reply/abort.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/abort.ts) | Abort trigger detection + execution |
-| [`src/auto-reply/reply/reply-delivery.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/reply-delivery.ts) | Route reply to channel |
-| [`src/auto-reply/reply/block-reply-pipeline.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/block-reply-pipeline.ts) | Streaming payload builder |
-| [`src/auto-reply/commands-registry.ts`](../openclaw-snapshots/20260405/src/auto-reply/commands-registry.ts) | 300+ command definitions |
-| [`src/auto-reply/commands-registry.data.ts`](../openclaw-snapshots/20260405/src/auto-reply/commands-registry.data.ts) | Command metadata |
-| [`src/auto-reply/reply/session.ts`](../openclaw-snapshots/20260405/src/auto-reply/reply/session.ts) | Session state init/load |
-| [`src/auto-reply/fallback-state.ts`](../openclaw-snapshots/20260405/src/auto-reply/fallback-state.ts) | Fallback attempt tracking |
-| [`src/auto-reply/send-policy.ts`](../openclaw-snapshots/20260405/src/auto-reply/send-policy.ts) | Send policy parsing |
+| [`src/auto-reply/reply/get-reply.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/get-reply.ts) | Main pipeline entry point |
+| [`src/auto-reply/reply/get-reply-run.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/get-reply-run.ts) | Execute reply with directives |
+| [`src/auto-reply/reply/agent-runner.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/agent-runner.ts) | Agent execution orchestrator |
+| [`src/auto-reply/reply/agent-runner-execution.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/agent-runner-execution.ts) | Fallback retry loop |
+| [`src/auto-reply/reply/queue/types.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/queue/types.ts) | QueueMode, QueueSettings, FollowupRun |
+| [`src/auto-reply/reply/queue/enqueue.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/queue/enqueue.ts) | Enqueue with dedup + drop policy |
+| [`src/auto-reply/reply/queue/drain.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/queue/drain.ts) | Async queue drain loop |
+| [`src/auto-reply/reply/groups.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/groups.ts) | Group context, activation, mention detection |
+| [`src/auto-reply/reply/abort.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/abort.ts) | Abort trigger detection + execution |
+| [`src/auto-reply/reply/reply-delivery.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/reply-delivery.ts) | Route reply to channel |
+| [`src/auto-reply/reply/block-reply-pipeline.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/block-reply-pipeline.ts) | Streaming payload builder |
+| [`src/auto-reply/commands-registry.ts`](../openclaw-snapshots/20260605/src/auto-reply/commands-registry.ts) | 300+ command definitions |
+| [`src/auto-reply/commands-registry.data.ts`](../openclaw-snapshots/20260605/src/auto-reply/commands-registry.data.ts) | Command metadata |
+| [`src/auto-reply/reply/session.ts`](../openclaw-snapshots/20260605/src/auto-reply/reply/session.ts) | Session state init/load |
+| [`src/auto-reply/fallback-state.ts`](../openclaw-snapshots/20260605/src/auto-reply/fallback-state.ts) | Fallback attempt tracking |
+| [`src/auto-reply/send-policy.ts`](../openclaw-snapshots/20260605/src/auto-reply/send-policy.ts) | Send policy parsing |

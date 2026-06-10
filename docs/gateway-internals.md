@@ -349,23 +349,23 @@ All timers cleaned up on gateway shutdown.
 
 | File | Purpose |
 |------|---------|
-| [`server.impl.ts`](../openclaw-snapshots/20260405/src/gateway/server.impl.ts) | Main server lifecycle |
-| [`server-runtime-state.ts`](../openclaw-snapshots/20260405/src/gateway/server-runtime-state.ts) | HTTP server creation, client set, global state |
-| [`server-http.ts`](../openclaw-snapshots/20260405/src/gateway/server-http.ts) | HTTP/HTTPS server factory |
-| [`server-methods.ts`](../openclaw-snapshots/20260405/src/gateway/server-methods.ts) | RPC handler aggregation + dispatch |
-| [`server-broadcast.ts`](../openclaw-snapshots/20260405/src/gateway/server-broadcast.ts) | Event broadcasting with scope guards |
-| [`server-maintenance.ts`](../openclaw-snapshots/20260405/src/gateway/server-maintenance.ts) | Periodic timers (health, keepalive, cleanup) |
-| [`server-lanes.ts`](../openclaw-snapshots/20260405/src/gateway/server-lanes.ts) | Command lane concurrency config |
-| [`server-constants.ts`](../openclaw-snapshots/20260405/src/gateway/server-constants.ts) | Max payload, buffer limits |
-| [`server/ws-connection.ts`](../openclaw-snapshots/20260405/src/gateway/server/ws-connection.ts) | WebSocket connection lifecycle |
-| [`server/ws-connection/message-handler.ts`](../openclaw-snapshots/20260405/src/gateway/server/ws-connection/message-handler.ts) | Frame parsing, auth, dispatch |
-| [`server/ws-connection/auth-context.ts`](../openclaw-snapshots/20260405/src/gateway/server/ws-connection/auth-context.ts) | Auth state resolution |
-| [`server/ws-types.ts`](../openclaw-snapshots/20260405/src/gateway/server/ws-types.ts) | GatewayWsClient type |
-| [`server/health-state.ts`](../openclaw-snapshots/20260405/src/gateway/server/health-state.ts) | Health snapshot caching + versioning |
-| [`protocol/schema/frames.ts`](../openclaw-snapshots/20260405/src/gateway/protocol/schema/frames.ts) | Wire protocol frame schemas |
-| [`protocol/index.ts`](../openclaw-snapshots/20260405/src/gateway/protocol/index.ts) | AJV-compiled validators |
-| [`auth-rate-limit.ts`](../openclaw-snapshots/20260405/src/gateway/auth-rate-limit.ts) | Sliding window auth rate limiter |
-| [`control-plane-rate-limit.ts`](../openclaw-snapshots/20260405/src/gateway/control-plane-rate-limit.ts) | Config write rate limiter |
-| [`device-auth.ts`](../openclaw-snapshots/20260405/src/gateway/device-auth.ts) | Device signature verification |
-| [`node-registry.ts`](../openclaw-snapshots/20260405/src/gateway/node-registry.ts) | Companion device connection tracking |
-| [`src/infra/tls/gateway.ts`](../openclaw-snapshots/20260405/src/infra/tls/gateway.ts) | TLS cert loading + self-signed generation |
+| [`server.impl.ts`](../openclaw-snapshots/20260605/src/gateway/server.impl.ts) | Main server lifecycle |
+| [`server-runtime-state.ts`](../openclaw-snapshots/20260605/src/gateway/server-runtime-state.ts) | HTTP server creation, client set, global state |
+| [`server-http.ts`](../openclaw-snapshots/20260605/src/gateway/server-http.ts) | HTTP/HTTPS server factory |
+| [`server-methods.ts`](../openclaw-snapshots/20260605/src/gateway/server-methods.ts) | RPC handler aggregation + dispatch |
+| [`server-broadcast.ts`](../openclaw-snapshots/20260605/src/gateway/server-broadcast.ts) | Event broadcasting with scope guards |
+| [`server-maintenance.ts`](../openclaw-snapshots/20260605/src/gateway/server-maintenance.ts) | Periodic timers (health, keepalive, cleanup) |
+| [`server-lanes.ts`](../openclaw-snapshots/20260605/src/gateway/server-lanes.ts) | Command lane concurrency config |
+| [`server-constants.ts`](../openclaw-snapshots/20260605/src/gateway/server-constants.ts) | Max payload, buffer limits |
+| [`server/ws-connection.ts`](../openclaw-snapshots/20260605/src/gateway/server/ws-connection.ts) | WebSocket connection lifecycle |
+| [`server/ws-connection/message-handler.ts`](../openclaw-snapshots/20260605/src/gateway/server/ws-connection/message-handler.ts) | Frame parsing, auth, dispatch |
+| [`server/ws-connection/auth-context.ts`](../openclaw-snapshots/20260605/src/gateway/server/ws-connection/auth-context.ts) | Auth state resolution |
+| [`server/ws-types.ts`](../openclaw-snapshots/20260605/src/gateway/server/ws-types.ts) | GatewayWsClient type |
+| [`server/health-state.ts`](../openclaw-snapshots/20260605/src/gateway/server/health-state.ts) | Health snapshot caching + versioning |
+| [`protocol/schema/frames.ts`](../openclaw-snapshots/20260605/src/gateway/protocol/schema/frames.ts) | Wire protocol frame schemas |
+| [`protocol/index.ts`](../openclaw-snapshots/20260605/src/gateway/protocol/index.ts) | AJV-compiled validators |
+| [`auth-rate-limit.ts`](../openclaw-snapshots/20260605/src/gateway/auth-rate-limit.ts) | Sliding window auth rate limiter |
+| [`control-plane-rate-limit.ts`](../openclaw-snapshots/20260605/src/gateway/control-plane-rate-limit.ts) | Config write rate limiter |
+| [`device-auth.ts`](../openclaw-snapshots/20260605/src/gateway/device-auth.ts) | Device signature verification |
+| [`node-registry.ts`](../openclaw-snapshots/20260605/src/gateway/node-registry.ts) | Companion device connection tracking |
+| [`src/infra/tls/gateway.ts`](../openclaw-snapshots/20260605/src/infra/tls/gateway.ts) | TLS cert loading + self-signed generation |

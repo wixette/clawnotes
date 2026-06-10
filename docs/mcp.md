@@ -1,6 +1,6 @@
 # Model Context Protocol (MCP)
 
-OpenClaw acts as an **MCP server**, exposing its tools and channel operations to external MCP clients (such as Claude Code). Introduced in the 20260405 snapshot. Implementation: [`src/mcp/`](../openclaw-snapshots/20260405/src/mcp/).
+OpenClaw acts as an **MCP server**, exposing its tools and channel operations to external MCP clients (such as Claude Code). Introduced in the 20260405 snapshot. Implementation: [`src/mcp/`](../openclaw-snapshots/20260605/src/mcp/).
 
 ## Overview
 
@@ -58,13 +58,13 @@ Plugins can ship their own MCP server configurations. At load time, `src/plugins
 
 | File | Purpose |
 |------|---------|
-| [`src/mcp/plugin-tools-serve.ts`](../openclaw-snapshots/20260405/src/mcp/plugin-tools-serve.ts) | MCP server exposing plugin tools |
-| [`src/mcp/channel-server.ts`](../openclaw-snapshots/20260405/src/mcp/channel-server.ts) | MCP server for channel operations |
-| [`src/mcp/channel-bridge.ts`](../openclaw-snapshots/20260405/src/mcp/channel-bridge.ts) | Bidirectional Claude ↔ OpenClaw bridge |
-| [`src/mcp/channel-tools.ts`](../openclaw-snapshots/20260405/src/mcp/channel-tools.ts) | Tool definitions for channel ops |
-| [`src/agents/embedded-pi-mcp.ts`](../openclaw-snapshots/20260405/src/agents/embedded-pi-mcp.ts) | MCP config loading for embedded Pi agent |
-| [`src/agents/mcp-stdio.ts`](../openclaw-snapshots/20260405/src/agents/mcp-stdio.ts) | Stdio transport for MCP servers |
-| [`src/agents/mcp-http.ts`](../openclaw-snapshots/20260405/src/agents/mcp-http.ts) | HTTP transport for MCP servers |
-| [`src/config/mcp-config.ts`](../openclaw-snapshots/20260405/src/config/mcp-config.ts) | MCP server config validation |
-| [`src/config/types.mcp.ts`](../openclaw-snapshots/20260405/src/config/types.mcp.ts) | `McpServerConfig` type definitions |
-| [`src/plugins/bundle-mcp.ts`](../openclaw-snapshots/20260405/src/plugins/bundle-mcp.ts) | Plugin MCP manifest merging |
+| [`src/mcp/plugin-tools-serve.ts`](../openclaw-snapshots/20260605/src/mcp/plugin-tools-serve.ts) | MCP server exposing plugin tools |
+| [`src/mcp/channel-server.ts`](../openclaw-snapshots/20260605/src/mcp/channel-server.ts) | MCP server for channel operations |
+| [`src/mcp/channel-bridge.ts`](../openclaw-snapshots/20260605/src/mcp/channel-bridge.ts) | Bidirectional Claude ↔ OpenClaw bridge |
+| [`src/mcp/channel-tools.ts`](../openclaw-snapshots/20260605/src/mcp/channel-tools.ts) | Tool definitions for channel ops |
+| [`src/agents/embedded-pi-mcp.ts`](../openclaw-snapshots/20260605/src/agents/embedded-pi-mcp.ts) | MCP config loading for embedded Pi agent |
+| [`src/agents/mcp-stdio.ts`](../openclaw-snapshots/20260605/src/agents/mcp-stdio.ts) | Stdio transport for MCP servers |
+| [`src/agents/mcp-http.ts`](../openclaw-snapshots/20260605/src/agents/mcp-http.ts) | HTTP transport for MCP servers |
+| [`src/config/mcp-config.ts`](../openclaw-snapshots/20260605/src/config/mcp-config.ts) | MCP server config validation |
+| [`src/config/types.mcp.ts`](../openclaw-snapshots/20260605/src/config/types.mcp.ts) | `McpServerConfig` type definitions |
+| [`src/plugins/bundle-mcp.ts`](../openclaw-snapshots/20260605/src/plugins/bundle-mcp.ts) | Plugin MCP manifest merging |
